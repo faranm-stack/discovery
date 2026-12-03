@@ -1,0 +1,4 @@
+# This applies to the existing first sample prompt, not to all scenarios.
+# No asset IDs here. Only stage this package's params.json for this case.
+inputs:
+  chip-rtl-lint: [dut.v, params.json]

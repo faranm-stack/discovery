@@ -21,3 +21,5 @@ jobs:
         run: python -m pip install -r .github/requirements-ci.txt
       - name: Plan the checked-out catalog without invoking agents
         run: python .github/scripts/catalog_sweep.py --mode plan --output-dir "$RUNNER_TEMP/catalog-plan"
+      - name: Check one static test contract per agent (not live results)
+        run: python -m pytest -q .github/tests/test_agent_case_contracts.py

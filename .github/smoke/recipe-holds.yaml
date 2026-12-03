@@ -1,0 +1,55 @@
+# Explicit planning exceptions, not skips of the static package tests and never approvals.
+# A new missing first task must not be silently grandfathered. When resolved, remove its hold.
+source_only_runtime:
+  - allegro
+  - autodock-gpu
+  - cellpose
+  - chgnet
+  - cryodrgn
+  - deepmd-kit
+  - dnabert-2
+  - geneformer
+  - hoomd-blue
+  - ligandmpnn
+  - m3gnet
+  - mace
+  - matgl
+  - nequip
+  - openmm-ml
+  - proteinmpnn
+  - relion
+  - scgpt
+  - scvi-tools
+  - stardist
+  - topaz
+  - torchani
+  - uni-dock
+owner_case_review:
+  - alphafold-db
+  - blast-plus
+  - crest
+  - dftbplus
+  - dssp
+  - flow-cytometry-referee
+  - foldseek
+  - fpocket
+  - freesasa
+  - gromacs
+  - hardware-spec-dev
+  - hmmer
+  - iqtree
+  - janus
+  - mdanalysis
+  - mmseqs2
+  - modeller
+  - nmrglue
+  - open-targets-evidence
+  - p2rank
+  - plip
+  - prody
+  - pyopenms
+  - rdock
+  - rxnmapper
+  - sirius
+  - tmalign
+  - viennarna

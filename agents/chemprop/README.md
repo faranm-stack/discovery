@@ -29,7 +29,7 @@ Chemprop is a message-passing neural network (D-MPNN) framework for molecular pr
 ### Basic Training
 | Prompt | Input File(s) | Description |
 |--------|---------------|-------------|
-| Train a solubility prediction model on my CSV data | solubility.csv (smiles + logSolubility) | Regression model training with evaluation |
+| Train a solubility prediction model on my CSV data | `solubility.csv` | Regression model training with evaluation; columns: `smiles` and `logSolubility` |
 | Predict toxicity for a list of drug candidates | compounds.csv (smiles + toxicity label) | Binary classification training |
 | Train a multi-task model for ADMET properties | admet.csv (smiles + multiple targets) | Multi-task regression |
 

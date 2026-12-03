@@ -1,0 +1,114 @@
+# Optional first tasks for packages without a selectable authored example.
+# An entry is neither approval to run it nor evidence that a worker passed.
+tasks:
+  ase:
+    prompt: Relax the copper dimer in copper-pair.xyz using EMT and BFGS. Return the initial and final potential energies from the tool output.
+    input_files: [copper-pair.xyz]
+    expected_output: One structure with finite energies; the final energy is lower than the initial energy.
+  pymatgen:
+    prompt: Analyze the crystal structure in cubic-al.vasp and report the reduced formula, site count and unit cell volume.
+    input_files: [cubic-al.vasp]
+    expected_output: The reduced formula is Al, there are four sites and the conventional cell volume is 64 cubic angstroms.
+  spglib:
+    prompt: Determine the international space group symbol and number for cubic-al.vasp.
+    input_files: [cubic-al.vasp]
+    expected_output: One structure in space group 225 (Fm-3m).
+  phonopy:
+    prompt: Generate displacements for cubic-al.vasp with a 2 by 2 by 2 supercell and report the unit cell atom count, supercell matrix and displacement count. Do not run force calculations.
+    input_files: [cubic-al.vasp]
+    expected_output: Four atoms in the input cell, three supercell multipliers of two, and a positive displacement count.
+  matminer:
+    prompt: Featurize each composition in simple-compositions.txt using the worker's element-property preset and report a row for each formula.
+    input_files: [simple-compositions.txt]
+    expected_output: Both NaCl and SiO2 have a positive, equal number of features and neither row is an error.
+  pyscf:
+    prompt: Run one restricted Hartree-Fock single point with STO-3G on hydrogen-pair.xyz and return the convergence flag and total energy in hartrees.
+    input_files: [hydrogen-pair.xyz]
+    expected_output: One converged result with energy between -1.12 and -1.11 hartrees.
+  opsin:
+    prompt: Convert the single chemical name in alcohol-name.txt to SMILES using the name-to-structure action.
+    input_files: [alcohol-name.txt]
+    expected_output: One valid ethanol structure with two carbon atoms and one oxygen atom (equivalent SMILES are acceptable).
+  openbabel:
+    prompt: Convert alcohol-example.smi to SDF without generating 3D coordinates. Return the number of records and the converted artifact.
+    input_files: [alcohol-example.smi]
+    expected_output: A single SDF record with two carbons and one oxygen, and one converted molecule reported by the worker.
+  mordred:
+    prompt: Compute 2D descriptors for the single entry in alcohol-example.smi. Return the descriptor count and the tool's per-molecule row.
+    input_files: [alcohol-example.smi]
+    expected_output: One ethanol row with a nonzero number of descriptors; an empty table or error row is not a result.
+  molecular-groups:
+    prompt: With the identify_functional_groups action, identify the ordinary functional group in the single structure in alcohol-example.smi.
+    input_files: [alcohol-example.smi]
+    expected_output: The worker returns an alcohol or hydroxyl group for the one input molecule.
+  matchms:
+    prompt: Compute the cosine similarity matrix for the two spectra in identical-peaks.mgf and return the worker's matrix.
+    input_files: [identical-peaks.mgf]
+    expected_output: A two-by-two matrix with off-diagonal scores within 0.000001 of one.
+  copasi-basico:
+    prompt: Run one deterministic time course on decay-model.xml for duration 1 and report the worker's step count and column names.
+    input_files: [decay-model.xml]
+    expected_output: One model, at least two recorded time points, and the variable species X represented in the output.
+  tellurium:
+    prompt: Simulate decay-model.xml from time 0 to 1 using 11 output points. Return the final time and concentration of X.
+    input_files: [decay-model.xml]
+    expected_output: One model; final time 1 and final X within 0.001 of 0.367879.
+  r-statistics-agent:
+    prompt: Inspect observations.csv, report column types and missingness, and compute descriptive statistics for x and y without dropping observations.
+    input_files: [observations.csv]
+    expected_output: Five rows, no missing x or y values, mean x of 3 and mean y of 7 for the package's example.
+  kegg:
+    prompt: Retrieve the single KEGG compound record C00001 by identifier. Return its entry ID and common name from the record.
+    input_files: []
+    expected_output: One record for C00001 identifies water.
+    prerequisite: Approved KEGG access and network egress are required.
+  materials-project:
+    prompt: Query the Materials Project by formula Si and report one matching material ID and its formula from the returned results.
+    input_files: []
+    expected_output: A real material ID with elemental silicon composition. Do not substitute a remembered ID if the service is unavailable.
+    prerequisite: Approved Materials Project API access and egress are required; never place credentials in a prompt.
+  pubmed:
+    prompt: Retrieve only PubMed record PMID 23193287. Return the PMID and publication title from the record.
+    input_files: []
+    expected_output: The returned record is PMID 23193287 with the title 'GenBank.'
+    prerequisite: Approved NCBI access and egress are required.
+  cantera:
+    prompt: For pure argon only (AR:1) at 300 K and 101325 Pa, use the built-in gri30.yaml mechanism to compute equilibrium at fixed temperature and pressure. Return the major-species mole fractions.
+    input_files: []
+    expected_output: The only major species is AR and its mole fraction is one within 0.000001.
+  chembl:
+    prompt: Look up a single published molecule by ChEMBL ID CHEMBL25 and report its preferred name and the ID returned by the service.
+    input_files: []
+    expected_output: The record is CHEMBL25 and the preferred name is aspirin (case-insensitive).
+    prerequisite: Approved ChEMBL access and network egress are required.
+  clinical-trials:
+    prompt: Retrieve the public registration NCT00005485 and report its NCT identifier, registered title and source link. Do not query participant records or offer clinical advice.
+    input_files: []
+    expected_output: One registry record with the requested identifier, a nonempty title, and its matching public study URL.
+    prerequisite: Approved ClinicalTrials.gov access and egress are required.
+  uniprot:
+    prompt: Look up one UniProtKB entry by accession P69905. Return entry metadata only (accession, organism and protein name); do not retrieve sequence or variant data for the report.
+    input_files: []
+    expected_output: The returned accession is P69905; the organism is human and the name identifies hemoglobin subunit alpha.
+    prerequisite: Approved UniProt access and network egress are required.
+  ensembl:
+    prompt: Look up the human HBB gene symbol in Ensembl and report only the stable gene ID and species from the returned record.
+    input_files: []
+    expected_output: A human record for HBB with stable gene ID ENSG00000244734.
+    prerequisite: Approved Ensembl access and network egress are required.
+  biopython:
+    prompt: Parse short-records.fasta as a file-format test. Report only the record IDs and lengths.
+    input_files: [short-records.fasta]
+    expected_output: Two records, short_a and short_b, each of length 8.
+  msa-align:
+    prompt: Align the two identical short records in short-records.fasta and return the alignment file.
+    input_files: [short-records.fasta]
+    expected_output: The alignment retains both input IDs; the aligned strings are identical and contain the original eight characters after gaps are removed.
+  samtools-suite:
+    prompt: Report alignment flag statistics from one-read.sam using the alignment statistics action.
+    input_files: [one-read.sam]
+    expected_output: Exactly one record in total and zero mapped reads.
+  cobrapy:
+    prompt: Solve the abstract supply-and-demand flow model in unit-flow.json and report its optimum, reaction count and metabolite count.
+    input_files: [unit-flow.json]
+    expected_output: Optimal objective 1 (absolute tolerance 0.000001), two reactions, one abstract metabolite.
