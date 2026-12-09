@@ -101,3 +101,7 @@ Agent can prove them without re-authoring.
 
 Part of the verification cluster that reads and updates the shared `vplan`. This
 agent authors and screens assertions; the Formal Verification Agent proves them.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your assertion-authoring worker on the supplied AXI-Stream interface and three plan entries. Return the clocked properties and screen them for vacuity without repairing the control entry. Use the registered catalog tool assertion-generation, action run; stop if it or the specified inputs are unavailable.

@@ -170,3 +170,9 @@ Liberty and units are consumed from `pdk_binding`, never hard-coded.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `liberty`, `corners`, `units`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your SDC authoring worker to trace the pipeline clock through its buffer and write the constraints from DR-7. Read the result back in OpenSTA and report which ports and register pins were actually covered. Use the registered catalog tool chip-constraints, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd__tt_025C_1v80.lib`.

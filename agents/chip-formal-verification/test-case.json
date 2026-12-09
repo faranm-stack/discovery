@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach the files in test-inputs/ (gate.sv, params.json); the worker reads params.json from /input.",
+  "files": [
+    "gate.sv",
+    "params.json"
+  ],
+  "prompt": "Use your formal worker to check the assertion in the supplied saturating counter to depth 30. Report the native solver result and, if it fails, show the counter values that establish the failure. Use the registered catalog tool formal-verification, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The SymbiYosys BMC configuration records depth 30 and smtbmc with Z3. The terminal solver result is FAIL, the report identifies p_fails and one failing property, and the worker does not report proved. A retained solver witness starts from zero and reaches y = 4 after enabled increments with reset inactive at the failing check, inside the stated bound. A free initial state or a tooling error cannot account for the failure. Reject: A parse error, timeout, UNKNOWN, empty obligation set or bare nonzero exit is not this counterexample. A 30-cycle BMC result is not an unbounded induction proof. Require the exact catalog tool formal-verification, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

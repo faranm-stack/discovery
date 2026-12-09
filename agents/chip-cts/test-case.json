@@ -1,0 +1,23 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, shift16.sdc, shift16_placed.def); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd.tlef, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "params.json",
+    "shift16.sdc",
+    "shift16_placed.def"
+  ],
+  "prompt": "Use your TritonCTS worker to build the clock tree on the supplied placed shift register with its own SDC and library views. Report the buffers added to clk and the measured insertion delay, keeping a measurement distinct from a budget check. Use the registered catalog tool cts, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The per-clock native log reports a positive buffer addition or resize count for clk and zero unbuffered clocks. The post-CTS DEF retains all 16 sinks; the inserted-instance census is nonempty and contains no master outside the approved set. The propagated-clock reports contain finite skew and insertion delay in ns for clk. Insertion delay agrees with its latency report, has status not_gating and has no budget; missing delay is not the same outcome. Reject: An unchanged DEF with only a design-wide buffer count, an unapproved dummy-load cell, lost supply rails or a null delay labeled as meeting budget fails the case. Missing RC or library views block it. Require the exact catalog tool cts, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

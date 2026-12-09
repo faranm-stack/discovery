@@ -107,3 +107,9 @@ Tech LEF, cell LEF, Liberty, and site are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `tech_lef`, `cell_lef`, `liberty`, `site`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Run global and detailed placement on this floorplan with the placement worker at a target density of 0.60. Return the legalized placement and distinguish the target from the utilization OpenROAD actually reported. Use the registered catalog tool placement, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd_merged.lef`.

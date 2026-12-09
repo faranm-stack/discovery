@@ -112,3 +112,9 @@ Clock buffers, Liberty, and LEF are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `clock_buffers`, `liberty`, `tech_lef`, `cell_lef`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your TritonCTS worker to build the clock tree on the supplied placed shift register with its own SDC and library views. Report the buffers added to clk and the measured insertion delay, keeping a measurement distinct from a budget check. Use the registered catalog tool cts, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd__tt_025C_1v80.lib`, `sky130_fd_sc_hd_merged.lef`.

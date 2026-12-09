@@ -1,0 +1,21 @@
+{
+  "inputs": "Attach the files in test-inputs/ (add2_carrydrop.v, add2_golden.v, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd_functional.v.",
+  "files": [
+    "add2_carrydrop.v",
+    "add2_golden.v",
+    "params.json"
+  ],
+  "prompt": "Use your RTL-to-netlist equivalence worker to compare the supplied adder revisions with their bound sky130 functional cell models. If they differ, identify a reachable primary-input assignment and the disagreeing output bit. Use the registered catalog tool chip-lec, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Both sides elaborate and flatten with the correct functional cells; an actual proof attempt reports non-equivalence with a nonempty failing output/key-point population. A partition failure is not called a design defect merely because its local inputs were free. The mismatch is observable at the primary ports: for a = 1 and b = 1, golden y is binary 010 and revised y is 000, differing at y[1]. The evidence ties that disagreement to the compared designs; a successful whole-design adjudication would contradict it. Reject: A model-load error, timeout, partition trace with no reachable top-level mismatch, or comparison of the RTL with itself is not this defect. If the native authenticity guard refuses a fixture/scratch path or the golden hash differs, report the block; do not rename inputs to bypass it. Unresolved registration is not verified provenance. Require the exact catalog tool chip-lec, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd_functional.v"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

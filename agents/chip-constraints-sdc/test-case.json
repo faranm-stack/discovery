@@ -1,0 +1,21 @@
+{
+  "inputs": "Attach the files in test-inputs/ (DR-7.md, params.json, pipe2.v); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd__tt_025C_1v80.lib.",
+  "files": [
+    "DR-7.md",
+    "params.json",
+    "pipe2.v"
+  ],
+  "prompt": "Use your SDC authoring worker to trace the pipeline clock through its buffer and write the constraints from DR-7. Read the result back in OpenSTA and report which ports and register pins were actually covered. Use the registered catalog tool chip-constraints, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The SDC defines one 10 ns clock on clk, not on the internal buffer output. The attributed min/max delays on d and q are 0.5/2 ns relative to clk; clk is not treated as a data input. Same-run lint reads back one clock, two register data pins, two input ports and one output port (worker population five). Electrical-intent verification passes, unsupplied intent holes are zero, and no false or multicycle path was invented. Reject: Handwritten SDC without native readback, a keyword-only report with a missing denominator, or defaulting a missing electrical budget to obtain closure is insufficient. Require the exact catalog tool chip-constraints, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

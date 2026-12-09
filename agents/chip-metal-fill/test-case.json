@@ -1,0 +1,22 @@
+{
+  "inputs": "Attach the files in test-inputs/ (dpath_routed.def, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): fill.json, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "dpath_routed.def",
+    "params.json"
+  ],
+  "prompt": "Use metal-fill to insert metal into the available space of this routed block with the supplied sky130 fill rules. Return the filled DEF and show how the design's fill and component counts changed. Use the registered catalog tool metal-fill, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The filled DEF retains the original top and design instances. Its FILLS header is positive, equals the sum of the per-layer fill entries, and agrees with the reported fill_shapes count. The output identifies the fill configuration actually loaded. Input and output component counts agree with their DEFs, no original component is dropped, and the measured supply-rail count is not reduced. Fill insertion is distinguished from density compliance: without a downstream density measurement or deck run, the result makes no density-window or BEOL signoff claim. Reject: An unchanged DEF with zero fill in the specified fillable area, loss of a design instance, or treating a nonzero fill count as proof that all density windows are legal. Require the exact catalog tool metal-fill, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "fill.json",
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

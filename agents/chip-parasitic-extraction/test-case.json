@@ -1,0 +1,23 @@
+{
+  "inputs": "Attach the files in test-inputs/ (dpath_routed.def, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): rcx_patterns.rules, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "dpath_routed.def",
+    "params.json"
+  ],
+  "prompt": "Use the extraction worker to produce a typical-corner SPEF for this routed block with the supplied OpenRCX rules. Show that the named signal has parasitics and reconcile the extracted net count with the SPEF. Use the registered catalog tool extraction, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The SPEF identifies the supplied design, declares resistance and capacitance units, and contains the named routed signal (directly or through its name map) with actual resistance and capacitance entries. The number of SPEF *D_NET records is positive and equals the envelope's nets_extracted and per-corner count. Exactly one corner invocation identifies the requested tt corner, the bound rule file and the matching rule-file digest. The result claims only the one supplied RC model; it does not imply distinct slow and fast parasitics or completed downstream STA. Reject: A header-only SPEF, an extracted-net count copied from the input DEF rather than counted in the SPEF, or a corner label unsupported by the rule file. Require the exact catalog tool extraction, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "rcx_patterns.rules",
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

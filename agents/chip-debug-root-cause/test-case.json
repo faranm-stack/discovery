@@ -1,0 +1,14 @@
+{
+  "inputs": "Attach the files in test-inputs/ (failing.log, params.json, regbank.v, regbank_model.py, register_map.json, replay.py); the worker reads params.json from /input.",
+  "files": [
+    "failing.log",
+    "params.json",
+    "regbank.v",
+    "regbank_model.py",
+    "register_map.json",
+    "replay.py"
+  ],
+  "prompt": "Use your reduction worker with the supplied register-bank replay and its recorded failure signature. Find a deletion-minimal failing stimulus and check whether that exact reduced input reproduces three times. Use the registered catalog tool chip-debug, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Executed reduction goes from four reads to [7]; the singleton reproduces the mismatch and its only one-item deletion, the empty list, does not. The result records a completed one-minimal check rather than a step-cap exit. All three determinism executions consume the materialized [7] candidate, reproduce the original signature and agree on one normalized outcome. Agreement is reported for three runs, not as a guarantee against flakes. Reject: A fixed seed, a mock that simply tests list membership, replay of the full list, or an oracle that ignores its candidate file is not evidence of minimal reproducibility. Require the exact catalog tool chip-debug, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

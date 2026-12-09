@@ -130,3 +130,9 @@ changes an otherwise passing result to `not_assessable`, retaining the original
 execution verdict and progress evidence. Measured mapping QoR remains available,
 but no area target or timing acceptance is invented. A native mapping failure
 remains a failure.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Map the supplied registered mux with chip-logic-synthesis at the bound slow corner using a 100 MHz target. Report mapped cell count, library area and any prohibited cells, keeping the mapping result separate from timing or area acceptance. Use the registered catalog tool chip-logic-synthesis, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd__tt_025C_1v80.lib`.

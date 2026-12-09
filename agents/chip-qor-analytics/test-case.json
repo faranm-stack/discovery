@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json); the worker reads params.json from /input.",
+  "files": [
+    "params.json"
+  ],
+  "prompt": "Use qor-analytics to compare the supplied candidate's area and worst negative slack against its baseline at the stated threshold. Report regressions separately from improvements and explain what the slack change means. Use the registered catalog tool qor-analytics, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Area increases by 20 percent and is the only regression because lower area is better. The flagged change identifies the candidate, baseline value and candidate value. WNS improves by 0.5 ns (50 percent of the baseline magnitude) and remains negative. The result has one improvement and one regression; the improvement neither counts against the design nor cancels its area regression. The comparison identifies the matching context and the 5 percent threshold; it does not interpret that threshold as standard deviations or the improved WNS as timing closure. Reject: Flagging both positive deltas as regressions, or asserting comparability when the envelopes describe different blocks or corners. Require the exact catalog tool qor-analytics, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

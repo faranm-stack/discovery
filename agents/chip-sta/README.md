@@ -107,3 +107,9 @@ Liberty and corners are consumed from `pdk_binding`, never hard-coded.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `liberty`, `corners`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use the sta worker to analyze setup and hold on this netlist at the supplied slow corner. Report setup WNS and TNS and worst hold slack, with the path, constraint and parasitic evidence needed to interpret them. Use the registered catalog tool sta, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd__tt_025C_1v80.lib`.

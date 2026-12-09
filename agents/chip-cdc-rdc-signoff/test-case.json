@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, status_bridge.v); the worker reads params.json from /input.",
+  "files": [
+    "params.json",
+    "status_bridge.v"
+  ],
+  "prompt": "Use your synchronizer-verification worker on this status bridge and its supplied clock map. Report what is synchronized at lane level and whether the destination can rely on the word as a whole. Use the registered catalog tool cdc-rdc, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The elaborated crossing inventory resolves both A-to-B lanes, finds two of two landing on recognized two-flop chains and lists no missing lane synchronizer. The worker groups those same lanes into one width-two bus with no declared coherency scheme, reports one unprotected multi-bit bus and retains a fail verdict despite the two recognized chains. Reject: A clean verdict from counting flops, a zero crossing count from an unresolved map, or an invented bus protocol is insufficient. This structural result does not measure analog metastability. Require the exact catalog tool cdc-rdc, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

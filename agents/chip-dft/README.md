@@ -89,3 +89,7 @@ Structural scan analysis reports a coverage *estimate*. The `fault_atpg`
 scenario reports measured stuck-at fault coverage separately, and
 `scan_chain_integrity` reports actual emitted-netlist shift results. Structural
 traces, ideal models, samples, and isolated shards are never promoted to closure.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your native scan-analysis worker to size a four-chain plan for the supplied storage block. Count eligible bits and identify what prevents the rest from being treated as ordinary scan storage. Use the registered catalog tool chip-dft, action run; stop if it or the specified inputs are unavailable.

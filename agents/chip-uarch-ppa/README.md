@@ -64,3 +64,7 @@ frequency but add flop area/power and a hazard CPI penalty; wider issue raises
 IPC sub-linearly while area/power grow super-linearly; larger caches lower the
 miss-stall fraction at an area/power cost. Node constants scale the results and
 come from the binding. **These are early-exploration estimates, not signoff.**
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use chip-uarch-ppa's single-configuration estimator for the supplied five-stage, two-wide core with a 16 KB cache. Give the frequency, area and power estimates and show which assumptions prevent using them as a measured PPA budget result. Use the registered catalog tool chip-uarch-ppa, action run; stop if it or the specified inputs are unavailable.

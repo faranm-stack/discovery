@@ -60,3 +60,9 @@ windows, writes a filled DEF, and reports fill-shape counts.
 | `metal_fill` | Insert metal fill via `density_fill`, write `filled.def`, report fill-shape count. |
 
 Run DRC after fill to confirm density-window compliance.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use metal-fill to insert metal into the available space of this routed block with the supplied sky130 fill rules. Return the filled DEF and show how the design's fill and component counts changed. Use the registered catalog tool metal-fill, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `fill.json`, `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd_merged.lef`.

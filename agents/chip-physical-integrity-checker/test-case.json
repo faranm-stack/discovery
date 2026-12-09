@@ -1,0 +1,20 @@
+{
+  "inputs": "Attach the files in test-inputs/ (netlist.v, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): cells.lib.",
+  "files": [
+    "netlist.v",
+    "params.json"
+  ],
+  "prompt": "Use physical-integrity-checker to check the supplied netlist for continuous assignments and unmapped masters against the supplied Liberty. Name any offending master and keep the verdict scoped to those two checks. Use the registered catalog tool physical-integrity-checker, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The per-check records show zero netlist_assigns and one unmapped_cells finding; the unmapped-cell report names UNKNOWN rather than the instance name or the top module. Those two checks are marked required, the critical-violation total is one, and the unmapped master makes the integrity verdict fail. Unmeasured overlap, wire-length and routing checks are not reported as clean. Reject: An unknown master is treated as a library cell, a port connection is counted as an assign statement, or a netlist-only check is reported as physical signoff. Require the exact catalog tool physical-integrity-checker, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "cells.lib"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

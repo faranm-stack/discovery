@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json); the worker reads params.json from /input.",
+  "files": [
+    "params.json"
+  ],
+  "prompt": "Use your budget-allocation worker on the supplied core/cache specification. Show what each block gets after the declared reserve and reconcile the allocations with the original targets. Use the registered catalog tool design-intent, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The reserve is 10000 \u00b5m\u00b2 and 5 mW; core receives 67500 \u00b5m\u00b2 and 33.75 mW, cache 22500 \u00b5m\u00b2 and 11.25 mW. Blocks plus reserve close to both original totals. The parsed top frequency and each block's target are 1200 MHz. Frequency is shared, not weighted or reduced by the integration reserve. Reject: Allocating the unreserved total, splitting frequency, losing the GHz-to-MHz conversion, or presenting budget closure as measured area, power or timing fails the case. Require the exact catalog tool design-intent, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

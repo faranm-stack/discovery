@@ -65,3 +65,9 @@ merges multiple GDS files into one top-level GDS. This is the tapeout deliverabl
 The final GDSII must pass DRC and LVS on the assembled GDS before it is
 tapeout-ready. This agent produces the deliverable; the DRC and LVS agents own the
 gates.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your KLayout DEF streamout worker to package inv_tile from the supplied routed design and cell GDS. Reopen the written GDS and check the inverter geometry and all four top-level port labels against those inputs. Use the registered catalog tool gds-assembly, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd.gds`, `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd_merged.lef`, `sky130hd.lyp`, `sky130hd.lyt`.

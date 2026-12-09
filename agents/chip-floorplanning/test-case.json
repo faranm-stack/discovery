@@ -1,0 +1,22 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, shift16.v); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd.tlef, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "params.json",
+    "shift16.v"
+  ],
+  "prompt": "Use your OpenROAD worker to floorplan the supplied shift-register netlist at 45% utilization. Report the achieved value from the area report and show how the rows and I/O pins appear in the resulting DEF. Use the registered catalog tool floorplanning, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The native floorplan uses relative sizing at 45 percent, not 0.45 percent. Its recorded target fraction is 0.45; the positive achieved fraction matches the native reported percent divided by 100, rather than just echoing the target. The DEF contains all 16 flops, rows on the bound site, tracks, and placed clk, d and q pins inside the die boundary. With no routability limit the worker reports review and routability not assessed, even though utilization was measured. Reject: An oversized core caused by percent/fraction confusion, an empty DEF, or a routability pass based on an invented utilization ceiling does not qualify. This floorplan does not establish timing or routing closure. Require the exact catalog tool floorplanning, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

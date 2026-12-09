@@ -103,3 +103,9 @@ RC rules and corners are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `rc_tech`, `corners`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use the extraction worker to produce a typical-corner SPEF for this routed block with the supplied OpenRCX rules. Show that the named signal has parasitics and reconcile the extracted net count with the SPEF. Use the registered catalog tool extraction, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `rcx_patterns.rules`, `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd__tt_025C_1v80.lib`, `sky130_fd_sc_hd_merged.lef`.

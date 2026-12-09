@@ -116,3 +116,9 @@ Cell functional models are consumed from `pdk_binding`, never hard-coded.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `cell_models`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your RTL-to-netlist equivalence worker to compare the supplied adder revisions with their bound sky130 functional cell models. If they differ, identify a reachable primary-input assignment and the disagreeing output bit. Use the registered catalog tool chip-lec, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130_fd_sc_hd_functional.v`.

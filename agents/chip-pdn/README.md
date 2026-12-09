@@ -105,3 +105,9 @@ Metal stack, layers, and via rules are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `metal_stack`, `layers`, `via_rules`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use the pdn worker to build the supplied floorplan's power grid and check whether both rails actually reach the standard cells. Report grid connectivity separately from the count of unattached power and ground pins. Use the registered catalog tool pdn, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `pdn.tcl`, `sky130_fd_sc_hd.tlef`, `sky130_fd_sc_hd_merged.lef`.

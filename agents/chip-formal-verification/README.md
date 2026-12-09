@@ -63,3 +63,7 @@ prove.
 A BMC pass proves the properties **only to the requested depth** — the agent says
 so explicitly and never claims an unbounded proof unless a k-induction prove
 succeeds. A counterexample is a hard fail.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your formal worker to check the assertion in the supplied saturating counter to depth 30. Report the native solver result and, if it fails, show the counter values that establish the failure. Use the registered catalog tool formal-verification, action run; stop if it or the specified inputs are unavailable.

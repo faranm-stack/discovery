@@ -1,0 +1,22 @@
+{
+  "inputs": "Attach the files in test-inputs/ (dpath.sdc, dpath.spef, dpath.v, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd__tt_025C_1v80.lib.",
+  "files": [
+    "dpath.sdc",
+    "dpath.spef",
+    "dpath.v",
+    "params.json"
+  ],
+  "prompt": "Use the sta worker to analyze setup and hold on this netlist at the supplied slow corner. Report setup WNS and TNS and worst hold slack, with the path, constraint and parasitic evidence needed to interpret them. Use the registered catalog tool sta, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Setup WNS and TNS in ns agree with the native max-delay analysis, and worst hold slack in ns agrees with the native min-delay analysis. The report shows actual startpoints and endpoints on the constrained datapath, rather than a no-path summary. The Liberty, SDC and SPEF are those of the stated top and ss corner. Constraint coverage and nonzero SPEF annotation are evidenced; any unannotated drivers or unconstrained endpoints are disclosed when interpreting the slack. The conclusion applies to this corner and distinguishes worst hold slack from hold TNS; it does not infer all-corner closure. Reject: A requested but missing or nonmatching SPEF is silently replaced by ideal interconnect, a null slack is reported as zero, or setup slack is reused as the hold result. Require the exact catalog tool sta, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

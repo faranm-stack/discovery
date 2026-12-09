@@ -1,0 +1,21 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, two_inv.def); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "params.json",
+    "two_inv.def"
+  ],
+  "prompt": "Convert the supplied two-instance DEF to an OpenDB database with opendb-utilities and the bound LEFs. Return the database and the input and output fingerprints so the converted block can be checked against the original. Use the registered catalog tool opendb-utilities, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The native conversion reads the specified LEFs and DEF and writes one nonempty ODB. On inspection the database contains the original block name, the same two instances and masters, and the same pin connections on the named signal. The conversion envelope records one written database artifact and native engine exit zero; the recorded SHA-256 values for the input DEF, LEFs and output ODB match their respective bytes. Reject: A renamed copy of the input DEF, an empty ODB, or a database missing the named net or either of its two cell connections. Require the exact catalog tool opendb-utilities, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, shift16_floorplan.def); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): pdn.tcl, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "params.json",
+    "shift16_floorplan.def"
+  ],
+  "prompt": "Use the pdn worker to build the supplied floorplan's power grid and check whether both rails actually reach the standard cells. Report grid connectivity separately from the count of unattached power and ground pins. Use the registered catalog tool pdn, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The resulting DEF has power and ground SPECIALNETS carrying rail/strap geometry and boundary supply pins for the requested nets; the reported grid source matches the supplied configuration. Connectivity is backed by native check_power_grid evidence for each of the two named nets. The separate instance-terminal census is nonempty, reports zero unconnected PG terminals for a connected result, and includes the supply/body pins of the instantiated masters. Reject: Counting vias or finding a supply net name is used instead of checking both grids, or connected grid geometry is taken to prove that a floating cell body pin is attached. Require the exact catalog tool pdn, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "pdn.tcl",
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "inputs": "Attach the files in test-inputs/ (inv_tile.def, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd.gds, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef, sky130hd.lyp, sky130hd.lyt.",
+  "files": [
+    "inv_tile.def",
+    "params.json"
+  ],
+  "prompt": "Use your KLayout DEF streamout worker to package inv_tile from the supplied routed design and cell GDS. Reopen the written GDS and check the inverter geometry and all four top-level port labels against those inputs. Use the registered catalog tool gds-assembly, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The nonempty GDS reads back with inv_tile as the single top, the placed inverter at the DEF transformation and nonempty device geometry matching the supplied master (not just LEF obstructions). No used routing purpose was ignored. All four names A, Y, VPWR and VGND are verified on the written top at their DEF pin locations on the binding's label layers: 4/4 labeled, zero unresolved. Labels inside the library cell are not counted as top pins. Reject: A merge-only demonstration, positive file size with abstract or missing cell geometry, or a count of arbitrary text labels does not establish this streamout. Missing maps/cell GDS block the case; DRC and LVS on the final GDS remain separate gates. Require the exact catalog tool gds-assembly, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd.gds",
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd_merged.lef",
+      "sky130hd.lyp",
+      "sky130hd.lyt"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

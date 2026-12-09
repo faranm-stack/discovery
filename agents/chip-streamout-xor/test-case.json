@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach the files in test-inputs/ (candidate.gds, expected_difference.json, params.json, reference.gds); the worker reads params.json from /input.",
+  "files": [
+    "candidate.gds",
+    "expected_difference.json",
+    "params.json",
+    "reference.gds"
+  ],
+  "prompt": "Use streamout-xor to compare the supplied reference and candidate GDS at their common top cell. Return the difference geometry, its polygon count, its area and the layer on which it occurs. Use the registered catalog tool streamout-xor, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The KLayout report shows nonzero input geometry on both sides and exactly one XOR polygon on the candidate rectangle's layer/datatype. The unchanged base geometry contributes zero differences. The reported difference area in square micrometres equals the rectangle's width times height in database units times the square of the database-unit size in micrometres. The difference layout contains that rectangle and the nonzero result is reported as a mismatch. Reject: Dropping a layer that is present on only one side, comparing empty tops, or returning a zero difference because the common geometry matches. Require the exact catalog tool streamout-xor, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json); the worker reads params.json from /input.",
+  "files": [
+    "params.json"
+  ],
+  "prompt": "Use your interconnect worker on the supplied block abstracts to derive the topology for the memory and configuration interfaces. Explain the different classifications from endpoint roles, not just matching names. Use the registered catalog tool chip-soc-integration, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The worker finds exactly two interfaces and five endpoint declarations. mem is crossbar_or_noc with two initiators and one target; cfg is point_to_point with one initiator and one target. The interface inventory preserves the 32-bit widths, each interface's protocol and the sys domain; there are zero inconsistent or underspecified interfaces and exactly one crossbar/NoC-class interface. Reject: A generic NoC diagram, treating cfg as a crossbar too, or claiming a physical interconnect was generated or timed from these interface declarations does not qualify. Require the exact catalog tool chip-soc-integration, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

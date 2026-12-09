@@ -74,3 +74,9 @@ adjudication.
 
 Zero un-waived violations to sign off. Every waiver must name a `rule`, an
 `owner`, and a `justification`. The deck version is recorded in `provenance`.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use your antenna worker and the supplied sky130A binding to check the inverter input collector. Which violations remain after extraction, with no waivers applied? Use the registered catalog tool chip-antenna-erc, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130A.tech`.

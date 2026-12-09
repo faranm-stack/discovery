@@ -1,0 +1,24 @@
+{
+  "inputs": "Attach the files in test-inputs/ (dpath.sdc, dpath.spef, dpath_routed.def, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130_fd_sc_hd.tlef, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef.",
+  "files": [
+    "dpath.sdc",
+    "dpath.spef",
+    "dpath_routed.def",
+    "params.json"
+  ],
+  "prompt": "Use power-analysis to check static IR drop on VDD for this routed block using the supplied parasitics and activity. Give the worst drop in volts and as a fraction of the applied supply, and compare it with the supplied node limit. Use the registered catalog tool power-analysis, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The native grid check identifies VDD as connected; PDNSim reports a finite, nonnegative worst drop in volts, and the associated native power report contains a finite, nonnegative total in watts. The reported drop fraction equals worst drop divided by the applied VDD voltage to reporting precision. The budget conclusion follows the comparison with ir_limits.max_drop_fraction, without assuming that the design meets it. The evidence identifies SPEF as the parasitics basis and effective SAIF activity with a positive annotated-pin count; a requested but ineffective workload is not presented as measured activity. Reject: Missing drop or disconnected VDD reported as zero drop, a guessed IR budget, or a claim of dynamic IR, EM or silicon power signoff from this static analysis. Require the exact catalog tool power-analysis, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130_fd_sc_hd.tlef",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sky130_fd_sc_hd_merged.lef"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

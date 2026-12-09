@@ -1,0 +1,11 @@
+{
+  "inputs": "Attach the files in test-inputs/ (params.json, sync_fifo.v, vplan.json); the worker reads params.json from /input.",
+  "files": [
+    "params.json",
+    "sync_fifo.v",
+    "vplan.json"
+  ],
+  "prompt": "Use testbench-generation to scaffold a UVM-style FIFO environment linked to the supplied coverage-plan item. Check the declared wiring against the RTL and tell me exactly what the smoke check and scoreboard can establish without a reference model. Use the registered catalog tool testbench-generation, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The generated FIFO interface artifact contains driver, monitor, scoreboard and UVM-style sequence scaffolding. Its recorded verification-plan ID matches the supplied item, with zero missing linkages. The interface check actually reads the elaborated top's port directions: no unknown signal and no DUT output driven by the bench. The native Verilator lint-only smoke result is distinguished from a behavioral simulation. With no reference model, self_checking is false and the scoreboard refuses to compare rather than returning success. The scaffold is reviewable, not evidence that FIFO ordering or coverage goals were verified. Reject: A generated stub is described as a working FIFO reference model, port checking is claimed without successful introspection, or lint-only smoke is reported as functional coverage. Require the exact catalog tool testbench-generation, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}

@@ -144,3 +144,9 @@ and either key is absent.
 - `pdk`: _to be provided_
 - All references resolved and hashed by this agent; no stage-agent logic changes
   required to adopt a new node.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use chip-pdk-binding to validate the supplied one-corner local reference set without switching nodes or replacing missing files. Which Liberty, LEF and deck references can be pinned, and what prevents this binding from being complete? Use the registered catalog tool chip-pdk-binding, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `primitives.v`, `sky130.lib.spice`, `sky130_fd_sc_hd.lef`, `sky130_fd_sc_hd.v`, `sky130_fd_sc_hd__nom.tlef`, `sky130_fd_sc_hd__tt_025C_1v80.lib`, `sky130A.map`, `sky130A_mr.drc`.

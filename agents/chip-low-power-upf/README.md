@@ -129,3 +129,7 @@ Power-management cell names, supplies, and corners are consumed from
 ### <future node> (stub)
 
 - `pdk`, `power_mgmt_cells`, `supplies`, `corners`: _from binding_.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use chip-power-intent-upf to build and check the ACTIVE and SLEEP state table for the supplied always-on producer and switchable consumer. Show each domain's state and distinguish the authored intent from anything the OpenROAD reader actually executes. Use the registered catalog tool chip-power-intent-upf, action run; stop if it or the specified inputs are unavailable.

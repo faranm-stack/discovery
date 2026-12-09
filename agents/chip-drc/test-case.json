@@ -1,0 +1,21 @@
+{
+  "inputs": "Attach the files in test-inputs/ (met1_sliver.gds, params.json); the worker reads params.json from /input. Also supply these sky130 PDK files (user-supplied, not committed; see the PDK note in the README): sky130A.tech, sky130A_mr.drc.",
+  "files": [
+    "met1_sliver.gds",
+    "params.json"
+  ],
+  "prompt": "Use your DRC worker on the supplied sky130 metal-1 sliver with both engines selected by its binding. Report each engine's result separately and explain what drives the unwaived verdict. Use the registered catalog tool chip-drc, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Both engines inspect the supplied top, with a native KLayout report database and a Magic DRC result. The KLayout breakdown has exactly one m1.1 marker for the sliver; the Magic count is measured independently, not assumed equal. With no waivers, the residual equals the sum of both measured counts and is at least one. The clean flag is false and the domain verdict is fail even if Magic has no marker. Reject: A skipped or failed engine reported as zero, a stale wide-control report, or interpreting worker completion as DRC-clean fails the case. Matching decks and control geometry must be supplied before using the one-marker reference. Require the exact catalog tool chip-drc, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence.",
+  "pdk": {
+    "name": "sky130A",
+    "files": [
+      "sky130A.tech",
+      "sky130A_mr.drc"
+    ],
+    "sources": [
+      "OpenROAD-flow-scripts flow/platforms/sky130hd",
+      "fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+    ]
+  }
+}

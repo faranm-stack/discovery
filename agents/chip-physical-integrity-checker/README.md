@@ -87,3 +87,9 @@ Services mounts must use the exact URI returned by `GetResourceContext`.
 
 Every file referenced by the envelope is SHA-256 hashed in provenance. Missing
 engines, inputs, PDK references, or required evidence fail closed.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use physical-integrity-checker to check the supplied netlist for continuous assignments and unmapped masters against the supplied Liberty. Name any offending master and keep the verdict scoped to those two checks. Use the registered catalog tool physical-integrity-checker, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `cells.lib`.

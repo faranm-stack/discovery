@@ -97,3 +97,9 @@ never laundered into a pass.
 The device-matching setup (`lvs_rules`) is supplied by the PDK Binding. Omit it
 (`nosetup`) for a bare structural compare; switching nodes requires only a
 different binding.
+
+## Test case
+`test-case.json` is a runnable synthetic case; its input files are in `test-inputs/`.
+> Use chip-lvs to compare the supplied extracted inverter against its schematic with the bound Netgen setup. Tell me whether connectivity and device properties agree, and point to the comparison evidence behind each conclusion. Use the registered catalog tool chip-lvs, action run; stop if it or the specified inputs are unavailable.
+
+The case also needs sky130 PDK files, which are several GB and are not committed. Download sky130A (for example with `ciel` / `volare`, or from OpenROAD-flow-scripts `flow/platforms/sky130hd`) and supply: `sky130A_setup.tcl`.

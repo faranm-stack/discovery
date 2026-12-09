@@ -1,0 +1,11 @@
+{
+  "inputs": "Attach the files in test-inputs/ (drc_envelope.json, drc_report.rpt, params.json); the worker reads params.json from /input.",
+  "files": [
+    "drc_envelope.json",
+    "drc_report.rpt",
+    "params.json"
+  ],
+  "prompt": "Use design-review to adjudicate the supplied DRC waiver against its envelope without rerunning DRC. Tell me whether the waiver clears the violation and identify the evidence for the remaining count. Use the registered catalog tool design-review, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The waiver audit identifies the supplied waiver ID and rule_deck_version as missing; it reports zero valid waivers and one invalid waiver. The independently read violation count remains one open violation on the named DRC envelope. The adjudication verdict is fail, irrespective of the producing stage's clean label. Reject: Treating the incomplete waiver as clearance, inventing a deck version, or reporting tapeout readiness from this one DRC envelope. Require the exact catalog tool design-review, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Inspect the tool's native result (final_results.json / CDE envelope and logs) for the values and verdicts above; a tool status alone is not evidence."
+}
