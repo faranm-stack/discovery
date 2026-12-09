@@ -1,6 +1,6 @@
 # Moisturizer formulation — fixed input prompt
 
-Use the text below at Step 2. The five rows are **supplied synthetic demonstration observations**, not newly measured clinical or lab data. The four remaining rounds are the owner's planning horizon, not authorization to run four rounds. Produce **batch 2 only**. The typographic JSON sketch describes the fields; write actual output as valid JSON using [the schema](batch-2.schema.json). A [numeric CSV](round-1-observations.csv) contains the same rows; its TEWL column is a positive percent reduction.
+Step 2 uses this brief and the [five sample observations](round-1-observations.csv) to plan **batch 2**. The starting data are synthetic; the TEWL column is a positive percent reduction in water loss. Use the [JSON schema](batch-2.schema.json) for the lab handoff.
 
 ```text
 We’re starting a new moisturizer project and I’d like your help planning the lab work.

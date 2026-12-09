@@ -9,7 +9,7 @@ the scenario README for the appropriate starting point.
 | --- | --- | --- | --- | --- | --- |
 | [BioPharma](biopharma/README.md) | [CDK Target Selection and Lead Discovery](biopharma/cdk-frozen-reference/README.md) | Reruns the analysis of a CDK lead-discovery campaign from its saved results and checks it against the validated reference. | GPT-6 Astra | About 1.5 hours the first time (45 min setup, 45 min run) | Ready to run from its guide link; all required files available. Fresh end-to-end run not yet recorded. |
 | [Bookshelf](bookshelf/README.md) | [SCLC treatment literature research](bookshelf/sclc-literature/README.md) | Builds a Bookshelf from 15 open-access papers and answers a cited research question. | GPT-6 Astra | About 15 to 25 minutes | Available. Tested end to end on Windows 11 x64. |
-| [Chemistry and Materials Science](cms/README.md) | [Moisturizer formulation](cms/moisturizer-formulation/README.md) | Use five supplied observations and 14 skincare papers to propose the next five lab formulations. | GPT-6.1-sol (specified) | Full run not measured | [Guide and sources for review](cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers); public indexing permissions and an independent passing run are pending. |
+| [Chemistry and Materials Science](cms/README.md) | [Moisturizer formulation](cms/moisturizer-formulation/README.md) | Use five sample formulations and 14 skincare papers to plan the next five experiments. | GPT-6.1-sol | Full run not measured | [Guide and paper sources](cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) available. Requires permission to index all 14 papers; end-to-end validation pending. |
 
 Run times come from each scenario's measured run and vary with your machine and network.
 Found a problem? [Report it](https://github.com/microsoft/discovery/issues/new?template=validated-scenario-feedback.yml) with the scenario, the step and what you saw.
@@ -45,7 +45,7 @@ with a GitHub Copilot subscription to sign in.
 
 Each scenario README gives the exact clicks, the model and the guide link.
 Available now: **BioPharma** and **Bookshelf**.
-The CMS guide is available for review; do not treat it as a validated public run yet.
+For CMS, start with the [moisturizer checklist](cms/moisturizer-formulation/README.md#checklist) and check access to the reference papers before indexing.
 
 **Do I need Docker?** Usually not. Each README's **What you need** table has a
 **Container runtime** row. BioPharma and Bookshelf need none. Validated Scenarios that

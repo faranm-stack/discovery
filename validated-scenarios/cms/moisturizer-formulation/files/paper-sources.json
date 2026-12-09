@@ -1,10 +1,10 @@
 {
   "id": "cms-moisturizer-round-2-paper-sources",
-  "version": 1,
+  "version": 2,
   "checkedOn": "2026-12-08",
-  "scope": "14 publications matched to the historical skincare Bookshelf source files using their title pages and bibliographic identifiers. Original item 04 is absent. No article files are distributed here.",
-  "editions": "PDF bytes and SHA-256 below apply only to the linked public NLM editions, not the historical shelf blobs or the separately supplied protected archive. Use the sourceName as the local filename. Never treat a DOI landing page as the PDF.",
-  "rights": "NLM license codes describe the identified public copies; read each article's license, check attribution and whether the intended indexing, processing and use are permitted. NC/ND/SA conditions may apply. No blanket commercial-use or redistribution permission is asserted. Stop if a necessary right or permitted copy is missing.",
+  "scope": "The 14 publications used for the skincare Bookshelf. IDs follow the original reading list, which has no item 04. The repository contains references, not papers.",
+  "editions": "Use sourceName as the local filename. A non-null publicPdf identifies the exact public edition checked by size and SHA-256. For paper 11, referencePdf identifies the edition used in the reference shelf, not the bytes served by the reader link. If you have permission for a different edition, record its own source, size and SHA-256.",
+  "rights": "Use each paper only if its terms or your organization's license permit uploading and indexing it for this purpose. Preserve attribution; some licenses are noncommercial or restrict adaptations. Free reading access is not an indexing license.",
   "licenseMetadata": "For each non-null publicPdf, the adjacent JSON object at the same NLM URL with the .json extension records the article identifiers and license_code.",
   "papers": [
     {
@@ -65,7 +65,13 @@
       "id": "11", "sourceName": "11_vitamin_c.pdf",
       "title": "Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications",
       "doi": null, "articleUrl": "https://pubmed.ncbi.nlm.nih.gov/29104718/", "publisherUrl": "https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/", "pmid": "29104718", "pmcid": "PMC5605218", "licenseCode": null, "publicPdf": null,
-      "note": "Al-Niaimi and Chiang, 2017. Title and authors match the source PDF. No DOI listed in the indexed record. Publisher HTML/read access does not establish a permitted customer-indexable PDF. Obtain a lawful copy and record its edition, rights, byte size and hash before use; otherwise stop."
+      "authors": ["Firas Al-Niaimi", "Nicole Yi Zhen Chiang"],
+      "citation": "Journal of Clinical and Aesthetic Dermatology. 2017;10(7):14–17.",
+      "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/",
+      "readerPdfUrl": "https://europepmc.org/articles/PMC5605218?pdf=render",
+      "permissionsUrl": "https://jcadonline.com/permissions/",
+      "referencePdf": {"bytes": 80795, "sha256": "8817b4553e9e00fc202340ee6cc5b60dd5a0ef0b1fb0481038b508195be65447"},
+      "note": "PubMed lists no DOI. Europe PMC lists a free reader PDF, not an open-access license. The reader URL is for manual access, not a verified automated download. Confirm permission for Bookshelf indexing before using any edition."
     },
     {
       "id": "12", "sourceName": "12_os01_peptide_barrier.pdf",

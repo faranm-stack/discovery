@@ -2,11 +2,11 @@
 
 | Validated Scenario | Description | Availability |
 | --- | --- | --- |
-| [Moisturizer formulation](moisturizer-formulation/README.md) | Use skincare literature and five supplied observations to propose the next five lab formulations. | In preparation: guide and bibliography available; customer indexing permissions and an independent passing run are pending. |
+| [Moisturizer formulation](moisturizer-formulation/README.md) | Use skincare literature and five sample formulations to plan the next five experiments. | Guide available. Requires permission to index all 14 papers; end-to-end validation pending. |
 
 ## Supporting files
 
-Review the [warm-start guide and its 14-paper bibliography](moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) and the [supporting files](moisturizer-formulation/README.md#supporting-files). The next batch is a proposal, not a measured formulation or a completed validation.
+See the [14 reference papers](moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) and [scenario inputs](moisturizer-formulation/README.md#whats-in-the-files).
 
 ## Contribute a Validated Scenario
 

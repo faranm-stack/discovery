@@ -1,33 +1,33 @@
 # Validated Scenario — CMS: Which five moisturizer formulations should we test next?
 
-**Test copy on this fork; no passing customer run is claimed.** Start here or in the [scenario README](README.md). This guide contains the [three prompts](#copy-paste-prompts-same-as-the-readme), the [manual Bookshelf form and timing instructions](#create-the-bookshelf-manually), the [14 paper sources](#reference-papers), the five starting observations and the 15 checks. It does not host PDFs or require the original shared demo project.
+Use five sample formulations and 14 skincare papers to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report. Start with the [three prompts](#copy-paste-prompts-same-as-the-readme) or the [short checklist](README.md#checklist).
 
-**How this Validated Scenario runs:** The user has five supplied observations and wants a plan for the next lab batch. Do only the step the user sends. In setup, explain the experiment, obtain permission for downloads, and help the **user** build a Bookshelf manually. In Step 2, obtain permission before the optimizer runs. In Step 3, assess the new artifacts against the 15 checks. Do not start a cold design, simulate lab results, execute later rounds, or use a prewritten literature review instead of the shelf. Reading this guide is not approval for any action.
+**How it works:** During setup, chat checks your inputs, shows the [Bookshelf form steps](#create-the-bookshelf-manually), and asks you to create the shelf. It waits for you to confirm that indexing succeeded before asking the shelf a test question. In Step 2 you approve the model fit and receive your five proposals. In Step 3 you check the three files against the 15 criteria. Send one prompt at a time.
 
 ### Required files
 
-Use the guide and all four inputs from **one revision of this branch**. The links below open the repository files. Use the raw download to preserve exact bytes. If you already have the files, attach the guide, supply the inputs from the same revision and send the same Step 1 prompt. A missing or mismatched input is a setup blocker, not permission to improvise it.
+Use the guide and all four inputs from **the same revision**. The assistant can download and check them after you agree. If you already have them, attach the guide and make the other files available in the same project. Check file sizes and SHA-256 hashes before using them.
 
 | Input | Bytes | SHA-256 | Why it is needed |
 |---|---:|---|---|
-| [Fixed round-two input](files/round-2-input.md) | 4747 | `0e458dcbc53b0260bf7abafcc5792b3b38521810d1fd0582be59ef66cf734b87` | Andre's problem statement, original observations, targets and requested deliverables. |
+| [Formulation brief](files/round-2-input.md) | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Product requirements, sample observations, targets and requested outputs. |
 | [Round-one observations](files/round-1-observations.csv) | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | The same five rows in machine-readable form; no thousands separators. |
 | [Batch-two JSON schema](files/batch-2.schema.json) | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Validate the lab handoff: batch number, count, factor names, types, bounds and rationale. |
-| [Paper-source register](files/paper-sources.json) | 9694 | `6e0c9d1dd9f7f13b8099ecf4afcdcc80ff7fb1ab5146c33d1a3184ad59bf51e9` | Original publication identifiers, license records and edition-specific download links, sizes and hashes. |
+| [Paper sources](files/paper-sources.json) | 10098 | `630fc8164727c01c09b0b2b290dfc4538356ca05dc109ad0223c4d750a37abb4` | Article identifiers, license information and edition-specific checksums. |
 
-The **14 papers** are additional inputs, not repository attachments. See [Reference papers](#reference-papers). Thirteen pinned public PDFs total 25,294,909 bytes; that is **not** the size of the full corpus or its index. For paper 11 the publication is known but a permitted, pinned customer input is not yet established. Do not start the run with only 13 papers.
+The [14 papers](#reference-papers) are separate inputs. Thirteen public PDF editions total 25,294,909 bytes. For paper 11, use the [publisher’s article](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/) to identify your permitted copy. Its reference-edition checksum is in the paper list. Do not start indexing unless you can use all 14 papers.
 
-**Raw downloads on the test branch:** [guide](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md) · [fixed prompt](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) · [CSV](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) · [schema](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) · [paper register](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json). Record the fork commit you use. For an immutable download, replace `refs/heads/docs/cms-moisturizer-warm-start` in every raw link with that same commit SHA.
+**Download the files:** [guide](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md) · [formulation brief](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) · [observations CSV](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) · [output schema](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) · [paper sources](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json).
 
 ## Copy-paste prompts (same as the README)
 
-Paste one box per step in the same chat and wait for the result. These are the only three prompts you need, whether the assistant downloads the inputs or you supply them. Answer the setup and execution questions as they appear; their presence here is not approval. The scientific brief in section 6 is an input for the assistant, not a fourth prompt.
+Paste one box per step in the same chat. Wait for each step to finish and answer any questions as they appear. You do not need to paste the formulation brief separately.
 
 ### Step 1: Set up and confirm the environment
 
 ```text
 Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use the attached guide and files if I supplied them. Explain how we'll use the five observations. Check Scientific Reasoning, both models and bo-doe. Ask before downloading anything, then verify the inputs. Show the numbered Bookshelf form steps in chat; I'll create and time it myself. Wait for me to confirm indexing is finished, then ask the shelf a test question and show its source. Tell me Ready or Blocked and why. Don't fit a model yet.
+Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 14 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 14 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
 ```
 
 When chat pauses, follow [Create the Bookshelf manually](#create-the-bookshelf-manually). Return to chat after indexing. Send Step 2 **only** when the assistant reports **Ready**.
@@ -35,7 +35,7 @@ When chat pauses, follow [Create the Bookshelf manually](#create-the-bookshelf-m
 ### Step 2: Run the experiment
 
 ```text
-Use the guide's fixed brief and the five supplied observations, 1.1 to 1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to fit the six outcomes and propose five formulations for batch 2. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Label predictions and uncertainty. Stop there; don't simulate measurements or start another round.
+Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Stop after this batch.
 ```
 
 ### Step 3: Verify your results against the validated reference
@@ -49,23 +49,23 @@ Check this run against all 15 criteria in section 6. Show a table with the resul
 | Field | Value |
 |---|---|
 | Scientific question | Given five observations of a light, pumpable lotion, which five formulations should the lab test next, and why? |
-| Audience / scope | Chemistry and Materials Science (CMS); formulation scientists and experimental planners. One transition from round 1 to round 2. |
+| Audience | Formulation scientists and experimental planners in Chemistry and Materials Science (CMS). |
 | Reused / recomputed | Reuse the fixed observations and the specified publications. Build and query a fresh shelf; fit the models and select a fresh batch. Do not regenerate the observations. Proposed values may vary; reproduce the checks, not a particular optimum. |
-| Owner / route | Andre Assis; reference workflow on Discovery Services; working profile `cms-moisturizer-round-2`. The desktop walkthrough below is for a manual trial. Record the route actually used; neither the new package nor a local optimizer run has a recorded 15/15 result. |
+| Owner / configuration | Andre Assis; Discovery Services reference workflow, `cms-moisturizer-round-2`. Record whether your run uses Services or the desktop app. |
 
 ## 2. Configuration matrix
 
 | Component | Configuration and evidence |
 |---|---|
-| Reasoning and models | Enable **Scientific Reasoning**. Andre specifies **GPT-6.1-sol** for both the base model and Bookshelf answer generation. Record the actual selection for each. If a newer or equivalent model is used, label it a different profile; do not describe it as the tested reference. Provider revision, sampling settings and seed: not established. |
-| Agents and tool | A reasoning session with access to the skincare Bookshelf and [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) (catalog metadata 1.0.0). Its bound `bodoe` tool does the numerical work. A separate [bookshelf-researcher](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bookshelf-researcher) can perform the literature task if available; a recorded shelf query and answer are required either way. No simulator or additional runner skill is required by this recipe. |
+| Reasoning and models | Enable **Scientific Reasoning**. Use **GPT-6.1-sol** for chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record the actual selections. |
+| Agents and tool | The reasoning session queries the skincare Bookshelf. [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) (1.0.0) fits the models using its bound `bodoe` tool. If available, [bookshelf-researcher](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bookshelf-researcher) can handle the literature step. Retain the shelf query and answer with the run. |
 | Sequence | Manual indexing → check retrieval → ask the shelf for formulation evidence → give the evidence and five observations to bo-doe → fit, select five, report → verify. No particular number of child tasks is a pass criterion. |
 | Fixed training input | Eight ingredient percentages by mass plus pH; six response columns. TEWL means transepidermal water loss. The TEWL values are **positive percent reductions**, not absolute readings. IDs 1.1–1.5 are synthetic observations from the owner; do not represent them as new human-subject measurements. |
 | Access / infrastructure | Use an existing authorized project, shelf capability, matching models and a functioning bo-doe tool binding. A catalog manifest is not a deployed agent. No cloud provisioning, resource resizing, alternate solver or hidden fallback is part of the three prompts. |
 
 ### Reference papers
 
-Original publications are linked below; abbreviated labels are for navigation only. [The register](files/paper-sources.json) gives full titles, original filenames, PMIDs, PMCIDs, NLM license codes and direct public-edition PDFs where verified. The historical source set intentionally has **no item 04**. Retain attribution. Read access is not permission to upload papers to a service, share an index, or reuse materials commercially. Check the applicable terms for the intended use before ingestion, especially NC/ND/SA restrictions. Do not replace titles, use protection notices as documents, or re-host PDFs in Git.
+Use the table to find each paper. The [source list](files/paper-sources.json) gives the full title, filename, edition and checksum. The numbering skips 04; there are 14 papers. Before uploading, make sure the license for each copy permits Bookshelf indexing for your intended use. Some licenses restrict commercial use or adaptations.
 
 | Source ID | Publication | Original identifier | File for manual setup (if permitted) |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Original publications are linked below; abbreviated labels are for navigation on
 | 08 | Morgado-Carrasco et al. — 28-day split-leg xerosis trial | [10.1111/jocd.70898](https://doi.org/10.1111/jocd.70898) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13158435.1/PMC13158435.1.pdf) |
 | 09 | Ratz-Łyko et al. — Cosmetic formulations containing Centella extract | [10.4103/0250-474x.180247](https://doi.org/10.4103/0250-474x.180247) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC4852572.1/PMC4852572.1.pdf) |
 | 10 | Witkowska et al. — Topical Centella in wound healing | [10.3390/pharmaceutics16101252](https://doi.org/10.3390/pharmaceutics16101252) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf) |
-| 11 | Al-Niaimi & Chiang — Topical Vitamin C and the Skin | [PubMed 29104718](https://pubmed.ncbi.nlm.nih.gov/29104718/) · [publisher](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/). No DOI listed. | No pinned public PDF. Supply your own permitted, readable edition or stop. |
+| 11 | Al-Niaimi & Chiang — *Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications* (2017) | [PubMed 29104718](https://pubmed.ncbi.nlm.nih.gov/29104718/) · [publisher full text](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/). No DOI listed. | Save your authorized PDF as `11_vitamin_c.pdf`. Check [publisher permissions](https://jcadonline.com/permissions/) if your license does not cover indexing. |
 | 12 | Zonari et al. — OS-01 peptide and the skin barrier | [10.1111/jocd.70169](https://doi.org/10.1111/jocd.70169) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11975214.1/PMC11975214.1.pdf) |
 | 13 | Ash et al. — Review of topical exosome and peptide therapies | [10.1093/asjof/ojae017](https://doi.org/10.1093/asjof/ojae017) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11023079.1/PMC11023079.1.pdf) |
 | 14 | Shi et al. — Bakuchiol and Terminalia chebula for facial photoaging | [10.1002/hsr2.71629](https://doi.org/10.1002/hsr2.71629) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC12715343.1/PMC12715343.1.pdf) |
@@ -92,17 +92,19 @@ Original publications are linked below; abbreviated labels are for navigation on
 
 - Use a project with an authorized Bookshelf, enabled Scientific Reasoning, the two model selections and an invocable `bo-doe` agent with its tool bound. If a capability is absent, request it from the project operator; do not install or provision silently.
 - Assemble the four [required files](#required-files) and confirm access **and intended-use rights** for all 14 publications. Do not use the [older archive inventory](files/corpus.manifest.json) as a public PDF download list. Its hashes are for different bytes.
-- No internal shelf URL, SharePoint access, paid paper collection, simulated-lab agent or simulator script should be needed by a public customer. If no permitted source exists for a required paper, report **blocked** rather than silently testing a different corpus. A separately agreed replacement set needs its own validation.
+- If a required paper is unavailable for your intended use, stop before indexing and report the paper ID. Omitting or substituting a publication changes the reference set.
 
 ## 5. Setup — one reproducible reference path
 
 1. **Open a project and chat.** In the desktop app: **Projects → New project** → choose an empty folder (for example `Validated-Scenario-CMS-Moisturizer`) → **Open local project → New session**. In Services, start a fresh session in your authorized test project instead. Select **GPT-6.1-sol** as the base model, enable **Scientific Reasoning**, and check that `bo-doe` and the Bookshelf query tool are available there. Record the actual models, tool and route. Don't provision a project or run a fit to check readiness.
 2. **Check the four inputs.** Use the [Required files](#required-files) table. Make the CSV available to the optimizer; for Services, upload it to your project storage and select it as an input so bo-doe can read it under `/input`. The CSV contains exactly IDs 1.1–1.5. Keep it **out** of the Bookshelf; the shelf is for papers only.
-3. **Prepare one folder of papers.** Use `cms-papers` in your project. After consent, download the permitted editions from the [paper register](files/paper-sources.json), using each `sourceName`; compare the byte count and hash to **that edition's** values. If you supply a different authorized edition, record its source, permission, size and hash separately. Paper 11 has no pinned public download. If you cannot supply a permitted, readable copy, **stop before uploading**. Check all 14 for actual article text, not an HTML page, an empty scan, or a protection notice. Do not remove protections or substitute a paper with a similar title.
+3. **Prepare one folder of papers.** Save the 14 readable PDFs in `cms-papers`, using each `sourceName` from the [paper list](files/paper-sources.json). After consent, the assistant can download permitted, checksum-verified editions. Paper 11 is available to read from the [journal](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/); supply it manually **only if you may index it**. Compare it to `referencePdf` if using the same edition; otherwise record the authorized edition’s source, size and hash. Do not treat a landing page or protection notice as the paper. If any input or permission is missing, stop here.
 
 ### Create the Bookshelf manually
 
-**You do this part, not chat.** The assistant should show these steps in its visible reply and wait. The following labels are for the Discovery desktop form. If using the Services interface, use the equivalent controls in the authorized project to select the same papers and answer model, then record its actual indexing result. Do not assume the desktop shelf is synchronized to Services.
+**Chat asks; you create the Bookshelf.** Once the 14 inputs are ready, the assistant must show the numbered form steps below in its visible reply, then ask: **“Please create the Bookshelf using the steps above. Does it show Successful for all 14 papers?”** Offer **Yes, it shows Successful**, **Not yet — show me the steps**, and **It shows Failed** as buttons if supported; a typed reply also works. On **Not yet**, show the steps again and wait. On **Failed**, ask for the error and stop. Do not create the shelf on the user’s behalf or query it while indexing. Run the cited test question only after **Yes**.
+
+These labels are for the desktop app. In Discovery Services use the corresponding Bookshelf controls in your project. A shelf created in one is not automatically available in the other.
 
 1. Open **AI capabilities → Bookshelves → New bookshelf**. If prompted to **Use Copilot answers**, proceed only if sending these documents for processing is permitted for your account and intended use.
 2. On **1. Details**, use a new name, such as **`cms-skincare`**. If that name is already in use, choose a new one and tell chat the exact name; do not overwrite or delete the existing shelf. **Description:** `14 skincare publications for planning the next five moisturizer experiments.` **Answer generation:** select **GPT-6.1-sol** and record it; if using a newer or equivalent model, record the change. Leave **Embedding model** at the project default and record what is shown. If **Instructions for use** appears, enter: `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.` Click **Next**.
@@ -114,7 +116,7 @@ Original publications are linked below; abbreviated labels are for navigation on
 
 ## 6. Fixed prompt + matching output
 
-The Step 2 prompt tells the assistant to read the **[complete fixed input](files/round-2-input.md)** and [CSV](files/round-1-observations.csv); you do not need to paste the brief or retype the table. This is a light, pumpable, non-sticky daily lotion for normal-to-dry skin. The five rows below are the entire starting dataset. They are **synthetic observations supplied for this exercise**, not real lab or clinical measurements. The emollient blend stays fixed internally. Do not substitute the historical cold-start task.
+The Step 2 prompt uses the **[formulation brief](files/round-2-input.md)** and [CSV](files/round-1-observations.csv); you do not need to retype them. The goal is a light, pumpable, non-sticky daily lotion for normal-to-dry skin. The five rows below are synthetic starting observations, not new clinical or lab measurements. The composition of the emollient blend is fixed.
 
 | ID | Glycerin | Niacinamide | HA | Peptide | Centella | Ceramide | Emollient | Carbomer | pH | Hydration ↑ % | TEWL reduction % | Viscosity (cP) | Tack | Stability | USD/kg |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,7 +130,7 @@ The first eight factor columns are percentages by mass; HA means hyaluronic acid
 
 The target profile is day-28 hydration increase $\ge 40\%$, day-28 TEWL reduction $\ge 25\%$, viscosity $3{,}000$–$10{,}000\,\mathrm{cP}$, tack $\le 3.5$ on the $1$–$10$ scale, accelerated stability score $\ge 90$ on the $0$–$100$ scale, and raw-material cost $\le 4.60$ US dollars per kg. These are simultaneous **design targets**, not required measured outcomes of a batch that has not been tested. For context, observation 1.3 meets the first five but costs 5.60 US dollars per kg; **none** of the five meets the cost ceiling. Niacinamide, peptide, Centella and ceramide never vary in these five rows. Do not attribute independent effects to those ingredients from this dataset; mark literature-based assumptions, model predictions and uncertainties separately.
 
-**Stop at the next batch.** Four additional rounds (20 new experiments) are the program budget; this run allocates only the **first five**. Return links to all three artifacts from this run:
+**Results:** The lab can test five formulations at a time. Explain how the proposed five use the remaining budget, and return links to these three files:
 
 | Output | What the reviewer opens |
 |---|---|
@@ -136,7 +138,7 @@ The target profile is day-28 hydration increase $\ge 40\%$, day-28 TEWL reductio
 | `recommendation.md` | A manuscript-style report: executive summary, methods, cited evidence or labeled judgment, predictions and uncertainty for the six outcomes for each proposed formulation, trade-offs, what each proposal learns and visuals. Keep observed and predicted values clearly labeled. |
 | `report.html` | A self-contained, interactive report telling the same story. Open it offline and exercise a real control (e.g. select a formulation to see its predicted outcomes); no CDN, remote plot, or missing sidecar required. |
 
-**Matching output is criteria-based.** There is no supplied golden batch or verified new-run report. For verification, show one row per criterion with the observation or artifact supporting it. A measured failure is **FAIL**. Mark missing evidence as **not verified**, a run that did not start as **NOT RUN**; neither counts as PASS. The overall target is **15 PASS, zero failures, no missing evidence**.
+Different runs can propose different formulations. Verify the result against the checks below, not a fixed list of recipes. Show one row per check with its evidence. Mark an observed failure **FAIL**, missing evidence **not verified**, and a run that did not start **NOT RUN**. A passing run has **15 PASS**, zero failures and no missing evidence.
 
 | # | Owner's acceptance check | Evidence needed from this run |
 |---:|---|---|
@@ -160,7 +162,7 @@ For criterion 14, each of the eight ingredient entries is a percentage by mass; 
 
 ## 7. Expected runtime
 
-Setup/download, a cold model fit and recommendation, report generation and verification have not been timed for this package. Record them separately in a customer-path run. The **historical** Services index recorded 14 processed, zero failed, with 5 min 9 s from indexing start to finish (7 min 58 s including enrichment). That historical measurement is not a pass for this package or a performance guarantee. Do not include 28 days of lab time: no new lab round occurs here.
+Record setup, indexing, model fitting and verification separately. A reference Services shelf indexed 14 papers with zero failures in **5 min 9 s** (**7 min 58 s** including enrichment). The timing criterion applies to indexing in **your** run. Total time for this configuration has not been measured.
 
 ## 8. Troubleshooting, cleanup and extensions
 
@@ -172,7 +174,7 @@ Setup/download, a cold model fit and recommendation, report generation and verif
 ## 9. Publication checklist
 
 - [x] Warm-start prompt, synthetic observations, output contract and 15 owner criteria documented; three step prompts shared with the README.
-- [x] Fourteen source identities verified; 13 DOI/public PDF pins and one PubMed/publisher entry; no paper content, protected downloads or private service links included.
-- [ ] Confirm legal access and indexing terms for the intended external customer profile, including a pinned permitted input for paper 11 and applicable NC/ND/SA terms.
+- [x] Fourteen publication identities verified: 13 DOI-linked public editions and one journal article identified by PMID/PMCID. Reference-edition size and checksum recorded for paper 11. No papers are redistributed here.
+- [ ] Confirm a public indexing route for the intended use, including rights for paper 11 and any noncommercial or adaptation restrictions on the other papers.
 - [ ] Andre reviews fidelity to the owner scenario. An independent user runs setup, batch 2 and verification from permitted inputs only, and records the model, timings, evidence and all three outputs.
 - [ ] Mark publicly runnable only when published links work and the customer-path result is 15/15 with no missing evidence.

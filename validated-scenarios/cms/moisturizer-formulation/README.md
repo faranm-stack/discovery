@@ -1,30 +1,28 @@
 # Validated Scenario CMS — Which five moisturizer formulations should we test next?
 
-**Test copy on this fork; no passing run is claimed.** Start with [Step 1](#step-1-set-up-and-confirm-the-environment). The [full guide](Validated-Scenario-CMS-Moisturizer-Formulation.md) has the same three prompts, the [manual Bookshelf walkthrough](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually), and the [14-paper list](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers).
-
-**Before you index:** 13 papers have a checked public PDF. For [paper 11](https://pubmed.ncbi.nlm.nih.gov/29104718/), bring a readable copy you have permission to index and record its source and checksum. The public record is not a PDF. If any paper is missing or its terms don't permit your use, stop at setup; don't silently run with 13.
+Use five sample formulations and a Bookshelf of skincare research to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report explaining the predictions and trade-offs.
 
 ## Checklist
 
-1. Open a new Discovery session in a project where you can use Scientific Reasoning, a Bookshelf and **bo-doe** (Bayesian optimization / design of experiments). [Project and chat setup](#before-you-start-open-a-project-and-a-chat).
-2. Select **GPT-6.1-sol** for the session and for Bookshelf answers. This is the owner's specified setup, not a claim that this package has passed.
-3. [Set up and confirm](#step-1-set-up-and-confirm-the-environment). You create the Bookshelf; record how long indexing takes. Stop if the corpus is unconfirmed.
-4. [Run one round](#step-2-run-the-experiment). Use the five supplied rows to **propose** five more. No physical or simulated experiments run.
-5. [Check the result](#step-3-verify-your-results-against-the-validated-reference). Open the lab JSON, the written recommendation and the interactive report. Check all 15 criteria.
+1. [Open a project and a new session](#before-you-start-open-a-project-and-a-chat) with **Scientific Reasoning**, Bookshelves and the **bo-doe** experiment-planning agent.
+2. Select **GPT-6.1-sol** for chat and, when you create the Bookshelf, for its answers.
+3. [Set up](#step-1-set-up-and-confirm-the-environment). Chat checks your inputs, gives you the form values and asks **you** to create the Bookshelf.
+4. [Plan the next five experiments](#step-2-run-the-experiment). Send this prompt after chat confirms the shelf is ready.
+5. [Verify the results](#step-3-verify-your-results-against-the-validated-reference). Open your three files and check the 15 results.
 
 ## What this Validated Scenario does
 
-Imagine your team has tried five versions of a light face lotion. Which five should it make next? Discovery consults the skincare papers, then uses **bo-doe** to fit models to the five supplied observations. It weighs six goals together: hydration, reduced water loss through the skin, viscosity, tack, stability and cost.
+The lotion needs to hydrate skin, reduce water loss, pump easily, feel non-sticky, remain stable and meet a cost limit. One of the five supplied formulations meets the other five targets but costs **$5.60/kg** against a **$4.60/kg** limit.
 
-The result is a **lab plan**, not a winning product. You get five proposed recipes, why each is worth trying, predicted outcomes and a statement of uncertainty. The starting observations are synthetic demonstration data. There are no measured results for the proposed recipes. We stop at the handoff from round 1 to round 2; the cold start, lab simulator and later rounds are not part of this scenario.
+Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and design of experiments) to fit a model for each outcome. For each proposed formulation you’ll see why it is worth testing and where the model is uncertain. The five starting observations are synthetic example data; the values for the next five are predictions, not measurements.
 
 ## What you need
 
 | Requirement | Details |
 |---|---|
-| Discovery project | Andre's reference environment is Discovery Services. To try the desktop app, check that **the same session** can query your shelf and use a working [bo-doe agent](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe). A local shelf is not automatically a Services shelf. Record which route you actually test. |
-| Models | Specified base and Bookshelf answer model: **GPT-6.1-sol**. If unavailable, record the newer version or equivalent model actually used and label it a different profile; do not claim validation of the specified profile. |
-| Papers | The 14 works in the [source register](files/paper-sources.json), from the original DOI/publisher or an authorized open-access source. A public download is not blanket permission for commercial use or indexing. Do not upload protected copies or substitute papers. |
+| Discovery project | Use Discovery Services, or a desktop project where **the same session** can query your shelf and invoke [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe). A desktop shelf is not automatically available in Services. |
+| Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
+| Papers | Gather the [14 reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) in editions you may index. Paper 11, [*Topical Vitamin C and the Skin*](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/), is free to read; use it in the shelf only if your organization has permission. [Publisher permissions](https://jcadonline.com/permissions/). If a required paper cannot be used, stop before indexing. |
 | Container runtime | None on the desktop if bo-doe runs in Services. For a local bo-doe tool, use an already configured tool and running Podman or Docker engine. The local optimizer route has not been validated for this scenario. |
 | Computer / disk | No client OS, architecture or storage minimum has been validated for this package. The project needs space for the approved papers, their index and the output files. |
 
@@ -32,15 +30,15 @@ The result is a **lab plan**, not a winning product. You get five proposed recip
 
 | Stage | Time |
 |---|---|
-| Setup | Not measured. Time paper acquisition separately from indexing. |
-| Index the Bookshelf | Required: **under 20 minutes**. The historical Services shelf recorded about 5 min 9 s of indexing (about 7 min 58 s from enrichment start to index end). Measure your own run; this is not a guaranteed time. |
-| Propose five / verify the three outputs | Not measured. Record each separately; do not include a 28-day lab wait. |
+| Gather the inputs | Not measured. Record this separately from indexing. |
+| Index the Bookshelf | A reference Services shelf indexed the 14 articles in **5 min 9 s**. The criterion for your run is **under 20 minutes**. |
+| Recommend and verify | Not measured end to end. Record the time for the recommendation and the time to verify the three files separately. |
 
 ## What's in the files
 
-- [Fixed input prompt](files/round-2-input.md) and [round-1 observations](files/round-1-observations.csv): the same five inputs and six outcomes per row. Use these, not the earlier cold-start task.
+- [Formulation brief](files/round-2-input.md) and [five observations](files/round-1-observations.csv): nine formulation settings and six outcomes for each experiment.
 - [Lab JSON schema](files/batch-2.schema.json): the format and bounds for the next five experiments. It contains no example results.
-- [Paper-source register](files/paper-sources.json): the 14 works in the actual shelf source, original identifiers, access information, and bytes/hashes for the 13 verified public editions. Paper 11 has a PubMed record, with no DOI listed. No PDFs are hosted here. The [older archive inventory](files/corpus.manifest.json) is not a download list.
+- [Paper sources](files/paper-sources.json): titles, article links, use terms and checksums for identifying the correct editions. The papers stay with their publishers and archives.
 
 ## Before you start: open a project and a chat
 
@@ -48,24 +46,24 @@ In the desktop app, go to **Projects → New project**, choose an empty folder s
 
 ## Run it in three steps
 
-Paste **one box per step**, in order, in the same chat. Wait for each step to finish. Step 1 contains the guide link. If you prefer to download the inputs yourself, attach the [guide and files from this branch](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files) first and use **the same three boxes**. The longer scientific brief is an input to Step 2, not a fourth prompt.
+Paste **one box per step** in the same chat. Wait for each step to finish. Step 1 contains the guide link. If you already downloaded the [guide and inputs](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files), attach them and use the same prompts.
 
 ### Step 1: Set up and confirm the environment
 
 ```text
 Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use the attached guide and files if I supplied them. Explain how we'll use the five observations. Check Scientific Reasoning, both models and bo-doe. Ask before downloading anything, then verify the inputs. Show the numbered Bookshelf form steps in chat; I'll create and time it myself. Wait for me to confirm indexing is finished, then ask the shelf a test question and show its source. Tell me Ready or Blocked and why. Don't fit a model yet.
+Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 14 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 14 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
 ```
 
-**Your manual step:** After checking the papers, open **AI capabilities → Bookshelves → New bookshelf** in the app. Follow the [form values and clicks in the guide](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually). Upload just the 14 permitted PDFs. Start your timer when indexing starts; wait for **Successful**, then return to the same chat. Don't send Step 2 until the shelf answers the test question with a named paper and the assistant says **Ready**.
+**What happens next:** Chat asks, **“Please create the Bookshelf using the steps above. Does it show Successful for all 14 papers?”** Open **AI capabilities → Bookshelves → New bookshelf**, follow the [numbered form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually), and time the indexing. Reply **Yes, it shows Successful**, **Not yet — show me the steps**, or **It shows Failed**. Chat waits; it does not create the shelf for you. Continue when its test answer names a paper and chat says **Ready**.
 
 ### Step 2: Run the experiment
 
 ```text
-Use the guide's fixed brief and the five supplied observations, 1.1 to 1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to fit the six outcomes and propose five formulations for batch 2. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Label predictions and uncertainty. Stop there; don't simulate measurements or start another round.
+Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Stop after this batch.
 ```
 
-**Done when:** You can open three files from this run. An agent's promise to create them is not an output.
+**Done when:** You can open the JSON, written recommendation and interactive report from your run.
 
 ### Step 3: Verify your results against the validated reference
 
@@ -77,4 +75,4 @@ Check this run against all 15 criteria in section 6. Show a table with the resul
 
 ## Supporting files
 
-See the [guide's required-file table](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files) for exact byte sizes and SHA-256 hashes. The [older prompt](files/moisturizer-prompt.md) and [archive inventory](files/corpus.manifest.json) remain as historical material only; neither replaces the warm-start prompt or a readable, confirmed Bookshelf.
+See [required files](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files) for sizes and checksums, and [reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) for the reading list. **Validation status:** a complete 15/15 run has not yet been recorded for this configuration.
