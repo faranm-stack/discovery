@@ -22,7 +22,7 @@ Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and de
 |---|---|
 | Discovery project | Use Discovery Services, or a desktop project where **the same session** can query your shelf and invoke [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe). A desktop shelf is not automatically available in Services. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
-| Papers | Gather the [14 reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) in editions you may index. Paper 11, [*Topical Vitamin C and the Skin*](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/), is free to read; use it in the shelf only if your organization has permission. [Publisher permissions](https://jcadonline.com/permissions/). If a required paper cannot be used, stop before indexing. |
+| Papers | Gather the [13 reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers). Each has a DOI, PDF link and checksum. Use editions you may upload and index for your intended use. |
 | Container runtime | None on the desktop if bo-doe runs in Services. For a local bo-doe tool, use an already configured tool and running Podman or Docker engine. The local optimizer route has not been validated for this scenario. |
 | Computer / disk | No client OS, architecture or storage minimum has been validated for this package. The project needs space for the approved papers, their index and the output files. |
 
@@ -31,7 +31,7 @@ Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and de
 | Stage | Time |
 |---|---|
 | Gather the inputs | Not measured. Record this separately from indexing. |
-| Index the Bookshelf | A reference Services shelf indexed the 14 articles in **5 min 9 s**. The criterion for your run is **under 20 minutes**. |
+| Index the Bookshelf | Not yet measured for these 13 papers. Time your run; the criterion is **under 20 minutes**. |
 | Recommend and verify | Not measured end to end. Record the time for the recommendation and the time to verify the three files separately. |
 
 ## What's in the files
@@ -52,10 +52,10 @@ Paste **one box per step** in the same chat. Wait for each step to finish. Step 
 
 ```text
 Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 14 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 14 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
+Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 13 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 13 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
 ```
 
-**What happens next:** Chat asks, **“Please create the Bookshelf using the steps above. Does it show Successful for all 14 papers?”** Open **AI capabilities → Bookshelves → New bookshelf**, follow the [numbered form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually), and time the indexing. Reply **Yes, it shows Successful**, **Not yet — show me the steps**, or **It shows Failed**. Chat waits; it does not create the shelf for you. Continue when its test answer names a paper and chat says **Ready**.
+**What happens next:** Chat asks, **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Open **AI capabilities → Bookshelves → New bookshelf**, follow the [numbered form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually), and time the indexing. Reply **Yes, it shows Successful**, **Not yet — show me the steps**, or **It shows Failed**. Chat waits; it does not create the shelf for you. Continue when its test answer names a paper and chat says **Ready**.
 
 ### Step 2: Run the experiment
 

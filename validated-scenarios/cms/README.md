@@ -2,11 +2,11 @@
 
 | Validated Scenario | Description | Availability |
 | --- | --- | --- |
-| [Moisturizer formulation](moisturizer-formulation/README.md) | Use skincare literature and five sample formulations to plan the next five experiments. | Guide available. Requires permission to index all 14 papers; end-to-end validation pending. |
+| [Moisturizer formulation](moisturizer-formulation/README.md) | Use 13 skincare papers and five sample formulations to plan the next five experiments. | Guide available; end-to-end validation pending. |
 
 ## Supporting files
 
-See the [14 reference papers](moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) and [scenario inputs](moisturizer-formulation/README.md#whats-in-the-files).
+See the [13 reference papers](moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) and [scenario inputs](moisturizer-formulation/README.md#whats-in-the-files).
 
 ## Contribute a Validated Scenario
 

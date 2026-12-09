@@ -1,11 +1,12 @@
 {
   "id": "cms-moisturizer-round-2-paper-sources",
-  "version": 2,
+  "version": 3,
   "checkedOn": "2026-12-08",
-  "scope": "The 14 publications used for the skincare Bookshelf. IDs follow the original reading list, which has no item 04. The repository contains references, not papers.",
-  "editions": "Use sourceName as the local filename. A non-null publicPdf identifies the exact public edition checked by size and SHA-256. For paper 11, referencePdf identifies the edition used in the reference shelf, not the bytes served by the reader link. If you have permission for a different edition, record its own source, size and SHA-256.",
+  "revisedOn": "2026-12-09",
+  "scope": "The 13 publications for the moisturizer Bookshelf. Source IDs and filenames are preserved: 01–03, 05–10 and 12–15. Only the entries in papers belong in this shelf. The repository contains references, not papers.",
+  "editions": "Use sourceName as the local filename. Each publicPdf identifies the exact public edition checked by size and SHA-256. Verify the downloaded bytes before indexing.",
   "rights": "Use each paper only if its terms or your organization's license permit uploading and indexing it for this purpose. Preserve attribution; some licenses are noncommercial or restrict adaptations. Free reading access is not an indexing license.",
-  "licenseMetadata": "For each non-null publicPdf, the adjacent JSON object at the same NLM URL with the .json extension records the article identifiers and license_code.",
+  "licenseMetadata": "For each publicPdf, the adjacent JSON object at the same NLM URL with the .json extension records the article identifiers and license_code.",
   "papers": [
     {
       "id": "01", "sourceName": "01_hyaluronic_acid_skin_aging.pdf",
@@ -60,18 +61,6 @@
       "title": "Topical Application of Centella asiatica in Wound Healing: Recent Insights into Mechanisms and Clinical Efficacy",
       "doi": "10.3390/pharmaceutics16101252", "articleUrl": "https://doi.org/10.3390/pharmaceutics16101252", "pmid": "39458583", "pmcid": "PMC11510310", "licenseCode": "CC BY",
       "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf", "bytes": 989513, "sha256": "efb28f0da5156ca0a065a4cac567e6bd500484343dd1702e0d7c22512e0afb23"}
-    },
-    {
-      "id": "11", "sourceName": "11_vitamin_c.pdf",
-      "title": "Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications",
-      "doi": null, "articleUrl": "https://pubmed.ncbi.nlm.nih.gov/29104718/", "publisherUrl": "https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/", "pmid": "29104718", "pmcid": "PMC5605218", "licenseCode": null, "publicPdf": null,
-      "authors": ["Firas Al-Niaimi", "Nicole Yi Zhen Chiang"],
-      "citation": "Journal of Clinical and Aesthetic Dermatology. 2017;10(7):14–17.",
-      "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/",
-      "readerPdfUrl": "https://europepmc.org/articles/PMC5605218?pdf=render",
-      "permissionsUrl": "https://jcadonline.com/permissions/",
-      "referencePdf": {"bytes": 80795, "sha256": "8817b4553e9e00fc202340ee6cc5b60dd5a0ef0b1fb0481038b508195be65447"},
-      "note": "PubMed lists no DOI. Europe PMC lists a free reader PDF, not an open-access license. The reader URL is for manual access, not a verified automated download. Confirm permission for Bookshelf indexing before using any edition."
     },
     {
       "id": "12", "sourceName": "12_os01_peptide_barrier.pdf",

@@ -1,6 +1,6 @@
 # Validated Scenario — CMS: Which five moisturizer formulations should we test next?
 
-Use five sample formulations and 14 skincare papers to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report. Start with the [three prompts](#copy-paste-prompts-same-as-the-readme) or the [short checklist](README.md#checklist).
+Use five sample formulations and 13 skincare papers to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report. Start with the [three prompts](#copy-paste-prompts-same-as-the-readme) or the [short checklist](README.md#checklist).
 
 **How it works:** During setup, chat checks your inputs, shows the [Bookshelf form steps](#create-the-bookshelf-manually), and asks you to create the shelf. It waits for you to confirm that indexing succeeded before asking the shelf a test question. In Step 2 you approve the model fit and receive your five proposals. In Step 3 you check the three files against the 15 criteria. Send one prompt at a time.
 
@@ -13,9 +13,9 @@ Use the guide and all four inputs from **the same revision**. The assistant can 
 | [Formulation brief](files/round-2-input.md) | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Product requirements, sample observations, targets and requested outputs. |
 | [Round-one observations](files/round-1-observations.csv) | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | The same five rows in machine-readable form; no thousands separators. |
 | [Batch-two JSON schema](files/batch-2.schema.json) | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Validate the lab handoff: batch number, count, factor names, types, bounds and rationale. |
-| [Paper sources](files/paper-sources.json) | 10098 | `630fc8164727c01c09b0b2b290dfc4538356ca05dc109ad0223c4d750a37abb4` | Article identifiers, license information and edition-specific checksums. |
+| [Paper sources](files/paper-sources.json) | 8825 | `782e294479fa27770d23c7f29dca6830575ecfbf9d1b92c57ff833444b1435bb` | Article identifiers, license information and edition-specific checksums. |
 
-The [14 papers](#reference-papers) are separate inputs. Thirteen public PDF editions total 25,294,909 bytes. For paper 11, use the [publisher’s article](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/) to identify your permitted copy. Its reference-edition checksum is in the paper list. Do not start indexing unless you can use all 14 papers.
+The [13 reference papers](#reference-papers) are separate inputs. Their public PDF editions total 25,294,909 bytes. Each has a DOI, download link and checksum. Use copies you have permission to index; the repository does not host the papers.
 
 **Download the files:** [guide](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md) · [formulation brief](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) · [observations CSV](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) · [output schema](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) · [paper sources](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json).
 
@@ -27,7 +27,7 @@ Paste one box per step in the same chat. Wait for each step to finish and answer
 
 ```text
 Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 14 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 14 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
+Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 13 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 13 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
 ```
 
 When chat pauses, follow [Create the Bookshelf manually](#create-the-bookshelf-manually). Return to chat after indexing. Send Step 2 **only** when the assistant reports **Ready**.
@@ -65,7 +65,7 @@ Check this run against all 15 criteria in section 6. Show a table with the resul
 
 ### Reference papers
 
-Use the table to find each paper. The [source list](files/paper-sources.json) gives the full title, filename, edition and checksum. The numbering skips 04; there are 14 papers. Before uploading, make sure the license for each copy permits Bookshelf indexing for your intended use. Some licenses restrict commercial use or adaptations.
+Use only the 13 papers in this table. The [source list](files/paper-sources.json) gives each full title, filename, edition and checksum. The original IDs are retained: **01–03, 05–10 and 12–15**. Before uploading, make sure each license permits Bookshelf indexing for your intended use. Some licenses restrict commercial use or adaptations.
 
 | Source ID | Publication | Original identifier | File for manual setup (if permitted) |
 |---|---|---|---|
@@ -78,7 +78,6 @@ Use the table to find each paper. The [source list](files/paper-sources.json) gi
 | 08 | Morgado-Carrasco et al. — 28-day split-leg xerosis trial | [10.1111/jocd.70898](https://doi.org/10.1111/jocd.70898) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13158435.1/PMC13158435.1.pdf) |
 | 09 | Ratz-Łyko et al. — Cosmetic formulations containing Centella extract | [10.4103/0250-474x.180247](https://doi.org/10.4103/0250-474x.180247) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC4852572.1/PMC4852572.1.pdf) |
 | 10 | Witkowska et al. — Topical Centella in wound healing | [10.3390/pharmaceutics16101252](https://doi.org/10.3390/pharmaceutics16101252) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf) |
-| 11 | Al-Niaimi & Chiang — *Topical Vitamin C and the Skin: Mechanisms of Action and Clinical Applications* (2017) | [PubMed 29104718](https://pubmed.ncbi.nlm.nih.gov/29104718/) · [publisher full text](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/). No DOI listed. | Save your authorized PDF as `11_vitamin_c.pdf`. Check [publisher permissions](https://jcadonline.com/permissions/) if your license does not cover indexing. |
 | 12 | Zonari et al. — OS-01 peptide and the skin barrier | [10.1111/jocd.70169](https://doi.org/10.1111/jocd.70169) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11975214.1/PMC11975214.1.pdf) |
 | 13 | Ash et al. — Review of topical exosome and peptide therapies | [10.1093/asjof/ojae017](https://doi.org/10.1093/asjof/ojae017) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11023079.1/PMC11023079.1.pdf) |
 | 14 | Shi et al. — Bakuchiol and Terminalia chebula for facial photoaging | [10.1002/hsr2.71629](https://doi.org/10.1002/hsr2.71629) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC12715343.1/PMC12715343.1.pdf) |
@@ -91,28 +90,28 @@ Use the table to find each paper. The [source list](files/paper-sources.json) gi
 ## 4. Prerequisites
 
 - Use a project with an authorized Bookshelf, enabled Scientific Reasoning, the two model selections and an invocable `bo-doe` agent with its tool bound. If a capability is absent, request it from the project operator; do not install or provision silently.
-- Assemble the four [required files](#required-files) and confirm access **and intended-use rights** for all 14 publications. Do not use the [older archive inventory](files/corpus.manifest.json) as a public PDF download list. Its hashes are for different bytes.
+- Assemble the four [required files](#required-files) and confirm access **and intended-use rights** for all 13 publications. Use the [paper sources](files/paper-sources.json) for the download links and checksums.
 - If a required paper is unavailable for your intended use, stop before indexing and report the paper ID. Omitting or substituting a publication changes the reference set.
 
 ## 5. Setup — one reproducible reference path
 
 1. **Open a project and chat.** In the desktop app: **Projects → New project** → choose an empty folder (for example `Validated-Scenario-CMS-Moisturizer`) → **Open local project → New session**. In Services, start a fresh session in your authorized test project instead. Select **GPT-6.1-sol** as the base model, enable **Scientific Reasoning**, and check that `bo-doe` and the Bookshelf query tool are available there. Record the actual models, tool and route. Don't provision a project or run a fit to check readiness.
 2. **Check the four inputs.** Use the [Required files](#required-files) table. Make the CSV available to the optimizer; for Services, upload it to your project storage and select it as an input so bo-doe can read it under `/input`. The CSV contains exactly IDs 1.1–1.5. Keep it **out** of the Bookshelf; the shelf is for papers only.
-3. **Prepare one folder of papers.** Save the 14 readable PDFs in `cms-papers`, using each `sourceName` from the [paper list](files/paper-sources.json). After consent, the assistant can download permitted, checksum-verified editions. Paper 11 is available to read from the [journal](https://jcadonline.com/topical-vitamin-c-and-the-skin-mechanisms-of-action-and-clinical-applications/); supply it manually **only if you may index it**. Compare it to `referencePdf` if using the same edition; otherwise record the authorized edition’s source, size and hash. Do not treat a landing page or protection notice as the paper. If any input or permission is missing, stop here.
+3. **Prepare one folder of papers.** In a fresh `cms-papers` folder, save each PDF under its `sourceName` from the [paper list](files/paper-sources.json). Use copies you already have, or let the assistant download the permitted editions after you approve. Check that the folder contains exactly the 13 listed PDFs, all readable and matching their recorded sizes and SHA-256 hashes. If a paper or permission is missing, stop before indexing.
 
 ### Create the Bookshelf manually
 
-**Chat asks; you create the Bookshelf.** Once the 14 inputs are ready, the assistant must show the numbered form steps below in its visible reply, then ask: **“Please create the Bookshelf using the steps above. Does it show Successful for all 14 papers?”** Offer **Yes, it shows Successful**, **Not yet — show me the steps**, and **It shows Failed** as buttons if supported; a typed reply also works. On **Not yet**, show the steps again and wait. On **Failed**, ask for the error and stop. Do not create the shelf on the user’s behalf or query it while indexing. Run the cited test question only after **Yes**.
+**Chat asks; you create the Bookshelf.** Once the 13 papers are ready, the assistant must show the numbered form steps below in its visible reply, then ask: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Offer **Yes, it shows Successful**, **Not yet — show me the steps**, and **It shows Failed** as buttons if supported; a typed reply also works. On **Not yet**, show the steps again and wait. On **Failed**, ask for the error and stop. Do not create the shelf on the user’s behalf or query it while indexing. Run the cited test question only after **Yes**.
 
 These labels are for the desktop app. In Discovery Services use the corresponding Bookshelf controls in your project. A shelf created in one is not automatically available in the other.
 
 1. Open **AI capabilities → Bookshelves → New bookshelf**. If prompted to **Use Copilot answers**, proceed only if sending these documents for processing is permitted for your account and intended use.
-2. On **1. Details**, use a new name, such as **`cms-skincare`**. If that name is already in use, choose a new one and tell chat the exact name; do not overwrite or delete the existing shelf. **Description:** `14 skincare publications for planning the next five moisturizer experiments.` **Answer generation:** select **GPT-6.1-sol** and record it; if using a newer or equivalent model, record the change. Leave **Embedding model** at the project default and record what is shown. If **Instructions for use** appears, enter: `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.` Click **Next**.
-3. On **2. Files**, choose **Upload → Folder**, select **`cms-papers`**, and expand the list. Check the 14 article PDFs (01–03 and 05–15), not CSVs, reports, duplicates or web pages. Click **Next**.
+2. On **1. Details**, use a new name, such as **`cms-skincare-13`**. If that name is already in use, choose a new one and tell chat the exact name; do not overwrite or delete the existing shelf. **Description:** `13 skincare publications for planning the next five moisturizer experiments.` **Answer generation:** select **GPT-6.1-sol** and record it; if using a newer or equivalent model, record the change. Leave **Embedding model** at the project default and record what is shown. If **Instructions for use** appears, enter: `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.` Click **Next**.
+3. On **2. Files**, choose **Upload → Folder**, select **`cms-papers`**, and expand the list. Check for exactly 13 article PDFs (01–03, 05–10 and 12–15), with no extra documents. Click **Next**.
 4. On **3. Review + create**, review the name, model and files, then select **Create**. Record when **Indexing** begins and when **Successful** appears; if available, retain the service's indexing timestamps and processed/failed counts. Time the download and any enrichment separately. If all you see is time from clicking Create, label it as such; don't invent a more precise index-only duration. Don't query the shelf while it's indexing.
 5. Return to the **same chat**. Confirm the shelf name, successful status, file count and elapsed time. If it shows **Failed**, keep the error and failed attempt timing; only retry once you've addressed the cause. Reusing a shelf or recording no timestamps does not prove a new under-20-minute pass.
 
-**Ready check (assistant):** In this same session, ask the **named shelf**: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?” Show the non-empty answer, the named source (Milani and Sparavigna, paper 02) and a supporting passage. A green index or a filename alone isn't proof of retrieval. If Scientific Reasoning, the shelf or bo-doe isn't available, report **Blocked** and the specific missing capability. Otherwise report **Ready** and wait for Step 2. No research batch has run yet.
+**Ready check (assistant):** Wait for the user to confirm **Successful** for exactly the 13 listed papers. Then ask the **named shelf** in this same session: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?” Show the answer, its source (Milani and Sparavigna, paper 02) and a supporting passage. If the shelf cannot supply the cited answer, or Scientific Reasoning, the shelf or bo-doe is unavailable, report **Blocked** and say what is missing. Otherwise report **Ready** and wait for Step 2. No research batch has run yet.
 
 ## 6. Fixed prompt + matching output
 
@@ -142,7 +141,7 @@ Different runs can propose different formulations. Verify the result against the
 
 | # | Owner's acceptance check | Evidence needed from this run |
 |---:|---|---|
-| 1 | Bookshelf successfully indexed | Successful status, expected 14 works processed, none failed; readable paper text. |
+| 1 | Bookshelf successfully indexed | Successful status for exactly the 13 listed works, none failed; readable paper text. |
 | 2 | Bookshelf indexed in under 20 minutes | Actual indexing start and end and the difference, strictly less than 20 minutes. Report acquisition/enrichment separately. |
 | 3 | Scientific Reasoning used | Session setting and run/task evidence; model selection alone is insufficient. |
 | 4 | Agent queries the Bookshelf | Query trace bound to the intended shelf; capture the run's formulation evidence query. |
@@ -162,7 +161,7 @@ For criterion 14, each of the eight ingredient entries is a percentage by mass; 
 
 ## 7. Expected runtime
 
-Record setup, indexing, model fitting and verification separately. A reference Services shelf indexed 14 papers with zero failures in **5 min 9 s** (**7 min 58 s** including enrichment). The timing criterion applies to indexing in **your** run. Total time for this configuration has not been measured.
+Record setup, indexing, model fitting and verification separately. Indexing time and total run time have not been measured for this 13-paper set. Use the indexing start and finish times from **your** run for the under-20-minute check.
 
 ## 8. Troubleshooting, cleanup and extensions
 
@@ -174,7 +173,7 @@ Record setup, indexing, model fitting and verification separately. A reference S
 ## 9. Publication checklist
 
 - [x] Warm-start prompt, synthetic observations, output contract and 15 owner criteria documented; three step prompts shared with the README.
-- [x] Fourteen publication identities verified: 13 DOI-linked public editions and one journal article identified by PMID/PMCID. Reference-edition size and checksum recorded for paper 11. No papers are redistributed here.
-- [ ] Confirm a public indexing route for the intended use, including rights for paper 11 and any noncommercial or adaptation restrictions on the other papers.
+- [x] All 13 listed publications have a DOI, a public-edition PDF link, a recorded size and a SHA-256 checksum. No papers are redistributed here.
+- [ ] Confirm the licenses for the intended indexing use, including any noncommercial or adaptation restrictions.
 - [ ] Andre reviews fidelity to the owner scenario. An independent user runs setup, batch 2 and verification from permitted inputs only, and records the model, timings, evidence and all three outputs.
 - [ ] Mark publicly runnable only when published links work and the customer-path result is 15/15 with no missing evidence.
