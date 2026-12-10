@@ -43,8 +43,15 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 3. Print the guide’s numbered Bookshelf steps and field values in a normal chat reply. Bold each
    button, status and the count of 13. Tell me to click cms-papers in the folder picker; give a path
    only if I can’t find it. Finish with the guide’s copy-and-paste reply. Wait without using tools.
-4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
-	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
+4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
+   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+   confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
+   or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
+6. After retrieval passes, link directly to Step 2:
+   https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
+   Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
 ```
 
 **B. You downloaded the files yourself** (guide attached):
@@ -58,18 +65,29 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 3. Print the guide’s numbered Bookshelf steps and field values in a normal chat reply. Bold each
    button, status and the count of 13. Tell me to click cms-papers in the folder picker; give a path
    only if I can’t find it. Finish with the guide’s copy-and-paste reply. Wait without using tools.
-4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
-	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
+4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
+   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+   confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
+   or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
+6. After retrieval passes, link directly to Step 2:
+   https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
+   Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
 ```
 
-When chat pauses, follow [Create the Bookshelf manually](#create-the-bookshelf-manually). Return to chat after indexing. Send Step 2 **only** when the assistant reports **Ready**.
+When chat pauses, follow its numbered directions in the app and reply there with the indexing result. After the cited retrieval check passes, paste Step 2 in the same chat. Pasting it does not start the fit.
 
 ### Step 2: Run the experiment
 
 **A or B (same prompt either way):**
 
 ```text
-Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting.
+Use the Step 1 record. Before fitting, confirm cited retrieval passed, Scientific Reasoning is on,
+both model selections match the guide and this session can invoke bo-doe with its bound tool.
+Catalog presence is not runtime proof. If a prerequisite is unresolved or unavailable, stop before
+the fit. Ask for the specific check or fix in this chat; continue only after it is confirmed.
+Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask for approval to fit.
 After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
 five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
 Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.
@@ -147,7 +165,7 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 ### Create the Bookshelf manually
 
-After the file checks, chat prints **Your turn: create the Bookshelf**, the tab-switching tip, the numbered steps with their field values, and the copy-and-paste reply below in one ordinary message. Keep the bold labels visible; wait without using tools. **If you see only a question or a collapsed row, use this list directly.** You do not need to open the chevron or restart Step 1.
+**Instructions for chat:** After the file checks, send **Your turn: create the Bookshelf**, the tab-switching tip, the numbered steps with their field values, and the copy-and-paste reply below in one ordinary chat message. Keep the bold labels visible; do not put the directions in a collapsed question. Wait for the user’s reply without using tools. On resume, use the indexing result already reported in this chat; do not ask the user to create the shelf again.
 
 **Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
 
@@ -169,7 +187,9 @@ After the file checks, chat prints **Your turn: create the Bookshelf**, the tab-
 
 1. If indexing shows **Failed** or indexing permission is missing, report **Blocked** and do not query. Otherwise, wait until the user explicitly confirms **Successful** for all **13 papers**. Missing indexing time means the timing check is **not verified**; success alone does not establish an under-20-minute pass. Only after confirmation, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
 2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.
-3. If the shelf cannot provide the citation, or Scientific Reasoning, the shelf or bo-doe is unavailable, report **Blocked** and name what is missing. Otherwise report **Ready** and wait for Step 2. Do not fit a model during setup.
+3. If the answer lacks the paper 02 citation or supporting passage, do not report a pass. Ask the user to check that paper 02 has readable text in the named shelf; retry the query after the issue is resolved. If the answer is supported, report **Bookshelf retrieval: passed** and give the Step 2 link and copy instruction from the prompt. Keep the retrieval evidence in this chat.
+4. Use this chat’s record for the remaining setup checks. If a required setting or binding is not visible, ask one targeted question about the current session (for example, “Does this chat show Scientific Reasoning turned on?”). Record the user’s confirmation as such. If a required capability is confirmed unavailable, name it and give the next action (for example, ask the project operator to restore the `bodoe` binding for this session). Wait for confirmation of the fix and resume at that check, not at shelf creation.
+5. Step 2 can finish an outstanding prerequisite check, not bypass it. A catalog entry does not prove a working binding; a confirmed binding does not prove a fit. Leave missing indexing time **not verified** and assess scientific evidence in Step 3. Neither is a reason to block setup or claim a 15/15 pass. Wait for separate fit approval in Step 2.
 
 ## 6. Fixed prompt + matching output
 
