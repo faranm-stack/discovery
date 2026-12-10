@@ -2,10 +2,10 @@
 
 ## Checklist
 
-1. Open the [Discovery app](../../../README.md) or your authorized Discovery Services project.
+1. Open the [Discovery app](../../../README.md).
 2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
 3. Select **GPT-6.1-sol** and enable **Scientific Reasoning**. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
-4. Open [Step 1](#step-1-set-up-and-confirm-the-environment). Choose your chat approval setting **before** pasting prompt A or B. Create the Bookshelf when chat asks.
+4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. When the first permission request appears, choose the session option and click **Allow**. Create the Bookshelf when chat asks.
 5. Send the [Step 2 prompt](#step-2-run-the-experiment) after chat says **Ready**. Approve one batch of five formulations.
 6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
 
@@ -19,10 +19,10 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 
 | Requirement | Details |
 |---|---|
-| Discovery access | Use an authorized Services project, or the desktop app ([download](../../../README.md) · [install guide](../../../docs/discovery-app/install.md)). The same session must be able to query your shelf and invoke [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its tool. |
+| Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your chat needs access to Bookshelves and [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its tool. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
 | Papers | The [13 reference PDFs](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) total about 25 MB. Confirm you may upload and index each edition for your intended use. |
-| Container runtime | None on the desktop if bo-doe runs in Services. For a local bo-doe tool, use an already configured tool and running Podman or Docker engine. The local optimizer route has not been validated for this scenario. |
+| Container runtime | Use the configured bo-doe tool in your project. A locally hosted tool needs a running Podman or Docker engine; that configuration has not been validated for this scenario. |
 | Computer / disk | No client OS, architecture or storage minimum has been validated for this package. The project needs space for the approved papers, their index and the output files. |
 
 ## How long it takes
@@ -41,9 +41,9 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 
 ## Before you start: open a project and a chat
 
-1. **Open Discovery.** On the desktop, go to **Projects → New project**. In Services, open your authorized test project instead and skip to item 3.
+1. **Open Discovery.** Click **Projects → New project**.
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
-3. **Open a chat.** Click **New session**. Keep the same project and chat for all three steps; a desktop shelf is not automatically available in Services.
+3. **Open a chat.** Click **New session**. Use this chat for all three steps.
 4. **Set the model.** Choose **GPT-6.1-sol** (or its newer version or an equivalent) and turn on **Scientific Reasoning**.
 5. **Check access.** Make sure this session can use Bookshelves and the **bo-doe** agent with its tool. If either is missing, stop and note which one.
 
@@ -61,14 +61,12 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 2. **Save the four inputs.** Create a `files` folder beside the guide. Save each **Download** link in the [supporting-files table](#supporting-files) there, using the filename shown. Get the guide and inputs from the same revision.
 3. **Save the papers.** Create an empty `cms-papers` folder beside `files`. Open the [paper table](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers). For each edition you may index, right-click its PDF link, choose **Save link as**, and use the filename shown, not the browser’s suggested name.
 4. **Check the folder.** You need exactly 13 readable PDFs: **01–03, 05–10 and 12–15**. Keep the guide, CSV and JSON files out of `cms-papers`. If you lack a paper or indexing permission, stop here.
-5. **Attach the guide.** In the same chat, use the attachment button to select the saved guide. Make the four inputs available to that session. In Services, use your authorized project storage for files the session cannot read locally.
+5. **Attach the guide.** Use the attachment button in the same chat to select the saved guide. Keep the four inputs in the project's `files` folder.
 6. Go to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **B**. Chat checks your copies; it does not download replacements.
 
 ### Step 1: Set up and confirm the environment
 
-**Before you paste A or B: want fewer Allow prompts?** In the desktop chat input, open **Default Approvals → Bypass Approvals** and confirm once, if your policy allows it. This covers **all tools in this chat**, including terminal commands and file edits. Use it only in a project you trust; switch back to **Default Approvals** at any time.
-
-For just one tool, leave the default on and choose **Allow Once ▾ → Allow in this Session** on that tool’s card, if offered. Either way, you still confirm that all 13 papers indexed and separately approve the Step 2 model fit.
+**Send prompt A or B below. When the first permission request appears**, open the arrow next to **Allow Once**, choose the option for **this session**, then click **Allow** if the request is still open. The label tells you what you’re allowing: **Allow in this Session** applies to the tool shown; **Allow All Commands in this Session** applies to terminal commands. Another tool may ask separately.
 
 **A. The assistant downloads the files:**
 
@@ -120,7 +118,7 @@ Chat should print these steps in an ordinary reply and stop. **If you see only a
 
 **Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
 
-1. Open **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
+1. Open **AI capabilities → Bookshelves → New bookshelf**. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
 2. On **1. Details**, fill in these fields, then click **Next**:
 	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
@@ -140,7 +138,7 @@ Chat should print these steps in an ordinary reply and stop. **If you see only a
 
 ### Step 2: Run the experiment
 
-1. In Services, select the observations CSV from project storage as an input to **bo-doe**. It does not belong in the Bookshelf.
+1. Use the observations CSV as the input to **bo-doe**. It does not belong in the Bookshelf.
 2. Paste the prompt. Review the proposed approach and approve the fit only when you want to start.
 
 **A or B (same prompt either way):**

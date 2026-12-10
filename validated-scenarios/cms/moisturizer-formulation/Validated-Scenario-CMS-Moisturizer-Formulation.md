@@ -30,9 +30,7 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 ### Step 1: Set up and confirm the environment
 
-**Before you paste A or B: want fewer Allow prompts?** In the desktop chat input, open **Default Approvals → Bypass Approvals** and confirm once, if your policy allows it. This covers **all tools in this chat**, including terminal commands and file edits. Use it only in a project you trust; switch back to **Default Approvals** at any time.
-
-For just one tool, leave the default on and choose **Allow Once ▾ → Allow in this Session** on that tool’s card, if offered. Either way, you still confirm that all 13 papers indexed and separately approve the Step 2 model fit.
+**Send prompt A or B below. When the first permission request appears**, open the arrow next to **Allow Once**, choose the option for **this session**, then click **Allow** if the request is still open. The label tells you what you’re allowing: **Allow in this Session** applies to the tool shown; **Allow All Commands in this Session** applies to terminal commands. Another tool may ask separately.
 
 **A. The assistant downloads the files:**
 
@@ -107,7 +105,7 @@ Don't rerun anything.
 | Scientific question | Given five observations of a light, pumpable lotion, which five formulations should the lab test next, and why? |
 | Audience | Formulation scientists and experimental planners in Chemistry and Materials Science (CMS). |
 | Reused / recomputed | Reuse the fixed observations and the specified publications. Build and query a fresh shelf; fit the models and select a fresh batch. Do not regenerate the observations. Proposed values may vary; reproduce the checks, not a particular optimum. |
-| Owner / configuration | Andre Assis; Discovery Services reference workflow, `cms-moisturizer-round-2`. Record whether your run uses Services or the desktop app. |
+| Owner / configuration | Andre Assis; reference workflow `cms-moisturizer-round-2`. |
 
 ## 2. Configuration matrix
 
@@ -141,7 +139,7 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 
 ## 3. System requirements
 
-**Services reference:** an authorized client needs project and model access, file transfer and an HTML-capable browser. The deployed bo-doe tool runs in a CPU container; no desktop container engine is needed. Record the deployed image or digest and the actual pool used. **Desktop trial:** use the manual form below and an available bo-doe tool. If running bo-doe locally, a working container engine (Podman or Docker) and tool setup are separate prerequisites. A shelf created in one project or surface is not assumed to be available in another. No client OS, architecture, RAM, storage minimum, embedding settings or local runtime has been qualified for this package.
+You need the Discovery app, project and model access, file transfer and a browser for the HTML report. The configured bo-doe tool runs in a CPU container; record its image or digest and execution pool when available. A locally hosted tool needs a running Podman or Docker engine. Client hardware, storage minimums and the local tool configuration have not been validated for this package.
 
 ## 4. Prerequisites
 
@@ -151,18 +149,18 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 
 ## 5. Setup — one reproducible reference path
 
-1. **Open a project.** On desktop, click **Projects → New project**. Choose or create an empty folder, such as `Validated-Scenario-CMS-Moisturizer`, and click **Open local project**. In Services, use your authorized test project instead.
+1. **Open a project.** Click **Projects → New project**. Choose or create an empty folder, such as `Validated-Scenario-CMS-Moisturizer`, and click **Open local project**.
 2. **Open a chat.** Click **New session**, choose the [chat model](#2-configuration-matrix) and turn on **Scientific Reasoning**. Check access to the Bookshelf query tool and `bo-doe` with its bound tool. Record the route, models and tool; don't provision anything or run a fit to check access.
-3. **Check the four inputs.** Use the filenames, sizes and checksums in [Required files](#required-files). Use the CSV with IDs 1.1–1.5 for bo-doe, not for the shelf. In Services, select the CSV in project storage as an input so bo-doe can read it under `/input`.
+3. **Check the four inputs.** Use the filenames, sizes and checksums in [Required files](#required-files). Make the CSV with IDs 1.1–1.5 available as an input to bo-doe, not to the shelf.
 4. **Check the papers.** Use a fresh `cms-papers` folder containing only the 13 [listed PDFs](#reference-papers). Match each readable file to its name, size and SHA-256 in the paper list. Stop before indexing if a file, checksum or permission is missing or wrong.
 	- For a new desktop download, use the root of the project the user opened, not the working directory of a tool session. If the checked set already exists elsewhere, use its actual location instead of copying or downloading it again.
-	- In the visible handoff, write **Folder to select** followed by the verified absolute path on its own line, without quotes or placeholders. For a nested session folder, give the Windows paste shortcut below rather than asking the user to type the ID. A Services storage path is not a desktop path; if local access cannot be verified, ask for the local folder or offer [Option B](README.md#option-b-download-the-files-yourself).
+	- In the visible handoff, write **Folder to select** followed by the verified absolute path on its own line, without quotes or placeholders. For a nested session folder, give the Windows paste shortcut below rather than asking the user to type the ID. If local access cannot be verified, ask for the local folder or offer [Option B](README.md#option-b-download-the-files-yourself).
 
 ### Create the Bookshelf manually
 
 **Chat asks; you create the Bookshelf.** After the file checks, end the turn with one ordinary chat reply headed **Your turn: create the Bookshelf**. Print the following numbered steps and exact field values in the body of that message. Put the status question and one-line reply format **below the steps in that same message**. Do not put the instructions in a tool call, question card, reasoning panel or expandable details. Stop and wait for the user; do not create or query the shelf. If your chat only shows a question, follow this list directly without expanding anything.
 
-1. **Open the form.** On desktop, click **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If prompted to **Use Copilot answers**, proceed only if processing the papers is permitted.
+1. **Open the form.** Click **AI capabilities → Bookshelves → New bookshelf**. If prompted to **Use Copilot answers**, proceed only if processing the papers is permitted.
 	- **Keep both tabs open.** To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. Include this tip in the numbered chat reply.
 2. **1. Details:** Fill in the fields, then click **Next**.
 	- **Name:** `cms-skincare-13`. If taken, use a new name and tell chat; leave the existing shelf untouched.
