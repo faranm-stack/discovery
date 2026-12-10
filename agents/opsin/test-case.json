@@ -1,0 +1,7 @@
+{
+  "inputs": "Use only test-inputs/alcohol-name.txt: one synthetic UTF-8 line, ethanol. Stage the same file as the only input on either surface; use a fresh output directory for each run.",
+  "files": ["alcohol-name.txt"],
+  "prompt": "Use OPSIN to convert the name in alcohol-name.txt to SMILES. Report the name count and the SMILES from the output artifacts.",
+  "expected": "final_results.json has integer summary.names = 1 and lists structures.json in artifacts. structures.json is an array with exactly one record: name = ethanol and smiles represents neutral ethanol (reference CCO; equivalent SMILES for the same C-C-O connectivity are acceptable). The answer agrees with both artifacts.",
+  "evidence": "For each surface inspect the completed name_to_structure invocation, its input and fresh output location, then open both native JSON files from that invocation and check the expected values. A chat answer, generated example, image inspection, registration or static conversion alone is not evidence that OPSIN ran."
+}
