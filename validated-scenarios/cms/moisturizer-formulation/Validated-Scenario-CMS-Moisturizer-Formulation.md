@@ -1,8 +1,10 @@
 # Validated Scenario — CMS: Which five moisturizer formulations should we test next?
 
-Use five sample formulations and 13 skincare papers to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report. Start with the [three prompts](#copy-paste-prompts-same-as-the-readme) or the [short checklist](README.md#checklist).
+Use five sample formulations and 13 skincare papers to plan the next five experiments for a daily face lotion. Start with the [README checklist](README.md#checklist) or use the [prompts below](#copy-paste-prompts-same-as-the-readme).
 
-**How it works:** During setup, chat checks your inputs, shows the [Bookshelf form steps](#create-the-bookshelf-manually), and asks you to create the shelf. It waits for you to confirm that indexing succeeded before asking the shelf a test question. In Step 2 you approve the model fit and receive your five proposals. In Step 3 you check the three files against the 15 criteria. Send one prompt at a time.
+1. **Set up:** Choose who downloads the files. You create the Bookshelf; chat waits for confirmation and checks that it can retrieve a cited answer.
+2. **Run:** Approve the fit and receive one batch of five proposals, a written recommendation and an interactive report.
+3. **Verify:** Check the three outputs against all 15 criteria.
 
 ### Required files
 
@@ -21,27 +23,67 @@ The [13 reference papers](#reference-papers) are separate inputs. Their public P
 
 ## Copy-paste prompts (same as the README)
 
-Paste one box per step in the same chat. Wait for each step to finish and answer any questions as they appear. You do not need to paste the formulation brief separately.
+Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both. Steps 2 and 3 are the same either way. Wait for each step to finish.
+
+- [Option A: the assistant downloads the files](README.md#option-a-the-assistant-downloads-the-files-recommended). Use the guide link in prompt A.
+- [Option B: download the files yourself](README.md#option-b-download-the-files-yourself). Follow the numbered download and attachment steps, then use prompt B.
 
 ### Step 1: Set up and confirm the environment
 
+**A. The assistant downloads the files:**
+
 ```text
-Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 13 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 13 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
+Set up this moisturizer scenario using the guide:
+https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
+1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+2. Confirm I may upload and index all 13 papers. Ask before downloading the four inputs
+	and the PDFs. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256
+	against the guide and paper list. If anything is missing or mismatched, stop.
+3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
+	Wait for me to confirm it shows Successful for all 13 papers.
+4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
+	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
+```
+
+**B. You downloaded the files yourself** (guide attached):
+
+```text
+Set up this moisturizer scenario from the attached guide. Use my four inputs in files
+and the 13 PDFs in cms-papers. Don’t download anything.
+1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
+	against the guide and paper list. If anything is missing or mismatched, name it and stop.
+3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
+	Wait for me to confirm it shows Successful for all 13 papers.
+4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
+	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
 
 When chat pauses, follow [Create the Bookshelf manually](#create-the-bookshelf-manually). Return to chat after indexing. Send Step 2 **only** when the assistant reports **Ready**.
 
 ### Step 2: Run the experiment
 
+**A or B (same prompt either way):**
+
 ```text
-Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Stop after this batch.
+Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting.
+After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
+five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
+Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.
+Stop after this batch.
 ```
 
-### Step 3: Verify your results against the validated reference
+<a name="step-3-verify-your-results-against-the-validated-reference"></a>
+
+### Step 3: Check your results against the acceptance criteria
+
+**A or B (same prompt either way):**
 
 ```text
-Check this run against all 15 criteria in section 6. Show a table with the result and evidence for each check. Open the three outputs, check the five formulations and their water balance, link the files, and give me a one-sentence verdict. Mark missing evidence as not verified; if nothing ran, say NOT RUN. Don't rerun anything.
+Check this run against all 15 criteria in section 6. Show a table with the result and evidence for each check.
+Open the three outputs, check the five formulations and their water balance, link the files,
+and give me a one-sentence verdict. Mark missing evidence as not verified; if nothing ran, say NOT RUN.
+Don't rerun anything.
 ```
 
 ## 1. Recipe identity — required
@@ -65,23 +107,23 @@ Check this run against all 15 criteria in section 6. Show a table with the resul
 
 ### Reference papers
 
-Use only the 13 papers in this table. The [source list](files/paper-sources.json) gives each full title, filename, edition and checksum. The original IDs are retained: **01–03, 05–10 and 12–15**. Before uploading, make sure each license permits Bookshelf indexing for your intended use. Some licenses restrict commercial use or adaptations.
+Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, right-click the PDF link in the last column, choose **Save link as**, and use the filename shown. The [source list](files/paper-sources.json) records each edition, license, size and SHA-256. Check that each license permits your intended indexing use; some restrict commercial use or adaptations.
 
-| Source ID | Publication | Original identifier | File for manual setup (if permitted) |
+| Source ID | Publication | Original identifier | PDF (save with this filename) |
 |---|---|---|---|
-| 01 | Bravo et al. — Topical hyaluronic acid and skin aging | [10.1111/dth.15903](https://doi.org/10.1111/dth.15903) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC10078143.1/PMC10078143.1.pdf) |
-| 02 | Milani & Sparavigna — 24-hour hydration and barrier effects of HA, glycerin and Centella | [10.2147/CCID.S144180](https://doi.org/10.2147/CCID.S144180) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC5560567.1/PMC5560567.1.pdf) |
-| 03 | Spada et al. — Cream formulated to mimic natural moisturizing systems | [10.2147/CCID.S177697](https://doi.org/10.2147/CCID.S177697) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC6197824.1/PMC6197824.1.pdf) |
-| 05 | Nisbet et al. — Biomimetic lamellar cream | [10.1111/ics.12499](https://doi.org/10.1111/ics.12499) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC6849859.1/PMC6849859.1.pdf) |
-| 06 | Sjöberg et al. — Niacinamide, stratum corneum hydration and structure | [10.1038/s41598-025-88899-0](https://doi.org/10.1038/s41598-025-88899-0) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11811021.1/PMC11811021.1.pdf) |
-| 07 | Sohn & Choi — Niacinamide formulation and artificial membrane permeability | [10.1016/j.jsps.2023.05.018](https://doi.org/10.1016/j.jsps.2023.05.018) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC10239687.1/PMC10239687.1.pdf) |
-| 08 | Morgado-Carrasco et al. — 28-day split-leg xerosis trial | [10.1111/jocd.70898](https://doi.org/10.1111/jocd.70898) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13158435.1/PMC13158435.1.pdf) |
-| 09 | Ratz-Łyko et al. — Cosmetic formulations containing Centella extract | [10.4103/0250-474x.180247](https://doi.org/10.4103/0250-474x.180247) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC4852572.1/PMC4852572.1.pdf) |
-| 10 | Witkowska et al. — Topical Centella in wound healing | [10.3390/pharmaceutics16101252](https://doi.org/10.3390/pharmaceutics16101252) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf) |
-| 12 | Zonari et al. — OS-01 peptide and the skin barrier | [10.1111/jocd.70169](https://doi.org/10.1111/jocd.70169) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11975214.1/PMC11975214.1.pdf) |
-| 13 | Ash et al. — Review of topical exosome and peptide therapies | [10.1093/asjof/ojae017](https://doi.org/10.1093/asjof/ojae017) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11023079.1/PMC11023079.1.pdf) |
-| 14 | Shi et al. — Bakuchiol and Terminalia chebula for facial photoaging | [10.1002/hsr2.71629](https://doi.org/10.1002/hsr2.71629) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC12715343.1/PMC12715343.1.pdf) |
-| 15 | Barna et al. — Peptide–bakuchiol emulsions | [10.3390/ijms24087004](https://doi.org/10.3390/ijms24087004) | [PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC10138778.1/PMC10138778.1.pdf) |
+| 01 | Bravo et al. — Topical hyaluronic acid and skin aging | [10.1111/dth.15903](https://doi.org/10.1111/dth.15903) | [01_hyaluronic_acid_skin_aging.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC10078143.1/PMC10078143.1.pdf) |
+| 02 | Milani & Sparavigna — 24-hour hydration and barrier effects of HA, glycerin and Centella | [10.2147/CCID.S144180](https://doi.org/10.2147/CCID.S144180) | [02_ha_glycerin_centella_24h_hydration.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC5560567.1/PMC5560567.1.pdf) |
+| 03 | Spada et al. — Cream formulated to mimic natural moisturizing systems | [10.2147/CCID.S177697](https://doi.org/10.2147/CCID.S177697) | [03_ceramide_cream_hydration.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC6197824.1/PMC6197824.1.pdf) |
+| 05 | Nisbet et al. — Biomimetic lamellar cream | [10.1111/ics.12499](https://doi.org/10.1111/ics.12499) | [05_biomimetic_lamellar_cream.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC6849859.1/PMC6849859.1.pdf) |
+| 06 | Sjöberg et al. — Niacinamide, stratum corneum hydration and structure | [10.1038/s41598-025-88899-0](https://doi.org/10.1038/s41598-025-88899-0) | [06_niacinamide_stratum_corneum.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC11811021.1/PMC11811021.1.pdf) |
+| 07 | Sohn & Choi — Niacinamide formulation and artificial membrane permeability | [10.1016/j.jsps.2023.05.018](https://doi.org/10.1016/j.jsps.2023.05.018) | [07_niacinamide_permeability.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC10239687.1/PMC10239687.1.pdf) |
+| 08 | Morgado-Carrasco et al. — 28-day split-leg xerosis trial | [10.1111/jocd.70898](https://doi.org/10.1111/jocd.70898) | [08_xerosis_panthenol_niacinamide.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC13158435.1/PMC13158435.1.pdf) |
+| 09 | Ratz-Łyko et al. — Cosmetic formulations containing Centella extract | [10.4103/0250-474x.180247](https://doi.org/10.4103/0250-474x.180247) | [09_centella_cream_vs_hydrogel.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC4852572.1/PMC4852572.1.pdf) |
+| 10 | Witkowska et al. — Topical Centella in wound healing | [10.3390/pharmaceutics16101252](https://doi.org/10.3390/pharmaceutics16101252) | [10_centella_wound_healing.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf) |
+| 12 | Zonari et al. — OS-01 peptide and the skin barrier | [10.1111/jocd.70169](https://doi.org/10.1111/jocd.70169) | [12_os01_peptide_barrier.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC11975214.1/PMC11975214.1.pdf) |
+| 13 | Ash et al. — Review of topical exosome and peptide therapies | [10.1093/asjof/ojae017](https://doi.org/10.1093/asjof/ojae017) | [13_exosome_peptide_landscape.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC11023079.1/PMC11023079.1.pdf) |
+| 14 | Shi et al. — Bakuchiol and Terminalia chebula for facial photoaging | [10.1002/hsr2.71629](https://doi.org/10.1002/hsr2.71629) | [14_bakuchiol_terminalia_photoaging.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC12715343.1/PMC12715343.1.pdf) |
+| 15 | Barna et al. — Peptide–bakuchiol emulsions | [10.3390/ijms24087004](https://doi.org/10.3390/ijms24087004) | [15_peptide_bakuchiol_emulsion.pdf](https://pmc-oa-opendata.s3.amazonaws.com/PMC10138778.1/PMC10138778.1.pdf) |
 
 ## 3. System requirements
 
@@ -95,23 +137,34 @@ Use only the 13 papers in this table. The [source list](files/paper-sources.json
 
 ## 5. Setup — one reproducible reference path
 
-1. **Open a project and chat.** In the desktop app: **Projects → New project** → choose an empty folder (for example `Validated-Scenario-CMS-Moisturizer`) → **Open local project → New session**. In Services, start a fresh session in your authorized test project instead. Select **GPT-6.1-sol** as the base model, enable **Scientific Reasoning**, and check that `bo-doe` and the Bookshelf query tool are available there. Record the actual models, tool and route. Don't provision a project or run a fit to check readiness.
-2. **Check the four inputs.** Use the [Required files](#required-files) table. Make the CSV available to the optimizer; for Services, upload it to your project storage and select it as an input so bo-doe can read it under `/input`. The CSV contains exactly IDs 1.1–1.5. Keep it **out** of the Bookshelf; the shelf is for papers only.
-3. **Prepare one folder of papers.** In a fresh `cms-papers` folder, save each PDF under its `sourceName` from the [paper list](files/paper-sources.json). Use copies you already have, or let the assistant download the permitted editions after you approve. Check that the folder contains exactly the 13 listed PDFs, all readable and matching their recorded sizes and SHA-256 hashes. If a paper or permission is missing, stop before indexing.
+1. **Open a project.** On desktop, click **Projects → New project**. Choose or create an empty folder, such as `Validated-Scenario-CMS-Moisturizer`, and click **Open local project**. In Services, use your authorized test project instead.
+2. **Open a chat.** Click **New session**, choose the [chat model](#2-configuration-matrix) and turn on **Scientific Reasoning**. Check access to the Bookshelf query tool and `bo-doe` with its bound tool. Record the route, models and tool; don't provision anything or run a fit to check access.
+3. **Check the four inputs.** Use the filenames, sizes and checksums in [Required files](#required-files). Use the CSV with IDs 1.1–1.5 for bo-doe, not for the shelf. In Services, select the CSV in project storage as an input so bo-doe can read it under `/input`.
+4. **Check the papers.** Use a fresh `cms-papers` folder containing only the 13 [listed PDFs](#reference-papers). Match each readable file to its name, size and SHA-256 in the paper list. Stop before indexing if a file, checksum or permission is missing or wrong.
 
 ### Create the Bookshelf manually
 
-**Chat asks; you create the Bookshelf.** Once the 13 papers are ready, the assistant must show the numbered form steps below in its visible reply, then ask: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Offer **Yes, it shows Successful**, **Not yet — show me the steps**, and **It shows Failed** as buttons if supported; a typed reply also works. On **Not yet**, show the steps again and wait. On **Failed**, ask for the error and stop. Do not create the shelf on the user’s behalf or query it while indexing. Run the cited test question only after **Yes**.
+**Chat asks; you create the Bookshelf.** After checking the 13 papers, chat must show the numbered form steps and their values in its reply. Then it asks: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Chat does not create the shelf or query it while it indexes.
 
-These labels are for the desktop app. In Discovery Services use the corresponding Bookshelf controls in your project. A shelf created in one is not automatically available in the other.
+1. **Open the form.** On desktop, click **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If prompted to **Use Copilot answers**, proceed only if processing the papers is permitted.
+2. **1. Details:** Fill in the fields, then click **Next**.
+	- **Name:** `cms-skincare-13`. If taken, use a new name and tell chat; leave the existing shelf untouched.
+	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
+	- **Answer generation:** choose **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default. Record both selections.
+	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
+3. **2. Files:** Click **Upload → Folder**, select `cms-papers` and expand it. Check for exactly 13 PDFs (01–03, 05–10 and 12–15), with no extra files. Click **Next**.
+4. **3. Review + create:** Check the name, model and count. Click **Create**.
+5. **Time indexing.** Record the **Indexing** start and **Successful** end, plus processed and failed counts if shown. Keep download and enrichment times separate. If you only see the time since clicking **Create**, label it that way; it is not an index-only measurement.
+6. **Return to the same chat.** Use a button if offered, or type your reply:
+	- **Yes, it shows Successful:** Confirm the shelf name, all 13 indexed papers and the elapsed time.
+	- **Not yet — show me the steps:** Chat shows the directions again and waits.
+	- **It shows Failed:** Keep the error and failed attempt timing. Stop; address the cause before retrying.
 
-1. Open **AI capabilities → Bookshelves → New bookshelf**. If prompted to **Use Copilot answers**, proceed only if sending these documents for processing is permitted for your account and intended use.
-2. On **1. Details**, use a new name, such as **`cms-skincare-13`**. If that name is already in use, choose a new one and tell chat the exact name; do not overwrite or delete the existing shelf. **Description:** `13 skincare publications for planning the next five moisturizer experiments.` **Answer generation:** select **GPT-6.1-sol** and record it; if using a newer or equivalent model, record the change. Leave **Embedding model** at the project default and record what is shown. If **Instructions for use** appears, enter: `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.` Click **Next**.
-3. On **2. Files**, choose **Upload → Folder**, select **`cms-papers`**, and expand the list. Check for exactly 13 article PDFs (01–03, 05–10 and 12–15), with no extra documents. Click **Next**.
-4. On **3. Review + create**, review the name, model and files, then select **Create**. Record when **Indexing** begins and when **Successful** appears; if available, retain the service's indexing timestamps and processed/failed counts. Time the download and any enrichment separately. If all you see is time from clicking Create, label it as such; don't invent a more precise index-only duration. Don't query the shelf while it's indexing.
-5. Return to the **same chat**. Confirm the shelf name, successful status, file count and elapsed time. If it shows **Failed**, keep the error and failed attempt timing; only retry once you've addressed the cause. Reusing a shelf or recording no timestamps does not prove a new under-20-minute pass.
+**Ready check (assistant):**
 
-**Ready check (assistant):** Wait for the user to confirm **Successful** for exactly the 13 listed papers. Then ask the **named shelf** in this same session: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?” Show the answer, its source (Milani and Sparavigna, paper 02) and a supporting passage. If the shelf cannot supply the cited answer, or Scientific Reasoning, the shelf or bo-doe is unavailable, report **Blocked** and say what is missing. Otherwise report **Ready** and wait for Step 2. No research batch has run yet.
+1. Only after **Yes**, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
+2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.
+3. If the shelf cannot provide the citation, or Scientific Reasoning, the shelf or bo-doe is unavailable, report **Blocked** and name what is missing. Otherwise report **Ready** and wait for Step 2. Do not fit a model during setup.
 
 ## 6. Fixed prompt + matching output
 
@@ -172,7 +225,7 @@ Record setup, indexing, model fitting and verification separately. Indexing time
 
 ## 9. Publication checklist
 
-- [x] Warm-start prompt, synthetic observations, output contract and 15 owner criteria documented; three step prompts shared with the README.
+- [x] Formulation brief, synthetic observations, output contract and 15 owner criteria documented; each route uses three prompts shared with the README (Step 1 A or B, then Steps 2 and 3).
 - [x] All 13 listed publications have a DOI, a public-edition PDF link, a recorded size and a SHA-256 checksum. No papers are redistributed here.
 - [ ] Confirm the licenses for the intended indexing use, including any noncommercial or adaptation restrictions.
 - [ ] Andre reviews fidelity to the owner scenario. An independent user runs setup, batch 2 and verification from permitted inputs only, and records the model, timings, evidence and all three outputs.

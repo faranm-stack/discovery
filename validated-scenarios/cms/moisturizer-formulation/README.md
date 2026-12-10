@@ -1,28 +1,27 @@
 # Validated Scenario CMS — Which five moisturizer formulations should we test next?
 
-Use five sample formulations and a Bookshelf of skincare research to plan the next five experiments for a daily face lotion. You’ll get a lab-ready batch, a written recommendation and an interactive report explaining the predictions and trade-offs.
-
 ## Checklist
 
-1. [Open a project and a new session](#before-you-start-open-a-project-and-a-chat) with **Scientific Reasoning**, Bookshelves and the **bo-doe** experiment-planning agent.
-2. Select **GPT-6.1-sol** for chat and, when you create the Bookshelf, for its answers.
-3. [Set up](#step-1-set-up-and-confirm-the-environment). Chat checks your inputs, gives you the form values and asks **you** to create the Bookshelf.
-4. [Plan the next five experiments](#step-2-run-the-experiment). Send this prompt after chat confirms the shelf is ready.
-5. [Verify the results](#step-3-verify-your-results-against-the-validated-reference). Open your three files and check the 15 results.
+1. Open the [Discovery app](../../../README.md) or your authorized Discovery Services project.
+2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
+3. Select **GPT-6.1-sol** and enable **Scientific Reasoning**. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
+4. Send **one** [Step 1 prompt](#step-1-set-up-and-confirm-the-environment): A or B. Create the Bookshelf when chat asks.
+5. Send the [Step 2 prompt](#step-2-run-the-experiment) after chat says **Ready**. Approve one batch of five formulations.
+6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
 
 ## What this Validated Scenario does
 
-The lotion needs to hydrate skin, reduce water loss, pump easily, feel non-sticky, remain stable and meet a cost limit. One of the five supplied formulations meets the other five targets but costs **$5.60/kg** against a **$4.60/kg** limit.
+Which five formulations should a lab test next for a light, pumpable daily lotion? Of the five examples supplied, one meets the hydration, water-loss, viscosity, tack and stability targets, but costs **USD 5.60/kg** against a **USD 4.60/kg** limit.
 
-Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and design of experiments) to fit a model for each outcome. For each proposed formulation you’ll see why it is worth testing and where the model is uncertain. The five starting observations are synthetic example data; the values for the next five are predictions, not measurements.
+You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery queries it and uses **bo-doe** (Bayesian optimization and design of experiments) to plan the next five tests. The five starting observations are synthetic. The report explains why each new formulation is worth testing and where its predictions are uncertain; those predictions are not measurements.
 
 ## What you need
 
 | Requirement | Details |
 |---|---|
-| Discovery project | Use Discovery Services, or a desktop project where **the same session** can query your shelf and invoke [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe). A desktop shelf is not automatically available in Services. |
+| Discovery access | Use an authorized Services project, or the desktop app ([download](../../../README.md) · [install guide](../../../docs/discovery-app/install.md)). The same session must be able to query your shelf and invoke [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its tool. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
-| Papers | Gather the [13 reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers). Each has a DOI, PDF link and checksum. Use editions you may upload and index for your intended use. |
+| Papers | The [13 reference PDFs](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) total about 25 MB. Confirm you may upload and index each edition for your intended use. |
 | Container runtime | None on the desktop if bo-doe runs in Services. For a local bo-doe tool, use an already configured tool and running Podman or Docker engine. The local optimizer route has not been validated for this scenario. |
 | Computer / disk | No client OS, architecture or storage minimum has been validated for this package. The project needs space for the approved papers, their index and the output files. |
 
@@ -30,9 +29,9 @@ Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and de
 
 | Stage | Time |
 |---|---|
-| Gather the inputs | Not measured. Record this separately from indexing. |
-| Index the Bookshelf | Not yet measured for these 13 papers. Time your run; the criterion is **under 20 minutes**. |
-| Recommend and verify | Not measured end to end. Record the time for the recommendation and the time to verify the three files separately. |
+| 1. Set up and index | Not measured for this set. Time indexing separately from downloads and enrichment; indexing must take **under 20 minutes** to pass. |
+| 2. Recommend five formulations | Not measured. Record the time to produce the batch and reports. |
+| 3. Verify the outputs | Not measured. Record the time to check the three files. |
 
 ## What's in the files
 
@@ -42,37 +41,130 @@ Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and de
 
 ## Before you start: open a project and a chat
 
-In the desktop app, go to **Projects → New project**, choose or create an empty folder with a name such as `Validated-Scenario-CMS-Moisturizer`, then **Open local project → New session**. If you're using Services, open your authorized test project instead and start a fresh session there. Select the base model, enable **Scientific Reasoning**, and check that `bo-doe` and Bookshelves are available to that session. If they aren't, record the missing capability rather than switching projects midway. Don't use or overwrite a shared demo shelf.
+1. **Open Discovery.** On the desktop, go to **Projects → New project**. In Services, open your authorized test project instead and skip to item 3.
+2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
+3. **Open a chat.** Click **New session**. Keep the same project and chat for all three steps; a desktop shelf is not automatically available in Services.
+4. **Set the model.** Choose **GPT-6.1-sol** (or its newer version or an equivalent) and turn on **Scientific Reasoning**.
+5. **Check access.** Make sure this session can use Bookshelves and the **bo-doe** agent with its tool. If either is missing, stop and note which one.
 
 ## Run it in three steps
 
-Paste **one box per step** in the same chat. Wait for each step to finish. Step 1 contains the guide link. If you already downloaded the [guide and inputs](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files), attach them and use the same prompts.
+Choose **one** way to get the files. Either way, you send **three prompts** in the same chat: Step 1 **A or B**, then the shared Steps 2 and 3. Wait for each step to finish.
+
+### Option A: the assistant downloads the files (recommended)
+
+Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **A**. The guide link is in the prompt. Chat asks before downloading the four input files and the 13 permitted PDFs.
+
+### Option B: download the files yourself
+
+1. **Save the guide.** Under [Supporting files](#supporting-files), right-click **Download the guide**, choose **Save link as**, and save the Markdown file in your project folder.
+2. **Save the four inputs.** Create a `files` folder beside the guide. Save each **Download** link in the [supporting-files table](#supporting-files) there, using the filename shown. Get the guide and inputs from the same revision.
+3. **Save the papers.** Create an empty `cms-papers` folder beside `files`. Open the [paper table](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers). For each edition you may index, right-click its PDF link, choose **Save link as**, and use the filename shown, not the browser’s suggested name.
+4. **Check the folder.** You need exactly 13 readable PDFs: **01–03, 05–10 and 12–15**. Keep the guide, CSV and JSON files out of `cms-papers`. If you lack a paper or indexing permission, stop here.
+5. **Attach the guide.** In the same chat, use the attachment button to select the saved guide. Make the four inputs available to that session. In Services, use your authorized project storage for files the session cannot read locally.
+6. Go to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **B**. Chat checks your copies; it does not download replacements.
 
 ### Step 1: Set up and confirm the environment
 
+**A. The assistant downloads the files:**
+
 ```text
-Set up this moisturizer scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-Use my attached files if provided. Explain the experiment and check Scientific Reasoning, both models and bo-doe. Ask before downloading; verify that I can index all 13 papers. Show the numbered form steps here and ask me to create the Bookshelf myself. Wait for me to confirm it shows Successful for all 13 papers. Only then ask the shelf a test question, show its source and tell me whether I’m ready for Step 2. Don’t fit a model yet.
+Set up this moisturizer scenario using the guide:
+https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
+1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+2. Confirm I may upload and index all 13 papers. Ask before downloading the four inputs
+	and the PDFs. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256
+	against the guide and paper list. If anything is missing or mismatched, stop.
+3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
+	Wait for me to confirm it shows Successful for all 13 papers.
+4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
+	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
 
-**What happens next:** Chat asks, **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Open **AI capabilities → Bookshelves → New bookshelf**, follow the [numbered form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually), and time the indexing. Reply **Yes, it shows Successful**, **Not yet — show me the steps**, or **It shows Failed**. Chat waits; it does not create the shelf for you. Continue when its test answer names a paper and chat says **Ready**.
+**B. You downloaded the files yourself** (guide attached; [Option B instructions](#option-b-download-the-files-yourself)):
+
+```text
+Set up this moisturizer scenario from the attached guide. Use my four inputs in files
+and the 13 PDFs in cms-papers. Don’t download anything.
+1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
+	against the guide and paper list. If anything is missing or mismatched, name it and stop.
+3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
+	Wait for me to confirm it shows Successful for all 13 papers.
+4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
+	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
+```
+
+**While Step 1 runs:**
+
+- **A only:** Review the download request before approving. **B:** If chat cannot read a saved file, make that file available rather than approving a new download.
+- **Both:** Wait for the file checks. Locate the checked `cms-papers` folder on the computer you will upload from. If you cannot access it there, use [Option B](#option-b-download-the-files-yourself) to prepare the folder before creating a shelf.
+
+**What you'll click in Step 1:** Chat shows the [form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually) and asks: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Leave the question open while you do the following:
+
+1. Open **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
+2. On **1. Details**, fill in these fields, then click **Next**:
+	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
+	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
+	- **Answer generation:** select **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default. Record both selections.
+	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
+3. On **2. Files**, choose **Upload → Folder** and select `cms-papers`. Expand the list, check that it shows only the 13 PDFs, and click **Next**.
+4. On **3. Review + create**, check the name, model and count, then click **Create**. Record when **Indexing** starts and when **Successful** appears. Don’t query the shelf while it indexes.
+5. Return to the **same chat**. Choose or type the matching reply:
+	- **Yes, it shows Successful** — only after all 13 papers are indexed. Give the shelf name, count and indexing times.
+	- **Not yet — show me the steps** — chat shows the directions again and waits.
+	- **It shows Failed** — keep the error and elapsed time. Stop before the test question.
+
+**Done when:** Chat shows a real answer from your shelf, cites **Milani and Sparavigna (paper 02)** with a supporting passage, and says **Ready**. A green status alone is not enough. No model has been fitted yet.
 
 ### Step 2: Run the experiment
 
-```text
-Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting. After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are. Save and link batch-2.json, recommendation.md and a self-contained interactive report.html. Stop after this batch.
-```
+1. In Services, select the observations CSV from project storage as an input to **bo-doe**. It does not belong in the Bookshelf.
+2. Paste the prompt. Review the proposed approach and approve the fit only when you want to start.
 
-**Done when:** You can open the JSON, written recommendation and interactive report from your run.
-
-### Step 3: Verify your results against the validated reference
+**A or B (same prompt either way):**
 
 ```text
-Check this run against all 15 criteria in section 6. Show a table with the result and evidence for each check. Open the three outputs, check the five formulations and their water balance, link the files, and give me a one-sentence verdict. Mark missing evidence as not verified; if nothing ran, say NOT RUN. Don't rerun anything.
+Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask before starting.
+After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
+five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
+Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.
+Stop after this batch.
 ```
 
-**Done when:** All 15 checks have evidence and pass. This means the workflow produced a supported plan, **not** that the five proposed formulations meet the six lab targets. If blocked, keep the step, model, timing and sanitized error; do not post licensed paper text or private project data.
+**Done when:** You can open the five proposals in `batch-2.json`, the reasoning in `recommendation.md`, and the interactive `report.html`. Paste Step 3 in the same chat.
+
+<a name="step-3-verify-your-results-against-the-validated-reference"></a>
+
+### Step 3: Check your results against the acceptance criteria
+
+**A or B (same prompt either way):**
+
+```text
+Check this run against all 15 criteria in section 6. Show a table with the result and evidence for each check.
+Open the three outputs, check the five formulations and their water balance, link the files,
+and give me a one-sentence verdict. Mark missing evidence as not verified; if nothing ran, say NOT RUN.
+Don't rerun anything.
+```
+
+**What you'll see:** A 15-row table with evidence, links to all three outputs and a one-sentence verdict. An observed failure is **FAIL**; missing evidence is **not verified**. If nothing ran, the verdict is **NOT RUN**.
+
+**Done when:** You have a verdict for this run. A pass requires **15/15** with evidence. It means the workflow produced a supported plan, not that the lab targets have been met.
+
+**Something went wrong?** Record the step, model, elapsed time and exact error. Remove personal paths, project details and licensed paper text before sharing.
 
 ## Supporting files
 
-See [required files](Validated-Scenario-CMS-Moisturizer-Formulation.md#required-files) for sizes and checksums, and [reference papers](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) for the reading list. **Validation status:** a complete 15/15 run has not yet been recorded for this configuration.
+[Download the guide](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md). Save these four inputs in `files`. The [13 paper downloads](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) go in `cms-papers` instead.
+
+| Original filename | Bytes | SHA-256 | Purpose | Download |
+| --- | ---: | --- | --- | --- |
+| `round-2-input.md` | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Formulation brief and targets | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) |
+| `round-1-observations.csv` | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | Five synthetic starting observations | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) |
+| `batch-2.schema.json` | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Format and bounds for batch 2 | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) |
+| `paper-sources.json` | 8825 | `782e294479fa27770d23c7f29dca6830575ecfbf9d1b92c57ff833444b1435bb` | Paper filenames, editions, licenses and checksums | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json) |
+
+## Status and next steps
+
+- **Inputs checked:** All 13 papers have recorded editions and checksums. The PDFs are linked, not redistributed.
+- **End-to-end test pending:** No complete 15/15 run or indexing time has been recorded for this 13-paper set.
