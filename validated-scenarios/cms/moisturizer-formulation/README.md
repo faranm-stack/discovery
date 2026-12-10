@@ -5,7 +5,7 @@
 1. Open the [Discovery app](../../../README.md) or your authorized Discovery Services project.
 2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
 3. Select **GPT-6.1-sol** and enable **Scientific Reasoning**. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
-4. Send **one** [Step 1 prompt](#step-1-set-up-and-confirm-the-environment): A or B. Create the Bookshelf when chat asks.
+4. Open [Step 1](#step-1-set-up-and-confirm-the-environment). Choose your chat approval setting **before** pasting prompt A or B. Create the Bookshelf when chat asks.
 5. Send the [Step 2 prompt](#step-2-run-the-experiment) after chat says **Ready**. Approve one batch of five formulations.
 6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
 
@@ -66,6 +66,10 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
+**Before you paste A or B: want fewer Allow prompts?** In the desktop chat input, open **Default Approvals → Bypass Approvals** and confirm once, if your policy allows it. This covers **all tools in this chat**, including terminal commands and file edits. Use it only in a project you trust; switch back to **Default Approvals** at any time.
+
+For just one tool, leave the default on and choose **Allow Once ▾ → Allow in this Session** on that tool’s card, if offered. Either way, you still confirm that all 13 papers indexed and separately approve the Step 2 model fit.
+
 **A. The assistant downloads the files:**
 
 ```text
@@ -103,13 +107,6 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 
 - **A:** Approve the listed downloads together. **B:** If chat cannot read a saved file, make it available rather than downloading it again.
 - **Both:** Wait for the file checks. Locate the checked `cms-papers` folder on the computer you will upload from. If you cannot access it there, use [Option B](#option-b-download-the-files-yourself) to prepare the folder before creating a shelf.
-
-**Fewer permission clicks on desktop (optional):**
-
-1. **One tool:** On its approval card, open the arrow beside **Allow Once** and choose **Allow in this Session**, if offered.
-2. **All tools in this chat:** In the chat input, open **Default Approvals → Bypass Approvals**. Read the warning: this also covers terminal commands, file edits and external tools. Use it only in a trusted project if your policy permits it. Switch back to **Default Approvals** to restore the usual prompts.
-
-Neither option confirms indexing or authorizes the Step 2 model fit.
 
 #### Your turn: create the Bookshelf
 

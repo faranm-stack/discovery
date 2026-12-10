@@ -30,6 +30,10 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 ### Step 1: Set up and confirm the environment
 
+**Before you paste A or B: want fewer Allow prompts?** In the desktop chat input, open **Default Approvals → Bypass Approvals** and confirm once, if your policy allows it. This covers **all tools in this chat**, including terminal commands and file edits. Use it only in a project you trust; switch back to **Default Approvals** at any time.
+
+For just one tool, leave the default on and choose **Allow Once ▾ → Allow in this Session** on that tool’s card, if offered. Either way, you still confirm that all 13 papers indexed and separately approve the Step 2 model fit.
+
 **A. The assistant downloads the files:**
 
 ```text
