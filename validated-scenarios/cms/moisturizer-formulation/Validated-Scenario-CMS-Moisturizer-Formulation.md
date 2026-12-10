@@ -36,11 +36,13 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
-2. Confirm I may upload and index all 13 papers. Ask before downloading the four inputs
-	and the PDFs. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256
-	against the guide and paper list. If anything is missing or mismatched, stop.
-3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
-	Wait for me to confirm it shows Successful for all 13 papers.
+2. Ask me once to confirm my indexing rights and approve downloading the four inputs and 13 PDFs.
+	Wait for my answer. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256 against
+	the guide and paper list. If anything is missing or mismatched, stop.
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
+	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
+	detail or just a link for this handoff. Make no more tool calls until I reply.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
@@ -53,8 +55,10 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
 	against the guide and paper list. If anything is missing or mismatched, name it and stop.
-3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
-	Wait for me to confirm it shows Successful for all 13 papers.
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
+	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
+	detail or just a link for this handoff. Make no more tool calls until I reply.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
@@ -144,7 +148,7 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 
 ### Create the Bookshelf manually
 
-**Chat asks; you create the Bookshelf.** After checking the 13 papers, chat must show the numbered form steps and their values in its reply. Then it asks: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Chat does not create the shelf or query it while it indexes.
+**Chat asks; you create the Bookshelf.** After the file checks, end the turn with one ordinary chat reply headed **Your turn: create the Bookshelf**. Print the following numbered steps and exact field values in the body of that message. Put the status question and one-line reply format **below the steps in that same message**. Do not put the instructions in a tool call, question card, reasoning panel or expandable details. Stop and wait for the user; do not create or query the shelf. If your chat only shows a question, follow this list directly without expanding anything.
 
 1. **Open the form.** On desktop, click **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If prompted to **Use Copilot answers**, proceed only if processing the papers is permitted.
 2. **1. Details:** Fill in the fields, then click **Next**.
@@ -155,10 +159,10 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 3. **2. Files:** Click **Upload → Folder**, select `cms-papers` and expand it. Check for exactly 13 PDFs (01–03, 05–10 and 12–15), with no extra files. Click **Next**.
 4. **3. Review + create:** Check the name, model and count. Click **Create**.
 5. **Time indexing.** Record the **Indexing** start and **Successful** end, plus processed and failed counts if shown. Keep download and enrichment times separate. If you only see the time since clicking **Create**, label it that way; it is not an index-only measurement.
-6. **Return to the same chat.** Use a button if offered, or type your reply:
-	- **Yes, it shows Successful:** Confirm the shelf name, all 13 indexed papers and the elapsed time.
-	- **Not yet — show me the steps:** Chat shows the directions again and waits.
-	- **It shows Failed:** Keep the error and failed attempt timing. Stop; address the cause before retrying.
+6. **Return to the same chat.** Answer **“Does the new Bookshelf show Successful for all 13 papers?”** with one typed reply:
+	- **Yes, it shows Successful:** Only after all 13 succeed, reply `Yes — shelf: …; answer model: …; embedding model: …; indexing: …`. Give actual start/end or elapsed time and what it measures. Say **not shown** or **not recorded** for missing values. Missing timing is not a timing pass.
+	- **Not yet — show me the steps:** Chat reprints the numbered list and values in an ordinary reply, then waits without querying.
+	- **It shows Failed:** Keep the error and any failed attempt timing. Stop; address the cause before retrying.
 
 **Ready check (assistant):**
 

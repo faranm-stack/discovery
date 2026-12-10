@@ -72,11 +72,13 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
-2. Confirm I may upload and index all 13 papers. Ask before downloading the four inputs
-	and the PDFs. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256
-	against the guide and paper list. If anything is missing or mismatched, stop.
-3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
-	Wait for me to confirm it shows Successful for all 13 papers.
+2. Ask me once to confirm my indexing rights and approve downloading the four inputs and 13 PDFs.
+	Wait for my answer. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256 against
+	the guide and paper list. If anything is missing or mismatched, stop.
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
+	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
+	detail or just a link for this handoff. Make no more tool calls until I reply.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
@@ -89,18 +91,29 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
 	against the guide and paper list. If anything is missing or mismatched, name it and stop.
-3. Show the numbered Bookshelf form steps and values. Ask me to create the shelf myself.
-	Wait for me to confirm it shows Successful for all 13 papers.
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
+	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
+	detail or just a link for this handoff. Make no more tool calls until I reply.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
 
 **While Step 1 runs:**
 
-- **A only:** Review the download request before approving. **B:** If chat cannot read a saved file, make that file available rather than approving a new download.
+- **A:** Approve the listed downloads together. **B:** If chat cannot read a saved file, make it available rather than downloading it again.
 - **Both:** Wait for the file checks. Locate the checked `cms-papers` folder on the computer you will upload from. If you cannot access it there, use [Option B](#option-b-download-the-files-yourself) to prepare the folder before creating a shelf.
 
-**What you'll click in Step 1:** Chat shows the [form instructions](Validated-Scenario-CMS-Moisturizer-Formulation.md#create-the-bookshelf-manually) and asks: **“Please create the Bookshelf using the steps above. Does it show Successful for all 13 papers?”** Leave the question open while you do the following:
+**Fewer permission clicks on desktop (optional):**
+
+1. **One tool:** On its approval card, open the arrow beside **Allow Once** and choose **Allow in this Session**, if offered.
+2. **All tools in this chat:** In the chat input, open **Default Approvals → Bypass Approvals**. Read the warning: this also covers terminal commands, file edits and external tools. Use it only in a trusted project if your policy permits it. Switch back to **Default Approvals** to restore the usual prompts.
+
+Neither option confirms indexing or authorizes the Step 2 model fit.
+
+#### Your turn: create the Bookshelf
+
+Chat should print these steps in an ordinary reply and stop. **If you see only a question or a collapsed row, use this list directly.** You do not need to open the chevron or restart Step 1.
 
 1. Open **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
 2. On **1. Details**, fill in these fields, then click **Next**:
@@ -110,10 +123,10 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
 3. On **2. Files**, choose **Upload → Folder** and select `cms-papers`. Expand the list, check that it shows only the 13 PDFs, and click **Next**.
 4. On **3. Review + create**, check the name, model and count, then click **Create**. Record when **Indexing** starts and when **Successful** appears. Don’t query the shelf while it indexes.
-5. Return to the **same chat**. Choose or type the matching reply:
-	- **Yes, it shows Successful** — only after all 13 papers are indexed. Give the shelf name, count and indexing times.
-	- **Not yet — show me the steps** — chat shows the directions again and waits.
-	- **It shows Failed** — keep the error and elapsed time. Stop before the test question.
+5. Return to the **same chat**. Answer **“Does the new Bookshelf show Successful for all 13 papers?”** in one message:
+	- **Yes, it shows Successful** — only if all 13 succeeded. Use: `Yes — shelf: …; answer model: …; embedding model: …; indexing: …`. Give the actual start/end or elapsed time and what it measures. If a value wasn't shown or recorded, say so; don't guess.
+	- **Not yet — show me the steps** — chat prints the list again and waits.
+	- **It shows Failed** — give the error and any elapsed time. Chat stops before the test question.
 
 **Done when:** Chat shows a real answer from your shelf, cites **Milani and Sparavigna (paper 02)** with a supporting passage, and says **Ready**. A green status alone is not enough. No model has been fitted yet.
 
