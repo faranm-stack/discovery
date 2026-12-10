@@ -41,9 +41,13 @@ Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Ask me once to confirm my indexing rights and approve downloading the four inputs and 13 PDFs.
-	Wait for my answer. Put only the PDFs in cms-papers. Check filenames, sizes and SHA-256 against
+	Wait for my answer. On desktop, save the PDFs in cms-papers directly inside the project I opened,
+	not inside a session folder if the project folder is writable. Reuse an existing verified set;
+	don’t overwrite files. Check filenames, sizes and SHA-256 against
 	the guide and paper list. If anything is missing or mismatched, stop.
-3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. Show the folder
+	I should select: print the verified full local path on its own line so I can copy it. If only a
+	remote path is visible, say so and ask where my local PDFs are. Don’t guess a path. In that reply,
 	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
 	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
 	detail or just a link for this handoff. Make no more tool calls until I reply.
@@ -59,7 +63,9 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
 	against the guide and paper list. If anything is missing or mismatched, name it and stop.
-3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. In that reply,
+3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. Show the folder
+	I should select: print the verified full local path on its own line so I can copy it. If only a
+	remote path is visible, say so and ask where my local PDFs are. Don’t guess a path. In that reply,
 	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
 	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
 	detail or just a link for this handoff. Make no more tool calls until I reply.
@@ -149,6 +155,8 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 2. **Open a chat.** Click **New session**, choose the [chat model](#2-configuration-matrix) and turn on **Scientific Reasoning**. Check access to the Bookshelf query tool and `bo-doe` with its bound tool. Record the route, models and tool; don't provision anything or run a fit to check access.
 3. **Check the four inputs.** Use the filenames, sizes and checksums in [Required files](#required-files). Use the CSV with IDs 1.1–1.5 for bo-doe, not for the shelf. In Services, select the CSV in project storage as an input so bo-doe can read it under `/input`.
 4. **Check the papers.** Use a fresh `cms-papers` folder containing only the 13 [listed PDFs](#reference-papers). Match each readable file to its name, size and SHA-256 in the paper list. Stop before indexing if a file, checksum or permission is missing or wrong.
+	- For a new desktop download, use the root of the project the user opened, not the working directory of a tool session. If the checked set already exists elsewhere, use its actual location instead of copying or downloading it again.
+	- In the visible handoff, write **Folder to select** followed by the verified absolute path on its own line, without quotes or placeholders. For a nested session folder, give the Windows paste shortcut below rather than asking the user to type the ID. A Services storage path is not a desktop path; if local access cannot be verified, ask for the local folder or offer [Option B](README.md#option-b-download-the-files-yourself).
 
 ### Create the Bookshelf manually
 
@@ -161,7 +169,7 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
 	- **Answer generation:** choose **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default. Record both selections.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
-3. **2. Files:** Click **Upload → Folder**, select `cms-papers` and expand it. Check for exactly 13 PDFs (01–03, 05–10 and 12–15), with no extra files. Click **Next**.
+3. **2. Files:** Click **Upload → Folder**. Browse from your project folder to `cms-papers`. On Windows you can instead copy **Folder to select** from chat, press **Ctrl+L** in the picker, paste the path, press **Enter**, then click **Select Folder**. Select the folder itself, not a parent or an individual PDF. Expand the list and check for exactly 13 PDFs (01–03, 05–10 and 12–15), with no extra files. Click **Next**.
 4. **3. Review + create:** Check the name, model and count. Click **Create**.
 5. **Time indexing.** Record the **Indexing** start and **Successful** end, plus processed and failed counts if shown. Keep download and enrichment times separate. If you only see the time since clicking **Create**, label it that way; it is not an index-only measurement.
 6. **Return to the same chat.** Answer **“Does the new Bookshelf show Successful for all 13 papers?”** with one typed reply:
