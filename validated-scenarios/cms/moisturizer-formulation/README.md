@@ -42,7 +42,7 @@ Discovery queries the papers, then uses **bo-doe** (Bayesian optimization and de
 
 ## Before you start: open a project and a chat
 
-In the desktop app, go to **Projects → New project**, choose an empty folder such as `Validated-Scenario-CMS-Moisturizer`, then **Open local project → New session**. If you're using Services, open your authorized test project instead and start a fresh session there. Select the base model, enable **Scientific Reasoning**, and check that `bo-doe` and Bookshelves are available to that session. If they aren't, record the missing capability rather than switching projects midway. Don't use or overwrite a shared demo shelf.
+In the desktop app, go to **Projects → New project**, choose or create an empty folder with a name such as `Validated-Scenario-CMS-Moisturizer`, then **Open local project → New session**. If you're using Services, open your authorized test project instead and start a fresh session there. Select the base model, enable **Scientific Reasoning**, and check that `bo-doe` and Bookshelves are available to that session. If they aren't, record the missing capability rather than switching projects midway. Don't use or overwrite a shared demo shelf.
 
 ## Run it in three steps
 
