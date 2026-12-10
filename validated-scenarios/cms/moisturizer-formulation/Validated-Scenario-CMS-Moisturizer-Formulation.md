@@ -30,7 +30,11 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 ### Step 1: Set up and confirm the environment
 
-**Send prompt A or B below. When the first permission request appears**, open the arrow next to **Allow Once**, choose the option for **this session**, then click **Allow** if the request is still open. The label tells you what you’re allowing: **Allow in this Session** applies to the tool shown; **Allow All Commands in this Session** applies to terminal commands. Another tool may ask separately.
+**Send prompt A or B below. When the first permission request appears:**
+
+1. Click the **▾ arrow** next to **Allow Once**, not the blue button yet.
+2. Select the **session** option: **Allow in this Session** for the tool shown, or **Allow All Commands in this Session** for terminal commands. If it’s a checkbox, check it.
+3. Click the **blue Allow button** to confirm your selection. If selecting the option already closed the request, you’re done.
 
 **A. The assistant downloads the files:**
 

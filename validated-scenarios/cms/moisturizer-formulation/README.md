@@ -5,7 +5,7 @@
 1. Open the [Discovery app](../../../README.md).
 2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
 3. Select **GPT-6.1-sol** and enable **Scientific Reasoning**. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
-4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. When the first permission request appears, choose the session option and click **Allow**. Create the Bookshelf when chat asks.
+4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. On the first permission request, click the **▾ arrow next to Allow Once**, choose the **session** option, then click the **blue Allow button**. Create the Bookshelf when chat asks.
 5. After **Bookshelf retrieval: passed**, follow chat’s link to [Step 2](#step-2-run-the-experiment). Confirm any remaining setup check before approving one batch of five formulations.
 6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
 
@@ -66,7 +66,11 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
-**Send prompt A or B below. When the first permission request appears**, open the arrow next to **Allow Once**, choose the option for **this session**, then click **Allow** if the request is still open. The label tells you what you’re allowing: **Allow in this Session** applies to the tool shown; **Allow All Commands in this Session** applies to terminal commands. Another tool may ask separately.
+**Send prompt A or B below. When the first permission request appears:**
+
+1. Click the **▾ arrow** next to **Allow Once**, not the blue button yet.
+2. Select the **session** option: **Allow in this Session** for the tool shown, or **Allow All Commands in this Session** for terminal commands. If it’s a checkbox, check it.
+3. Click the **blue Allow button** to confirm your selection. If selecting the option already closed the request, you’re done.
 
 **A. The assistant downloads the files:**
 
