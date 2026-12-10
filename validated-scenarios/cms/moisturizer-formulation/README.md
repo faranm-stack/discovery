@@ -80,6 +80,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
+   Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
+   attachments, previews or file links. Report the verified counts in one line; name only failed files.
 3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
    Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
    for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
@@ -102,6 +104,8 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
    If anything is missing or mismatched, name it and stop.
+   Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
+   attachments, previews or file links. Report the verified counts in one line; name only failed files.
 3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
    Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
    for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
