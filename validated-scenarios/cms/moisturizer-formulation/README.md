@@ -60,7 +60,7 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 1. **Save the guide.** Under [Supporting files](#supporting-files), right-click **Download the guide**, choose **Save link as**, and save the Markdown file in your project folder.
 2. **Save the four inputs.** Create a `files` folder beside the guide. Save each **Download** link in the [supporting-files table](#supporting-files) there, using the filename shown. Get the guide and inputs from the same revision.
 3. **Save the papers.** Create an empty `cms-papers` folder beside `files`. Open the [paper table](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers). For each edition you may index, right-click its PDF link, choose **Save link as**, and use the filename shown, not the browser’s suggested name.
-4. **Check the folder.** You need exactly 13 readable PDFs: **01–03, 05–10 and 12–15**. Keep the guide, CSV and JSON files out of `cms-papers`. If you lack a paper or indexing permission, stop here.
+4. **Check the folder.** You need **13 PDFs**, numbered **01–13** for new downloads. Older filenames are fine if the files match the recorded sizes and checksums. Keep the guide, CSV and JSON files out of `cms-papers`.
 5. **Attach the guide.** Use the attachment button in the same chat to select the saved guide. Keep the four inputs in the project's `files` folder.
 6. Go to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **B**. Chat checks your copies; it does not download replacements.
 
@@ -74,17 +74,11 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
-2. Ask me once to confirm my indexing rights and approve downloading the four inputs and 13 PDFs.
-	Wait for my answer. On desktop, save the PDFs in cms-papers directly inside the project I opened,
-	not inside a session folder if the project folder is writable. Reuse an existing verified set;
-	don’t overwrite files. Check filenames, sizes and SHA-256 against
-	the guide and paper list. If anything is missing or mismatched, stop.
-3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. Show the folder
-	I should select: print the verified full local path on its own line so I can copy it. If only a
-	remote path is visible, say so and ask where my local PDFs are. Don’t guess a path. In that reply,
-	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
-	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
-	detail or just a link for this handoff. Make no more tool calls until I reply.
+2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
+   Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
+3. Print the guide’s numbered Bookshelf steps and field values in a normal chat reply. Bold each
+   button, status and the count of 13. Tell me to click cms-papers in the folder picker; give a path
+   only if I can’t find it. Finish with the guide’s copy-and-paste reply. Wait without using tools.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
@@ -95,14 +89,11 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 Set up this moisturizer scenario from the attached guide. Use my four inputs in files
 and the 13 PDFs in cms-papers. Don’t download anything.
 1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
-2. Confirm I may upload and index all 13 papers. Check filenames, sizes and SHA-256
-	against the guide and paper list. If anything is missing or mismatched, name it and stop.
-3. End your turn with a normal chat reply headed “Your turn: create the Bookshelf”. Show the folder
-	I should select: print the verified full local path on its own line so I can copy it. If only a
-	remote path is visible, say so and ask where my local PDFs are. Don’t guess a path. In that reply,
-	list the numbered form steps and exact field values, then ask: “Does the new Bookshelf show
-	Successful for all 13 papers?” Wait for my typed reply. Don’t use a question tool, a collapsed
-	detail or just a link for this handoff. Make no more tool calls until I reply.
+2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
+   If anything is missing or mismatched, name it and stop.
+3. Print the guide’s numbered Bookshelf steps and field values in a normal chat reply. Bold each
+   button, status and the count of 13. Tell me to click cms-papers in the folder picker; give a path
+   only if I can’t find it. Finish with the guide’s copy-and-paste reply. Wait without using tools.
 4. Only then ask the shelf the guide’s test question. Show its answer, source and supporting
 	passage. Say Ready or Blocked and wait. Don’t fit a model yet.
 ```
@@ -110,7 +101,7 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 **While Step 1 runs:**
 
 - **A:** Approve the listed downloads together. **B:** If chat cannot read a saved file, make it available rather than downloading it again.
-- **Both:** After the file checks, look for **Folder to select** in chat. This is the folder containing the 13 PDFs on the computer you’ll upload from. If chat can see only remote storage, use your checked local copies or follow [Option B](#option-b-download-the-files-yourself).
+- **Both:** Wait for chat to verify all **13 PDFs** before creating the Bookshelf.
 
 #### Your turn: create the Bookshelf
 
@@ -118,21 +109,19 @@ Chat should print these steps in an ordinary reply and stop. **If you see only a
 
 **Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
 
-1. Open **AI capabilities → Bookshelves → New bookshelf**. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
+1. Click **AI capabilities** → **Bookshelves** → **New bookshelf**. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
 2. On **1. Details**, fill in these fields, then click **Next**:
 	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
 	- **Answer generation:** select **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default. Record both selections.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
-3. On **2. Files**, click **Upload → Folder**.
-	- **Browse:** Open **Downloads → the project folder you opened in Step 1 → cms-papers**. If your project is elsewhere, start there instead. Select **cms-papers**, not its parent or an individual PDF.
-	- **Shortcut on Windows:** Copy the full **Folder to select** path from chat. In the folder picker, press **Ctrl+L**, paste the path, press **Enter**, then click **Select Folder**. Use this shortcut if your papers are under `sessions`; the long name is a session ID, and you don’t need to type it.
-	- Back in Discovery, expand the file list. Continue with **Next** only when you see exactly the 13 expected PDFs and no other files.
-4. On **3. Review + create**, check the name, model and count, then click **Create**. Record when **Indexing** starts and when **Successful** appears. Don’t query the shelf while it indexes.
-5. Return to the **same chat**. Answer **“Does the new Bookshelf show Successful for all 13 papers?”** in one message:
-	- **Yes, it shows Successful** — only if all 13 succeeded. Use: `Yes — shelf: …; answer model: …; embedding model: …; indexing: …`. Give the actual start/end or elapsed time and what it measures. If a value wasn't shown or recorded, say so; don't guess.
-	- **Not yet — show me the steps** — chat prints the list again and waits.
-	- **It shows Failed** — give the error and any elapsed time. Chat stops before the test question.
+3. On **Files**, click **Upload** → **Folder**. Select **cms-papers** and click **Select Folder**. Check that the list shows **13 PDFs**, then click **Next**. Only upload papers you may index. If the folder isn’t visible, ask chat for its verified local path.
+4. On **Review + create**, click **Create**. When the status shows **Indexing**, start your timer. Wait until it changes to **Successful**, then stop the timer.
+5. Once all **13 papers** show **Successful**, copy and paste this in **this chat** and fill in what you saw:
+
+   > Successful — 13 papers. Shelf: ___. Answer model: ___. Embedding model: ___. Indexing time: ___.
+
+   If you didn’t record a value, write **not recorded**. If it still says **Indexing**, keep waiting. If it shows **Failed**, paste the error instead.
 
 **Done when:** Chat shows a real answer from your shelf, cites **Milani and Sparavigna (paper 02)** with a supporting passage, and says **Ready**. A green status alone is not enough. No model has been fitted yet.
 
@@ -181,7 +170,7 @@ Don't rerun anything.
 | `round-2-input.md` | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Formulation brief and targets | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) |
 | `round-1-observations.csv` | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | Five synthetic starting observations | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) |
 | `batch-2.schema.json` | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Format and bounds for batch 2 | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) |
-| `paper-sources.json` | 8825 | `782e294479fa27770d23c7f29dca6830575ecfbf9d1b92c57ff833444b1435bb` | Paper filenames, editions, licenses and checksums | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json) |
+| `paper-sources.json` | 8814 | `b0c148851e25f062aad6e493c7b91f5f182543f0ffde0e28ba3f094e01a43ed3` | Paper filenames, editions, licenses and checksums | [Download](https://raw.githubusercontent.com/faranm-stack/discovery/refs/heads/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json) |
 
 ## Status and next steps
 
