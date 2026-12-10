@@ -155,6 +155,7 @@ Use only these 13 papers (IDs **01–03, 05–10 and 12–15**). For Option B, r
 **Chat asks; you create the Bookshelf.** After the file checks, end the turn with one ordinary chat reply headed **Your turn: create the Bookshelf**. Print the following numbered steps and exact field values in the body of that message. Put the status question and one-line reply format **below the steps in that same message**. Do not put the instructions in a tool call, question card, reasoning panel or expandable details. Stop and wait for the user; do not create or query the shelf. If your chat only shows a question, follow this list directly without expanding anything.
 
 1. **Open the form.** On desktop, click **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If prompted to **Use Copilot answers**, proceed only if processing the papers is permitted.
+	- **Keep both tabs open.** To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. Include this tip in the numbered chat reply.
 2. **1. Details:** Fill in the fields, then click **Next**.
 	- **Name:** `cms-skincare-13`. If taken, use a new name and tell chat; leave the existing shelf untouched.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`

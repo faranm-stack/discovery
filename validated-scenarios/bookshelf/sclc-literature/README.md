@@ -107,7 +107,7 @@ Nothing to do yet. Go straight to
 **A. The assistant downloads the papers:**
 
 ```text
-Set up this Validated Scenario: https://github.com/microsoft/discovery/blob/main/validated-scenarios/bookshelf/sclc-literature/Validated-Scenario-Bookshelf-SCLC-Literature.md
+Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/Validated-Scenario-Bookshelf-SCLC-Literature.md
 Read the whole guide and tell me in plain language what this experiment does. Then download the 15 papers into a sclc-papers folder in this project and check each file's size and checksum. Ask me before downloading. After that, create the sclc-literature Bookshelf from those 15 papers yourself with your Bookshelf tool: ask me first, then add all 15 PDFs, start indexing and wait until it is indexed, and tell me which answer model it uses. If your Bookshelf tools can't create a Bookshelf, tell me so, show me the guide's form steps and exact values as a numbered list in your reply, then ask me with clickable choices whether it shows Successful. Then ask it a short test question to confirm it works. Don't ask the research question yet. Finish by telling me whether everything is ready.
 ```
 
@@ -123,17 +123,14 @@ Set up this Validated Scenario from the attached guide, using the 15 papers alre
   runs a command. Click the arrow next to **Allow once** and choose
   **Allow for this session** so you don't have to click each one. That applies
   only to this chat; the assistant still asks before downloading anything.
-- **Collapsed steps:** if a line in the chat ends with an arrow (**>**), click
-  the arrow to expand it and see the details.
+#### Your turn: create the Bookshelf
 
-**What you'll click in Step 1:** the assistant asks you a few questions with
-buttons. You don't type anything.
+If chat asks you to create the shelf, it should print the numbered steps and form values in its reply. If you see only the confirmation question, use the list below; you do not need to expand a chevron.
 
-1. **May I download the 15 papers?** Click **Yes**.
-2. When the papers pass, **you create the Bookshelf yourself** with the
-   steps below. The assistant can't do it, and its chat may hide the steps,
-   so follow them from here. Don't answer its question until you've finished
-   them. If you answer too early, click **Not yet: show me the steps**.
+**Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your SCLC setup chat tab at the top, or select that chat under **Sessions** on the left. Click the **AI capabilities** tab again to continue filling in the form. You do not need a new session.
+
+1. **Option A only:** Approve the download of the 15 papers if you want to proceed. With **Option B**, chat checks the copies you already have.
+2. **If manual setup is needed**, follow the steps below. If chat already created and indexed the shelf with your approval, do not create a second one.
 
    1. In the left sidebar, click **AI capabilities** (it opens in a new tab at
       the top of the app), then **Bookshelves**, then **New bookshelf**. If a
@@ -152,8 +149,7 @@ buttons. You don't type anything.
    5. Wait while the status shows **Indexing**. Don't type in the chat. When
       it's done, the status shows **Successful** in green and a pop-up
       appears. If it shows **Failed**, click **Retry indexing** and wait again.
-3. Go back to the chat by clicking its tab at the top (or your session under
-   **Sessions** on the left), then click **Yes, it shows Successful**.
+3. **After manual setup:** When all 15 papers show **Successful**, return to the same SCLC chat and choose **Yes, it shows Successful**. Switching tabs to read the instructions is not a confirmation.
 
 **Done when:** all 15 papers pass their checksum, the Bookshelf shows
 **Successful** (in green), and the test question comes back with a citation.

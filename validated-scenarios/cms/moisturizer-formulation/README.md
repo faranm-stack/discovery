@@ -112,6 +112,8 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 
 Chat should print these steps in an ordinary reply and stop. **If you see only a question or a collapsed row, use this list directly.** You do not need to open the chevron or restart Step 1.
 
+**Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
+
 1. Open **AI capabilities → Bookshelves → New bookshelf**. In Services, use the Bookshelf controls in the same project. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
 2. On **1. Details**, fill in these fields, then click **Next**:
 	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
