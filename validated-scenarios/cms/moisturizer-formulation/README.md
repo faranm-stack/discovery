@@ -68,7 +68,7 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 **Send prompt A or B below. When the first permission request appears:**
 
-1. Click the **▾ arrow** next to **Allow Once**, not the blue button yet.
+1. Click the **▾ arrow** next to **Allow Once**
 2. Select the **session** option: **Allow in this Session** for the tool shown, or **Allow All Commands in this Session** for terminal commands. If it’s a checkbox, check it.
 3. Click the **blue Allow button** to confirm your selection. If selecting the option already closed the request, you’re done.
 
