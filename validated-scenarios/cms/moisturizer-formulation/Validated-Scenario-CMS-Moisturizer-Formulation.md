@@ -46,9 +46,9 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
    attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
-   Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
-   for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
+3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
+   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
+   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
 4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
    answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
@@ -70,9 +70,9 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
    attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
-   Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
-   for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
+3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
+   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
+   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
 4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
    answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
@@ -173,27 +173,25 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 ### Create the Bookshelf manually
 
-**Instructions for chat:** After the file checks, copy the Markdown source from the bold heading below through “paste the error instead.” into a single normal reply. Preserve the wording, `**bold**` markup, numbered list and quoted reply. Do not escape the asterisks, wrap the message in a code block, or put it in a tool card. End the turn there. If the user already confirmed indexing, skip this message and resume at the ready check.
+**Instructions for chat:** After the file checks, copy the Markdown from the “Your turn” heading through the final Yes question into one ordinary reply. Preserve the heading and the bold inline-code labels. Do not wrap the whole reply in a code block. Wait without querying the shelf. If the user already confirmed success, skip this message and resume at the ready check.
 
-**Your turn: create the Bookshelf**
+#### Your turn: create the Bookshelf
 
 **Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left (for example, **CMS moisturizer formulation setup**). Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
 
-1. Click **AI capabilities** → **Bookshelves** → **New bookshelf**. If asked to **Use Copilot answers**, proceed only if processing the papers is permitted.
-2. On **1. Details**, fill in these fields, then click **Next**:
+1. Click **`AI capabilities`** → **`Bookshelves`** → **`New bookshelf`**. If asked to **`Use Copilot answers`**, proceed only if processing the papers is permitted.
+2. On **`1. Details`**, fill in these fields, then click **`Next`**:
 	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
-	- **Answer generation:** select **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default. Record both selections.
+   - **Answer generation:** select **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
-3. On **Files**, click **Upload** → **Folder**. Select **cms-papers** and click **Select Folder**. Check that the list shows **13 PDFs**, then click **Next**. Only upload papers you may index. If the folder isn’t visible, ask chat for its verified local path.
-4. On **Review + create**, click **Create**. When the status shows **Indexing**, start your timer. Wait until it changes to **Successful**, then stop the timer.
-5. Once all **13 papers** show **Successful**, copy and paste this in **this chat** and fill in what you saw:
-
-   > Successful — 13 papers. Shelf: ___. Answer model: ___. Embedding model: ___. Indexing time: ___.
-
-   If you didn’t record a value, write **not recorded**. If it still says **Indexing**, keep waiting. If it shows **Failed**, paste the error instead.
+3. On **`Files`**, click **`Upload`** → **`Folder`**. Select **`cms-papers`** and click **`Select Folder`**. Check for **`13 PDFs`**, then click **`Next`**. Only upload papers you may index. If the folder isn’t visible, ask chat for its verified local path.
+4. On **`Review + create`**, click **`Create`**. While the status says **`Indexing`**, wait. If it shows **`Failed`**, tell chat it failed instead.
+5. Did indexing show **`Successful`** for all **`13 papers`**? If so, just reply **`Yes`** in this chat.
 
 **Ready check (assistant):**
+
+A plain **Yes** answers the question above. Do not ask for a form, timer or model names as part of this confirmation. Use available session or shelf metadata after confirmation; if it does not establish a model selection or the indexing duration, record that item as **not verified** rather than inferring it from Yes. If the intended shelf is ambiguous, ask only which shelf to query.
 
 1. If indexing shows **Failed** or indexing permission is missing, report **Blocked** and do not query. Otherwise, wait until the user explicitly confirms **Successful** for all **13 papers**. Missing indexing time means the timing check is **not verified**; success alone does not establish an under-20-minute pass. Only after confirmation, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
 2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.

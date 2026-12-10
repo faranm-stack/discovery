@@ -82,9 +82,9 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
    attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
-   Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
-   for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
+3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
+   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
+   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
 4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
    answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
@@ -106,9 +106,9 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
    attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” message verbatim, including its reply template.
-   Send it as ordinary Markdown, not a code block. Keep the ** markers around every bold label;
-   for example: Click **AI capabilities** → **Bookshelves** → **New bookshelf**. Wait without using tools.
+3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
+   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
+   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
 4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
    answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
@@ -127,7 +127,7 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 
 #### Your turn: create the Bookshelf
 
-Follow the numbered directions in the Discovery app chat and reply there with the indexing result. When chat shows **Bookshelf retrieval: passed**, copy the [Step 2 prompt](#step-2-run-the-experiment) and paste it in the same chat.
+Follow the numbered directions in Discovery. When indexing shows **`Successful`** for all **13 papers**, just reply **Yes** in that chat. When chat shows **Bookshelf retrieval: passed**, copy the [Step 2 prompt](#step-2-run-the-experiment) and paste it in the same chat.
 
 ### Step 2: Run the experiment
 
