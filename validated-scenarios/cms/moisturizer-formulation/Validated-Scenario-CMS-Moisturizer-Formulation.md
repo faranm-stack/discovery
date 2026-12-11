@@ -30,6 +30,8 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 ### Step 1: Set up and confirm the environment
 
+**Before sending prompt A or B, add Scientific Reasoning to this chat.** It’s required to fit the models in Step 2, not to download or index the papers. If it’s already added, go straight to the prompt.
+
 **Send prompt A or B below. When the first permission request appears:**
 
 1. Click the **▾ arrow** next to **Allow Once**, not the blue button yet.
@@ -41,7 +43,8 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 ```text
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
+   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
@@ -69,7 +72,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 ```text
 Set up this moisturizer scenario from the attached guide. Use my four inputs in files
 and the 13 PDFs in cms-papers. Don’t download anything.
-1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
+   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.

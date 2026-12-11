@@ -4,7 +4,7 @@
 
 1. Open the [Discovery app](../../../README.md).
 2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
-3. Select **GPT-6.1-sol**. Turn on **Scientific Reasoning** if the control is shown; otherwise continue setup. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
+3. Select **GPT-6.1-sol** and add **Scientific Reasoning** to this chat before sending Step 1. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
 4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. On the first permission request, click the **▾ arrow next to Allow Once**, choose the **session** option, then click the **blue Allow button**. Create the Bookshelf when chat asks.
 5. After **Bookshelf retrieval: passed**, follow chat’s link to [Step 2](#step-2-run-the-experiment). Confirm any remaining setup check before approving one batch of five formulations.
 6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
@@ -44,7 +44,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 1. **Open Discovery.** Click **Projects → New project**.
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
 3. **Open a chat.** Click **New session**. Use this chat for all three steps.
-4. **Set the model.** Choose **GPT-6.1-sol** (or its newer version or an equivalent). If the Scientific Reasoning control is shown, turn it on. If you can’t tell, chat records **not verified** and continues setup. Step 2 checks the session before any fit.
+4. **Set up the chat.** Choose **GPT-6.1-sol** (or its newer version or an equivalent). Select **Scientific Reasoning** to add it to this chat. If it’s already added, leave it on. If the option isn’t shown, you can still set up the Bookshelf.
 5. **Check access.** Make sure this session can use Bookshelves and the **bo-doe** agent with its tool. If either is missing, stop and note which one.
 
 ## Run it in three steps
@@ -66,6 +66,8 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
+**Before sending prompt A or B, add Scientific Reasoning to this chat.** It’s required to fit the models in Step 2, not to download or index the papers. If it’s already added, go straight to the prompt.
+
 **Send prompt A or B below. When the first permission request appears:**
 
 1. Click the **▾ arrow** next to **Allow Once**
@@ -77,7 +79,8 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 ```text
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
+   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
@@ -105,7 +108,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 ```text
 Set up this moisturizer scenario from the attached guide. Use my four inputs in files
 and the 13 PDFs in cms-papers. Don’t download anything.
-1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
+   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
