@@ -143,8 +143,8 @@ When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Dis
 
 ### Step 2: Run the experiment
 
-1. Use the observations CSV as the input to **bo-doe**. It does not belong in the Bookshelf.
-2. Paste the prompt. Review the proposed approach and approve the fit only when you want to start.
+1. Copy **only the Step 2 prompt below** and paste it into the **same Discovery chat**. Step 1 already checked the observations CSV. Leave it in your project; don’t paste its contents or upload it to the Bookshelf.
+2. Read the proposed approach. Approve the model fit only when you want to start.
 
 **A or B (same prompt either way):**
 
@@ -156,7 +156,9 @@ If the evidence is inconclusive, report “Scientific Reasoning: not verified �
 Preflight only; no fit ran.” Keep the retrieval pass. Don’t ask about an invisible setting or send me to an operator.
 Report “off” only if the evidence shows it is off; report “unsupported” only if the runtime explicitly says so.
 If any prerequisite is unconfirmed or unmet, stop before fit approval and state what is needed to proceed.
-Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask for approval to fit.
+Read the formulation brief and round-1-observations.csv from Step 1. Use its five rows (1.1–1.5)
+as the input to bo-doe. If you cannot access the CSV, ask me to attach that file, not to paste its rows.
+Explain the main trade-off and ask for approval to fit.
 After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
 five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
 Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.

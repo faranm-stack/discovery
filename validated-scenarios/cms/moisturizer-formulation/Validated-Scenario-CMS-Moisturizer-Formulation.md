@@ -100,6 +100,8 @@ When chat pauses, follow its numbered directions in the app and reply there with
 
 ### Step 2: Run the experiment
 
+Copy **only the Step 2 prompt below** into the **same Discovery chat**. The observations CSV stays in your project. Don’t paste its contents or upload it to the Bookshelf.
+
 **A or B (same prompt either way):**
 
 ```text
@@ -110,7 +112,9 @@ If the evidence is inconclusive, report “Scientific Reasoning: not verified �
 Preflight only; no fit ran.” Keep the retrieval pass. Don’t ask about an invisible setting or send me to an operator.
 Report “off” only if the evidence shows it is off; report “unsupported” only if the runtime explicitly says so.
 If any prerequisite is unconfirmed or unmet, stop before fit approval and state what is needed to proceed.
-Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask for approval to fit.
+Read the formulation brief and round-1-observations.csv from Step 1. Use its five rows (1.1–1.5)
+as the input to bo-doe. If you cannot access the CSV, ask me to attach that file, not to paste its rows.
+Explain the main trade-off and ask for approval to fit.
 After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
 five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
 Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.
