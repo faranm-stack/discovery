@@ -66,9 +66,9 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
-**If the experiment agent needs setup:** Chat should reuse a working agent. If the local agent is missing, it asks before using the [agent installer](../../../skills/add-example-agents/SKILL.md) with **Local Copilot → bo-doe** in this project. The local tool needs a running Podman or Docker engine; its image may build on first use. Adding the agent is not approval to build an image, deploy to the cloud or fit a model.
+**Starting fresh?** Paste prompt **A** below to let chat download the files, or **B** if you already have them. Chat checks **bo-doe**, the agent that plans the next five tests. If it needs to be added, chat asks you first. You don’t need to install it in advance.
 
-**Already have “Bookshelf retrieval: passed”?** Keep the shelf and its result. If you saw **401 Unauthorized**, the check lacked authorized access; that does not prove the agent is missing. Restore approved read-only access or use the local setup above if the local agent is missing. Then retry **[Step 2](#step-2-run-the-experiment)** in the same project. Don’t upload the papers again.
+**Already see “Bookshelf retrieval: passed” in your chat?** Skip Step 1. Copy the [Step 2 prompt](#step-2-run-the-experiment) into that same chat. Keep your existing shelf; don’t upload the papers again.
 
 **Before sending prompt A or B, add Scientific Reasoning to this chat.** It’s required to fit the models in Step 2, not to download or index the papers. If it’s already added, go straight to the prompt.
 
