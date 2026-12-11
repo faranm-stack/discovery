@@ -61,7 +61,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 5. Keep that pass. Read the answer model from the named shelf’s settings, not the chat model picker.
    If the shelf tool omits it, check this project’s saved shelf configuration as described in the guide.
    If still unknown, record “answer model: not verified”; don’t ask me which model I picked or delay
-   the Step 2 link. Report a missing bo-doe binding separately. Don’t fit a model or recreate the shelf.
+   the Step 2 link. Check bo-doe’s bodoe binding yourself using read-only metadata for this session.
+   Never quiz me about tool availability or run a test fit. No evidence means “not verified”, not “missing”.
 6. After retrieval passes, link directly to Step 2:
    https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
    Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
@@ -90,7 +91,8 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 5. Keep that pass. Read the answer model from the named shelf’s settings, not the chat model picker.
    If the shelf tool omits it, check this project’s saved shelf configuration as described in the guide.
    If still unknown, record “answer model: not verified”; don’t ask me which model I picked or delay
-   the Step 2 link. Report a missing bo-doe binding separately. Don’t fit a model or recreate the shelf.
+   the Step 2 link. Check bo-doe’s bodoe binding yourself using read-only metadata for this session.
+   Never quiz me about tool availability or run a test fit. No evidence means “not verified”, not “missing”.
 6. After retrieval passes, link directly to Step 2:
    https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
    Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
@@ -106,7 +108,9 @@ Copy **only the Step 2 prompt below** into the **same Discovery chat**. The obse
 
 ```text
 Use the Step 1 record. Confirm cited retrieval passed, both model selections match the guide and
-this session can invoke bo-doe with its bound tool. Catalog presence is not runtime proof.
+this session exposes bo-doe with its callable bodoe binding. Check read-only runtime metadata yourself.
+Neither a catalog listing nor a user’s Yes verifies this. If evidence is missing, report “binding not verified;
+no fit ran” and stop before fitting. Report “missing” only on explicit runtime evidence. Do not ask me to check.
 Reuse the recorded shelf model or check its saved configuration. Do not ask me to recall it.
 Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
 If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.
