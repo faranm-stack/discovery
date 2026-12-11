@@ -111,12 +111,14 @@ When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the
 
 ### Step 2: Run the experiment
 
-Reply **Run the experiment** in the same **Discovery** chat, or paste the full prompt below. This step uses **Scientific Reasoning** to weigh the trade-offs and **bo-doe** to fit the models. Review the plan before approving the fit.
+Reply **Run the experiment** in the same **Discovery** chat, or paste the prompt below. Discovery checks whether **bo-doe** is ready in this project. If it’s missing, chat asks **“Install bo-doe in this project?”** Reply **Yes** and Discovery installs it locally. You don’t need to find the installer yourself. You’ll approve the model fit separately.
 
 **A or B (same prompt either way):**
 
 ```text
 Plan one batch of five moisturizer formulations from the brief and five observations verified in Step 1.
+First check bo-doe in this project. Reuse it if ready. If it isn’t installed, ask before installing it.
+On Yes, run the guide’s local installer for bo-doe, verify that it can use bodoe, then continue here.
 Check the guide’s experiment prerequisites, explain the main trade-off, and ask before running the fit.
 After I approve, query my skincare Bookshelf, use Scientific Reasoning to evaluate the trade-offs,
 and have bo-doe fit all six outcomes. Explain each proposal and the uncertainty in its predictions.
