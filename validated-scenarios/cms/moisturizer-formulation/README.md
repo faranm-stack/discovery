@@ -2,12 +2,9 @@
 
 ## Checklist
 
-1. Open the [Discovery app](../../../README.md).
-2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat). Step 1 checks the experiment agent before you build a Bookshelf.
-3. Select **GPT-6.1-sol** and add **Scientific Reasoning** to this chat before sending Step 1. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
-4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. On the first permission request, click the **▾ arrow next to Allow Once**, choose the **session** option, then click the **blue Allow button**. Create the Bookshelf when chat asks.
-5. After **Bookshelf retrieval: passed**, follow chat’s link to [Step 2](#step-2-run-the-experiment). Confirm any remaining setup check before approving one batch of five formulations.
-6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
+1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** In your [project chat](#before-you-start-open-a-project-and-a-chat), keep **Discovery** selected and send prompt **A** (or **B** if you have the files). Reply **Yes** when all **13 papers** show **Successful**. Discovery checks one citation.
+2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, reply **Run the experiment**. Review the plan and approve one batch of five formulations.
+3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
 
 ## What this Validated Scenario does
 
@@ -43,13 +40,11 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 
 1. **Open Discovery.** Click **Projects → New project**.
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
-3. **Open a chat.** Click **New session**. Use this chat for all three steps.
-4. **Set up the chat.** Choose **GPT-6.1-sol** (or its newer version or an equivalent). Select **Scientific Reasoning** to add it to this chat. If it’s already added, leave it on. If the option isn’t shown, you can still set up the Bookshelf.
-5. **Stay in this chat.** Send Step 1 before creating the shelf. Chat checks whether it can delegate to **bo-doe** and whether that agent can call its **bodoe** tool. Adding Scientific Reasoning and downloading the papers do **not** install the agent.
+3. **Open a chat.** Click **New session**. In the agent picker, choose **Discovery**. In the model menu, choose **GPT-6.1-sol** (or its newer version or an equivalent). Use this chat for all three prompts.
 
 ## Run it in three steps
 
-Choose **one** way to get the files. Either way, you send **three prompts** in the same chat: Step 1 **A or B**, then the shared Steps 2 and 3. Wait for each step to finish.
+Choose **one** way to get the files: Step 1 **A or B**. For Steps 2 and 3, reply to the next prompt in chat. You don’t have to come back to this page.
 
 ### Option A: the assistant downloads the files (recommended)
 
@@ -66,11 +61,9 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
-**Starting fresh?** Paste prompt **A** below to let chat download the files, or **B** if you already have them. Chat checks **bo-doe**, the agent that plans the next five tests. If it needs to be added, chat asks you first. You don’t need to install it in advance.
+Use the **Discovery** agent for setup. If the agent picker shows **Scientific Reasoning**, open it, choose **Discovery**, and send prompt **A** or **B** in this same chat. You don’t need Scientific Reasoning to download papers, build the shelf or check a citation.
 
-**Already see “Bookshelf retrieval: passed” in your chat?** Skip Step 1. Copy the [Step 2 prompt](#step-2-run-the-experiment) into that same chat. Keep your existing shelf; don’t upload the papers again.
-
-**Before sending prompt A or B, add Scientific Reasoning to this chat.** It’s required to fit the models in Step 2, not to download or index the papers. If it’s already added, go straight to the prompt.
+If **this run** already shows **Bookshelf retrieval: passed**, keep the shelf and go straight to [Step 2](#step-2-run-the-experiment).
 
 **Send prompt A or B below. When the first permission request appears:**
 
@@ -81,71 +74,30 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 **A. The assistant downloads the files:**
 
 ```text
-Set up this moisturizer scenario using the guide:
+Set up the moisturizer Bookshelf in the default Discovery chat using this guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
-   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
-   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
-   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
-   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
-   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
-   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
-   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
-   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
-2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
-   Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
-   Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
-   attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
-   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
-   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
-   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
-   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
-   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. Read the answer model from the named shelf’s settings, not the chat model picker.
-   If the shelf tool omits it, check this project’s saved shelf configuration as described in the guide.
-   If still unknown, record “answer model: not verified”; don’t ask me which model I picked or delay
-   the Step 2 link. Check bo-doe’s bodoe binding yourself using read-only metadata for this session.
-   Never quiz me about tool availability or run a test fit. No evidence means “not verified”, not “missing”.
-6. After retrieval passes, link directly to Step 2:
-   https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
-   Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
+If I sent this to Scientific Reasoning, tell me to switch the agent to Discovery and resend this prompt.
+Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
+Verify sizes and SHA-256; reuse matching files without overwriting them. Report counts, not file cards.
+Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
+Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
+If they match, say “Bookshelf retrieval: passed. Next: Step 2 — Run the experiment.” Link that step
+and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
 **B. You downloaded the files yourself** (guide attached; [Option B instructions](#option-b-download-the-files-yourself)):
 
 ```text
-Set up this moisturizer scenario from the attached guide. Use my four inputs in files
-and the 13 PDFs in cms-papers. Don’t download anything.
-1. First, remind me to add Scientific Reasoning to this chat if I see the option and haven’t added it.
-   Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
-   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
-   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
-   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
-   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
-   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
-   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
-   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
-2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
-   If anything is missing or mismatched, name it and stop.
-   Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
-   attachments, previews or file links. Report the verified counts in one line; name only failed files.
-3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
-   highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
-   Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
-   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
-   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
-   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. Read the answer model from the named shelf’s settings, not the chat model picker.
-   If the shelf tool omits it, check this project’s saved shelf configuration as described in the guide.
-   If still unknown, record “answer model: not verified”; don’t ask me which model I picked or delay
-   the Step 2 link. Check bo-doe’s bodoe binding yourself using read-only metadata for this session.
-   Never quiz me about tool availability or run a test fit. No evidence means “not verified”, not “missing”.
-6. After retrieval passes, link directly to Step 2:
-   https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment
-   Tell me: “Copy the Step 2 prompt and paste it in this chat.” This is not approval to fit.
+Set up the moisturizer Bookshelf in the default Discovery chat using the attached guide.
+If I sent this to Scientific Reasoning, tell me to switch the agent to Discovery and resend this prompt.
+Use the four inputs in files and the 13 PDFs in cms-papers. Don’t download anything.
+Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file cards.
+Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
+Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
+If they match, say “Bookshelf retrieval: passed. Next: Step 2 — Run the experiment.” Link that step
+and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
 **While Step 1 runs:**
@@ -155,49 +107,39 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 
 #### Your turn: create the Bookshelf
 
-When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Discovery. Chat tests the Bookshelf itself and shows the cited answer. You don’t need to open the shelf or paste a test question. After **Bookshelf retrieval: passed**, copy the [Step 2 prompt](#step-2-run-the-experiment) into the same chat.
+When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the Bookshelf itself. After the cited answer you’ll see **Next: Step 2 — Run the experiment**. **Yes** confirms indexing; it does not start the experiment.
 
 ### Step 2: Run the experiment
 
-1. Copy the Step 2 prompt below and paste it into the **same Discovery chat**. 
+Reply **Run the experiment** in the same **Discovery** chat, or paste the full prompt below. This step uses **Scientific Reasoning** to weigh the trade-offs and **bo-doe** to fit the models. Review the plan before approving the fit.
 
 **A or B (same prompt either way):**
 
 ```text
-Use the Step 1 record. Confirm cited retrieval passed, both model selections match the guide and
-this session exposes bo-doe with its callable bodoe binding. Check read-only runtime metadata yourself.
-Neither a catalog listing nor a user’s Yes verifies this. If evidence is missing, report “binding not verified;
-no fit ran” and stop before fitting. Report “missing” only on explicit runtime evidence. Do not ask me to check.
-If the check returns 401, report an access problem, not a missing tool. Follow the guide’s agent setup
-and recheck in this project. Keep the shelf pass; do not reindex. Ask separately before any build or fit.
-Reuse the recorded shelf model or check its saved configuration. Do not ask me to recall it.
-Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
-If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.
-Preflight only; no fit ran.” Keep the retrieval pass. Don’t ask about an invisible setting or send me to an operator.
-Report “off” only if the evidence shows it is off; report “unsupported” only if the runtime explicitly says so.
-If any prerequisite is unconfirmed or unmet, stop before fit approval and state what is needed to proceed.
-Read the formulation brief and round-1-observations.csv from Step 1. Use its five rows (1.1–1.5)
-as the input to bo-doe. If you cannot access the CSV, ask me to attach that file, not to paste its rows.
-Explain the main trade-off and ask for approval to fit.
-After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
-five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
-Save and link batch-2.json, recommendation.md and a self-contained interactive report.html.
-Stop after this batch.
+Plan one batch of five moisturizer formulations from the brief and five observations verified in Step 1.
+Check the guide’s experiment prerequisites, explain the main trade-off, and ask before running the fit.
+After I approve, query my skincare Bookshelf, use Scientific Reasoning to evaluate the trade-offs,
+and have bo-doe fit all six outcomes. Explain each proposal and the uncertainty in its predictions.
+Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
+When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
+“Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
 ```
 
-**Done when:** You can open the five proposals in `batch-2.json`, the reasoning in `recommendation.md`, and the interactive `report.html`. Paste Step 3 in the same chat.
+**Done when:** Chat links the batch, recommendation and interactive report. Under **Next: Step 3 — Verify results**, reply **Verify results**.
 
 <a name="step-3-verify-your-results-against-the-validated-reference"></a>
 
 ### Step 3: Check your results against the acceptance criteria
 
+Reply **Verify results** in the same chat, or paste the full prompt below. This checks the existing run; it doesn’t start another one.
+
 **A or B (same prompt either way):**
 
 ```text
-Check this run against all 15 criteria in section 6. Show a table with the result and evidence for each check.
-Open the three outputs, check the five formulations and their water balance, link the files,
-and give me a one-sentence verdict. Mark missing evidence as not verified; if nothing ran, say NOT RUN.
-Don't rerun anything.
+Verify this run against all 15 criteria in section 6. Open and link the three outputs, check the five
+formulations and their water balance, and show one row of evidence per criterion. Don’t rerun anything.
+Finish with “Verification complete” and a one-sentence verdict: PASS only for 15/15, FAIL for an
+observed failure, NOT VERIFIED for missing evidence without a failure, or NOT RUN if nothing ran. Stop.
 ```
 
 **What you'll see:** A 15-row table with evidence, links to all three outputs and a one-sentence verdict. An observed failure is **FAIL**; missing evidence is **not verified**. If nothing ran, the verdict is **NOT RUN**.
