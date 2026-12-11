@@ -143,8 +143,7 @@ When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Dis
 
 ### Step 2: Run the experiment
 
-1. Copy **only the Step 2 prompt below** and paste it into the **same Discovery chat**. Step 1 already checked the observations CSV. Leave it in your project; don’t paste its contents or upload it to the Bookshelf.
-2. Read the proposed approach. Approve the model fit only when you want to start.
+1. Copy **only the Step 2 prompt below** and paste it into the **same Discovery chat**. 
 
 **A or B (same prompt either way):**
 
