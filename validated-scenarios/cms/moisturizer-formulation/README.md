@@ -3,7 +3,7 @@
 ## Checklist
 
 1. Open the [Discovery app](../../../README.md).
-2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
+2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat). Step 1 checks the experiment agent before you build a Bookshelf.
 3. Select **GPT-6.1-sol** and add **Scientific Reasoning** to this chat before sending Step 1. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
 4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. On the first permission request, click the **▾ arrow next to Allow Once**, choose the **session** option, then click the **blue Allow button**. Create the Bookshelf when chat asks.
 5. After **Bookshelf retrieval: passed**, follow chat’s link to [Step 2](#step-2-run-the-experiment). Confirm any remaining setup check before approving one batch of five formulations.
@@ -45,7 +45,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
 3. **Open a chat.** Click **New session**. Use this chat for all three steps.
 4. **Set up the chat.** Choose **GPT-6.1-sol** (or its newer version or an equivalent). Select **Scientific Reasoning** to add it to this chat. If it’s already added, leave it on. If the option isn’t shown, you can still set up the Bookshelf.
-5. **Stay in this chat.** Discovery checks Bookshelf access during setup and checks the experiment tool before fitting. You don’t need to inspect tool bindings.
+5. **Stay in this chat.** Send Step 1 before creating the shelf. Chat checks whether it can delegate to **bo-doe** and whether that agent can call its **bodoe** tool. Adding Scientific Reasoning and downloading the papers do **not** install the agent.
 
 ## Run it in three steps
 
@@ -66,6 +66,10 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
+**If the experiment agent needs setup:** Chat should reuse a working agent. If the local agent is missing, it asks before using the [agent installer](../../../skills/add-example-agents/SKILL.md) with **Local Copilot → bo-doe** in this project. The local tool needs a running Podman or Docker engine; its image may build on first use. Adding the agent is not approval to build an image, deploy to the cloud or fit a model.
+
+**Already have “Bookshelf retrieval: passed”?** Keep the shelf and its result. If you saw **401 Unauthorized**, the check lacked authorized access; that does not prove the agent is missing. Restore approved read-only access or use the local setup above if the local agent is missing. Then retry **[Step 2](#step-2-run-the-experiment)** in the same project. Don’t upload the papers again.
+
 **Before sending prompt A or B, add Scientific Reasoning to this chat.** It’s required to fit the models in Step 2, not to download or index the papers. If it’s already added, go straight to the prompt.
 
 **Send prompt A or B below. When the first permission request appears:**
@@ -83,6 +87,11 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
+   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
+   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
+   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
+   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
+   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -113,6 +122,11 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
+   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
+   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
+   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
+   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
+   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -154,6 +168,8 @@ Use the Step 1 record. Confirm cited retrieval passed, both model selections mat
 this session exposes bo-doe with its callable bodoe binding. Check read-only runtime metadata yourself.
 Neither a catalog listing nor a user’s Yes verifies this. If evidence is missing, report “binding not verified;
 no fit ran” and stop before fitting. Report “missing” only on explicit runtime evidence. Do not ask me to check.
+If the check returns 401, report an access problem, not a missing tool. Follow the guide’s agent setup
+and recheck in this project. Keep the shelf pass; do not reindex. Ask separately before any build or fit.
 Reuse the recorded shelf model or check its saved configuration. Do not ask me to recall it.
 Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
 If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.

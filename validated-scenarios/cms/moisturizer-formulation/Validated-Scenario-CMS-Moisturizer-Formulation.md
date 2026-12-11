@@ -47,6 +47,11 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
+   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
+   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
+   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
+   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
+   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -77,6 +82,11 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    Skip the reminder if already confirmed. Explain the experiment and check the models and bo-doe. If the session does
    not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
    me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
+   Before downloading papers or creating a shelf, check this chat’s delegation route to bo-doe and
+   the agent’s bodoe tool mapping using authorized read-only evidence. Reuse a working setup.
+   If the local agent is missing, offer to add only bo-doe to this project with add-example-agents
+   (Local Copilot). Wait for my approval, then use the installer and recheck. If you cannot run it,
+   link its instructions. A 401 means not verified, not missing. If unresolved, pause here; no test fit.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -111,6 +121,8 @@ Use the Step 1 record. Confirm cited retrieval passed, both model selections mat
 this session exposes bo-doe with its callable bodoe binding. Check read-only runtime metadata yourself.
 Neither a catalog listing nor a user’s Yes verifies this. If evidence is missing, report “binding not verified;
 no fit ran” and stop before fitting. Report “missing” only on explicit runtime evidence. Do not ask me to check.
+If the check returns 401, report an access problem, not a missing tool. Follow the guide’s agent setup
+and recheck in this project. Keep the shelf pass; do not reindex. Ask separately before any build or fit.
 Reuse the recorded shelf model or check its saved configuration. Do not ask me to recall it.
 Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
 If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.
@@ -183,6 +195,8 @@ Use only these **13 papers** (IDs **01–13**). For new Option B downloads, righ
 You need the Discovery app, project and model access, file transfer and a browser for the HTML report. The configured bo-doe tool runs in a CPU container; record its image or digest and execution pool when available. A locally hosted tool needs a running Podman or Docker engine. Client hardware, storage minimums and the local tool configuration have not been validated for this package.
 
 ## 4. Prerequisites
+
+**Agent setup (before the shelf):** Check that this chat can invoke the `bo-doe` agent and that the agent has its `bodoe` tool. Look at agent-level metadata: a child agent’s tool need not appear directly in the parent chat. A catalog entry or a local file alone is not proof of invocability. For a confirmed missing local installation, offer the [agent installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), target **Local Copilot**, agent **bo-doe**, in the current project. Obtain approval before adding it. Verify the resulting session route and tool mapping; do not build, provision or run a fit to check readiness. If a local image build is needed later, disclose it and get approval first. On **401 Unauthorized**, preserve completed checks, report the access limitation and use only an authorized inventory. Do not infer a missing binding or reinstall based on a 401 alone.
 
 - Use a project with an authorized Bookshelf, the two model selections and an invocable `bo-doe` agent with its tool bound. Request operator help for a confirmed missing binding, not for an unseen Scientific Reasoning control. Do not install or provision silently. Scientific Reasoning must be confirmed on before the fit, not before Bookshelf setup.
 - Assemble the four [required files](#required-files) and confirm access **and intended-use rights** for all 13 publications. Use the [paper sources](files/paper-sources.json) for the download links and checksums.
