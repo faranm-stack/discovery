@@ -3,7 +3,7 @@
 ## Checklist
 
 1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send prompt **A** (or **B** if you have the files). Create the shelf when chat asks. Reply **Yes** when all **13 papers** show **Successful**. Chat then checks one citation.
-2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, reply **Run the experiment**. Review the plan and approve one batch of five formulations.
+2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, reply **“Run the experiment”**. Review the plan and approve one batch of five formulations.
 3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
 
 ## What this Validated Scenario does
@@ -77,7 +77,8 @@ Verify sizes and SHA-256; reuse matching files without overwriting them. Report 
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
 If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+and show this exact line, including the quotation marks: Reply: “Run the experiment”
+Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
@@ -90,7 +91,8 @@ Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file ca
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
 If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+and show this exact line, including the quotation marks: Reply: “Run the experiment”
+Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
@@ -105,7 +107,7 @@ When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the
 
 ### Step 2: Run the experiment
 
-Reply **Run the experiment** in the same **Discovery** chat, or paste the prompt below. Discovery checks whether **bo-doe** is ready in this project. If it’s missing, chat asks **“Install bo-doe in this project?”** Reply **Yes** and Discovery installs it locally. You don’t need to find the installer yourself. You’ll approve the model fit separately.
+Reply **“Run the experiment”** in the same **Discovery** chat, or paste the prompt below. Discovery checks whether **bo-doe** is ready in this project. If it’s missing, chat asks **“Install bo-doe in this project?”** Reply **Yes** and Discovery installs it locally. You don’t need to find the installer yourself. You’ll approve the model fit separately.
 
 **A or B (same prompt either way):**
 

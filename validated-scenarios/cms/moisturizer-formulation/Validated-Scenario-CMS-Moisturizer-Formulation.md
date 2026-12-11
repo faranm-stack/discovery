@@ -27,7 +27,7 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 **How to hand off in this chat:**
 
-1. After a supported shelf answer, say **Your Bookshelf is ready. Next: [Step 2 — Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment).** Finish with **Reply: Run the experiment** and wait. That reply invokes the full Step 2 prompt below; run its prerequisite checks and ask for fit approval, not another prompt. An indexing **Yes** does not invoke Step 2.
+1. After a supported shelf answer, say **Your Bookshelf is ready. Next: [Step 2 — Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment).** Finish with **Reply: “Run the experiment”** and wait. Accept the reply with or without quotation marks. That reply invokes the full Step 2 prompt below; run its prerequisite checks and ask for fit approval, not another prompt. An indexing **Yes** does not invoke Step 2.
 2. When the approved batch and both reports are ready, link the three files, then show **Next: [Step 3 — Verify results](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-3-check-your-results-against-the-acceptance-criteria).** Finish with **Reply: Verify results** and wait. That reply invokes the full Step 3 prompt below. The scientist need not open GitHub or retype either prompt.
 3. After checking, show **Verification complete** and the evidence-backed verdict, then stop. If a stage fails or evidence is missing, identify what happened; never announce a successful run or invent files to trigger the next prompt.
 
@@ -52,7 +52,8 @@ Verify sizes and SHA-256; reuse matching files without overwriting them. Report 
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
 If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+and show this exact line, including the quotation marks: Reply: “Run the experiment”
+Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
@@ -65,15 +66,16 @@ Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file ca
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
 If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
+and show this exact line, including the quotation marks: Reply: “Run the experiment”
+Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
-**Yes** confirms successful indexing only. Chat checks the citation, then offers [Step 2](README.md#step-2-run-the-experiment). Reply **Run the experiment**. A separate approval is still required for the fit.
+**Yes** confirms successful indexing only. Chat checks the citation, then offers [Step 2](README.md#step-2-run-the-experiment). Reply **“Run the experiment”**. A separate approval is still required for the fit.
 
 ### Step 2: Run the experiment
 
-In the same **Discovery** chat, reply **Run the experiment** or send the prompt below. This requests Scientific Reasoning for this experiment; it does not change the setup agent. Don't paste the observations CSV.
+In the same **Discovery** chat, reply **“Run the experiment”** or send the prompt below. This requests Scientific Reasoning for this experiment; it does not change the setup agent. Don't paste the observations CSV.
 
 **A or B (same prompt either way):**
 
@@ -192,7 +194,7 @@ A plain **Yes** answers the question above. Do not ask for a form, timer or mode
 1. If indexing shows **Failed** or indexing permission is missing, report **Blocked** and do not query. Otherwise, wait until the user explicitly confirms **Successful** for all **13 papers**. Missing indexing time means the timing check is **not verified**; success alone does not establish an under-20-minute pass. Only after confirmation, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
 2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.
 3. If the query fails or lacks the paper 02 citation or supporting passage, keep the indexing result, mark retrieval **not verified**, and name the error or missing evidence. Do not substitute a local PDF, ask the user to test the shelf, or advance to the experiment. After the issue is resolved, retry the query yourself without reindexing.
-4. On a supported answer, immediately show **Your Bookshelf is ready**, the Step 2 link and **Reply: Run the experiment** as specified in [Copy-paste prompts](#copy-paste-prompts-same-as-the-readme). Do not insert model, agent or runtime questions between the citation and this invitation. Experiment prerequisites belong to Step 2; timing evidence belongs to verification. A shelf check alone is not a 15/15 result.
+4. On a supported answer, immediately show **Your Bookshelf is ready**, the Step 2 link and **Reply: “Run the experiment”** as specified in [Copy-paste prompts](#copy-paste-prompts-same-as-the-readme). Do not insert model, agent or runtime questions between the citation and this invitation. Experiment prerequisites belong to Step 2; timing evidence belongs to verification. A shelf check alone is not a 15/15 result.
 
 For Step 2 model verification, use the selected shelf’s settings. If needed and accessible on desktop, match the shelf in the current project’s `.discovery/bookshelf/shelves.json` and read the model identifier from `metadata.copilotAnswerModel` (decode it if stored as a JSON string). Record only the model identifier, not account details. If unverifiable, record **not verified**, not **unavailable**. Do not ask the user to recall the model or repeat a successful shelf query.
 
