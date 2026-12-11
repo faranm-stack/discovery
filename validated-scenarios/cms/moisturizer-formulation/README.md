@@ -2,7 +2,7 @@
 
 ## Checklist
 
-1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** In your [project chat](#before-you-start-open-a-project-and-a-chat), keep **Discovery** selected and send prompt **A** (or **B** if you have the files). Reply **Yes** when all **13 papers** show **Successful**. Discovery checks one citation.
+1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send prompt **A** (or **B** if you have the files). Create the shelf when chat asks. Reply **Yes** when all **13 papers** show **Successful**. Chat then checks one citation.
 2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, reply **Run the experiment**. Review the plan and approve one batch of five formulations.
 3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
 
@@ -40,7 +40,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 
 1. **Open Discovery.** Click **Projects → New project**.
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
-3. **Open a chat.** Click **New session**. In the agent picker, choose **Discovery**. In the model menu, choose **GPT-6.1-sol** (or its newer version or an equivalent). Use this chat for all three prompts.
+3. **Open a chat.** Click **New session**. In the model menu, choose **GPT-6.1-sol** (or its newer version or an equivalent). Use this chat for all three steps.
 
 ## Run it in three steps
 
@@ -61,10 +61,6 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
-Use the **Discovery** agent for setup. If the agent picker shows **Scientific Reasoning**, open it, choose **Discovery**, and send prompt **A** or **B** in this same chat. You don’t need Scientific Reasoning to download papers, build the shelf or check a citation.
-
-If **this run** already shows **Bookshelf retrieval: passed**, keep the shelf and go straight to [Step 2](#step-2-run-the-experiment).
-
 **Send prompt A or B below. When the first permission request appears:**
 
 1. Click the **▾ arrow** next to **Allow Once**
@@ -74,14 +70,13 @@ If **this run** already shows **Bookshelf retrieval: passed**, keep the shelf an
 **A. The assistant downloads the files:**
 
 ```text
-Set up the moisturizer Bookshelf in the default Discovery chat using this guide:
+Help me create a new moisturizer Bookshelf in this project using this guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-If I sent this to Scientific Reasoning, tell me to switch the agent to Discovery and resend this prompt.
 Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
 Verify sizes and SHA-256; reuse matching files without overwriting them. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Bookshelf retrieval: passed. Next: Step 2 — Run the experiment.” Link that step
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
 and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
@@ -89,13 +84,12 @@ Otherwise say what failed and how to resume. Leave the experiment tools and mode
 **B. You downloaded the files yourself** (guide attached; [Option B instructions](#option-b-download-the-files-yourself)):
 
 ```text
-Set up the moisturizer Bookshelf in the default Discovery chat using the attached guide.
-If I sent this to Scientific Reasoning, tell me to switch the agent to Discovery and resend this prompt.
+Help me create a new moisturizer Bookshelf in this project using the attached guide.
 Use the four inputs in files and the 13 PDFs in cms-papers. Don’t download anything.
 Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Bookshelf retrieval: passed. Next: Step 2 — Run the experiment.” Link that step
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
 and invite me to reply “Run the experiment” to use its prompt in this chat. Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
@@ -116,7 +110,8 @@ Reply **Run the experiment** in the same **Discovery** chat, or paste the prompt
 **A or B (same prompt either way):**
 
 ```text
-Plan one batch of five moisturizer formulations from the brief and five observations verified in Step 1.
+Use Scientific Reasoning for this experiment: plan one batch of five moisturizer formulations
+from the brief and five observations verified in Step 1.
 First check bo-doe in this project. Reuse it if ready. If it isn’t installed, ask before installing it.
 On Yes, run the guide’s local installer for bo-doe, verify that it can use bodoe, then continue here.
 Check the guide’s experiment prerequisites, explain the main trade-off, and ask before running the fit.
