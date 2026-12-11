@@ -85,8 +85,10 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
    highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
    Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
-   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
+   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
+   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
+   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
    question in this chat; use my confirmation without repeating the shelf check. If a capability is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
@@ -109,8 +111,10 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
    highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
    Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
-   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
+   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
+   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
+   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
    question in this chat; use my confirmation without repeating the shelf check. If a capability is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
@@ -127,7 +131,7 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 
 #### Your turn: create the Bookshelf
 
-Follow the numbered directions in Discovery. When indexing shows **`Successful`** for all **13 papers**, just reply **Yes** in that chat. When chat shows **Bookshelf retrieval: passed**, copy the [Step 2 prompt](#step-2-run-the-experiment) and paste it in the same chat.
+When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Discovery. Chat tests the Bookshelf itself and shows the cited answer. You don’t need to open the shelf or paste a test question. After **Bookshelf retrieval: passed**, copy the [Step 2 prompt](#step-2-run-the-experiment) into the same chat.
 
 ### Step 2: Run the experiment
 

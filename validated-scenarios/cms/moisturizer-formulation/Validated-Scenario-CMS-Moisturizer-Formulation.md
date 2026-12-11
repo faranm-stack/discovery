@@ -49,8 +49,10 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
    highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
    Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
-   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
+   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
+   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
+   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
    question in this chat; use my confirmation without repeating the shelf check. If a capability is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
@@ -73,8 +75,10 @@ and the 13 PDFs in cms-papers. Don’t download anything.
 3. Copy the guide’s “Your turn: create the Bookshelf” block as Markdown. Preserve its heading and
    highlighted labels exactly (for example **`New bookshelf`**). Ask only whether indexing showed
    Successful for all 13 papers. A plain Yes is enough. Wait without using tools.
-4. After I confirm all 13 papers show Successful, ask my shelf the guide’s test question. Show its
-   answer, paper 02 citation and supporting passage. Only if they match, say “Bookshelf retrieval: passed”.
+4. My Yes confirms indexing only. Immediately use the Bookshelf question-answering tool yourself
+   on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
+   Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
+   If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
 5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
    question in this chat; use my confirmation without repeating the shelf check. If a capability is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
@@ -195,7 +199,7 @@ A plain **Yes** answers the question above. Do not ask for a form, timer or mode
 
 1. If indexing shows **Failed** or indexing permission is missing, report **Blocked** and do not query. Otherwise, wait until the user explicitly confirms **Successful** for all **13 papers**. Missing indexing time means the timing check is **not verified**; success alone does not establish an under-20-minute pass. Only after confirmation, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
 2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.
-3. If the answer lacks the paper 02 citation or supporting passage, do not report a pass. Ask the user to check that paper 02 has readable text in the named shelf; retry the query after the issue is resolved. If the answer is supported, report **Bookshelf retrieval: passed** and give the Step 2 link and copy instruction from the prompt. Keep the retrieval evidence in this chat.
+3. If this session has no Bookshelf question-answering tool, the query returns an error, or the response lacks the paper 02 citation or supporting passage, keep indexing marked successful and report retrieval as **not verified**. Name the missing tool, sanitized error or missing evidence. Do not substitute a local PDF, ask the user to test the shelf, or show a “Does question answering work?” card. When the problem is resolved, retry the query yourself without reindexing. Only on a supported answer report **Bookshelf retrieval: passed** and give the Step 2 link and copy instruction from the prompt.
 4. Use this chat’s record for the remaining setup checks. If a required setting or binding is not visible, ask one targeted question about the current session (for example, “Does this chat show Scientific Reasoning turned on?”). Record the user’s confirmation as such. If a required capability is confirmed unavailable, name it and give the next action (for example, ask the project operator to restore the `bodoe` binding for this session). Wait for confirmation of the fix and resume at that check, not at shelf creation.
 5. Step 2 can finish an outstanding prerequisite check, not bypass it. A catalog entry does not prove a working binding; a confirmed binding does not prove a fit. Leave missing indexing time **not verified** and assess scientific evidence in Step 3. Neither is a reason to block setup or claim a 15/15 pass. Wait for separate fit approval in Step 2.
 
