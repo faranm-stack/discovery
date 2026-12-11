@@ -41,7 +41,9 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 ```text
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
+   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -53,8 +55,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
    Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
    If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
-   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+5. Keep that pass. If you can’t inspect a model selection or the bo-doe binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If either is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
    or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
 6. After retrieval passes, link directly to Step 2:
@@ -67,7 +69,9 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 ```text
 Set up this moisturizer scenario from the attached guide. Use my four inputs in files
 and the 13 PDFs in cms-papers. Don’t download anything.
-1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
+   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -79,8 +83,8 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
    Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
    If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
-   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+5. Keep that pass. If you can’t inspect a model selection or the bo-doe binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If either is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
    or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
 6. After retrieval passes, link directly to Step 2:
@@ -95,10 +99,13 @@ When chat pauses, follow its numbered directions in the app and reply there with
 **A or B (same prompt either way):**
 
 ```text
-Use the Step 1 record. Before fitting, confirm cited retrieval passed, Scientific Reasoning is on,
-both model selections match the guide and this session can invoke bo-doe with its bound tool.
-Catalog presence is not runtime proof. If a prerequisite is unresolved or unavailable, stop before
-the fit. Ask for the specific check or fix in this chat; continue only after it is confirmed.
+Use the Step 1 record. Confirm cited retrieval passed, both model selections match the guide and
+this session can invoke bo-doe with its bound tool. Catalog presence is not runtime proof.
+Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
+If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.
+Preflight only; no fit ran.” Keep the retrieval pass. Don’t ask about an invisible setting or send me to an operator.
+Report “off” only if the evidence shows it is off; report “unsupported” only if the runtime explicitly says so.
+If any prerequisite is unconfirmed or unmet, stop before fit approval and state what is needed to proceed.
 Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask for approval to fit.
 After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
 five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
@@ -132,7 +139,7 @@ Don't rerun anything.
 
 | Component | Configuration and evidence |
 |---|---|
-| Reasoning and models | Enable **Scientific Reasoning**. Use **GPT-6.1-sol** for chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record the actual selections. |
+| Reasoning and models | **Scientific Reasoning** must be on for the validated fit. If its state isn’t shown, record **not verified** and continue setup. Use **GPT-6.1-sol** for chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record the actual selections. |
 | Agents and tool | The reasoning session queries the skincare Bookshelf. [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) (1.0.0) fits the models using its bound `bodoe` tool. If available, [bookshelf-researcher](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bookshelf-researcher) can handle the literature step. Retain the shelf query and answer with the run. |
 | Sequence | Manual indexing → check retrieval → ask the shelf for formulation evidence → give the evidence and five observations to bo-doe → fit, select five, report → verify. No particular number of child tasks is a pass criterion. |
 | Fixed training input | Eight ingredient percentages by mass plus pH; six response columns. TEWL means transepidermal water loss. The TEWL values are **positive percent reductions**, not absolute readings. IDs 1.1–1.5 are synthetic observations from the owner; do not represent them as new human-subject measurements. |
@@ -164,14 +171,14 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 ## 4. Prerequisites
 
-- Use a project with an authorized Bookshelf, enabled Scientific Reasoning, the two model selections and an invocable `bo-doe` agent with its tool bound. If a capability is absent, request it from the project operator; do not install or provision silently.
+- Use a project with an authorized Bookshelf, the two model selections and an invocable `bo-doe` agent with its tool bound. Request operator help for a confirmed missing binding, not for an unseen Scientific Reasoning control. Do not install or provision silently. Scientific Reasoning must be confirmed on before the fit, not before Bookshelf setup.
 - Assemble the four [required files](#required-files) and confirm access **and intended-use rights** for all 13 publications. Use the [paper sources](files/paper-sources.json) for the download links and checksums.
 - If a required paper is unavailable for your intended use, stop before indexing and report the paper ID. Omitting or substituting a publication changes the reference set.
 
 ## 5. Setup — one reproducible reference path
 
 1. **Open a project.** Click **Projects → New project**. Choose or create an empty folder, such as `Validated-Scenario-CMS-Moisturizer`, and click **Open local project**.
-2. **Open a chat.** Click **New session**, choose the [chat model](#2-configuration-matrix) and turn on **Scientific Reasoning**. Check access to the Bookshelf query tool and `bo-doe` with its bound tool. Record the route, models and tool; don't provision anything or run a fit to check access.
+2. **Open a chat.** Click **New session** and choose the [chat model](#2-configuration-matrix). Turn on **Scientific Reasoning** if the control is shown; otherwise continue. Check access to the Bookshelf query tool and `bo-doe` with its bound tool. Record the route, models and tool; don't provision anything or run a fit to check access.
 3. **Check the four inputs.** Use the filenames, sizes and checksums in [Required files](#required-files). Make the CSV with IDs 1.1–1.5 available as an input to bo-doe, not to the shelf.
 4. **Check the papers.** For new downloads, use `cms-papers` directly inside the project. Verify that the folder contains one readable copy of each of the **13 PDFs** in the [paper list](#reference-papers) and no other files. Match by size and SHA-256, not filename. Reuse matching copies without renaming, overwriting or downloading them again. If a paper is missing or mismatched, or permission to upload and index it is missing, report **Blocked**, identify the paper and stop before upload.
 
@@ -200,7 +207,7 @@ A plain **Yes** answers the question above. Do not ask for a form, timer or mode
 1. If indexing shows **Failed** or indexing permission is missing, report **Blocked** and do not query. Otherwise, wait until the user explicitly confirms **Successful** for all **13 papers**. Missing indexing time means the timing check is **not verified**; success alone does not establish an under-20-minute pass. Only after confirmation, ask the named shelf: “Which paper studied a moisturizing fluid containing hyaluronic acid, glycerin and Centella together?”
 2. Show the answer, the source (Milani and Sparavigna, paper 02) and a supporting passage from that shelf.
 3. If this session has no Bookshelf question-answering tool, the query returns an error, or the response lacks the paper 02 citation or supporting passage, keep indexing marked successful and report retrieval as **not verified**. Name the missing tool, sanitized error or missing evidence. Do not substitute a local PDF, ask the user to test the shelf, or show a “Does question answering work?” card. When the problem is resolved, retry the query yourself without reindexing. Only on a supported answer report **Bookshelf retrieval: passed** and give the Step 2 link and copy instruction from the prompt.
-4. Use this chat’s record for the remaining setup checks. If a required setting or binding is not visible, ask one targeted question about the current session (for example, “Does this chat show Scientific Reasoning turned on?”). Record the user’s confirmation as such. If a required capability is confirmed unavailable, name it and give the next action (for example, ask the project operator to restore the `bodoe` binding for this session). Wait for confirmation of the fix and resume at that check, not at shelf creation.
+4. Keep the cited retrieval pass and give the Step 2 link even if Scientific Reasoning is **not verified**. Do not ask the user to find a hidden control. For an unresolved model selection or `bodoe` binding, ask one targeted question and record the answer. If the binding is confirmed missing, request its restoration and resume at that check, not at shelf creation.
 5. Step 2 can finish an outstanding prerequisite check, not bypass it. A catalog entry does not prove a working binding; a confirmed binding does not prove a fit. Leave missing indexing time **not verified** and assess scientific evidence in Step 3. Neither is a reason to block setup or claim a 15/15 pass. Wait for separate fit approval in Step 2.
 
 ## 6. Fixed prompt + matching output

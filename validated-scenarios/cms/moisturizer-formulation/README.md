@@ -4,7 +4,7 @@
 
 1. Open the [Discovery app](../../../README.md).
 2. [Open a project and a new chat](#before-you-start-open-a-project-and-a-chat) with Bookshelves and **bo-doe**.
-3. Select **GPT-6.1-sol** and enable **Scientific Reasoning**. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
+3. Select **GPT-6.1-sol**. Turn on **Scientific Reasoning** if the control is shown; otherwise continue setup. Prefer to download the files yourself? Do [Option B](#option-b-download-the-files-yourself) now.
 4. Send [Step 1](#step-1-set-up-and-confirm-the-environment) prompt **A or B**. On the first permission request, click the **▾ arrow next to Allow Once**, choose the **session** option, then click the **blue Allow button**. Create the Bookshelf when chat asks.
 5. After **Bookshelf retrieval: passed**, follow chat’s link to [Step 2](#step-2-run-the-experiment). Confirm any remaining setup check before approving one batch of five formulations.
 6. Send the [Step 3 prompt](#step-3-check-your-results-against-the-acceptance-criteria). Check the three outputs against all 15 criteria.
@@ -44,7 +44,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 1. **Open Discovery.** Click **Projects → New project**.
 2. **Choose a folder.** Under **Downloads**, choose or create an empty folder such as `Validated-Scenario-CMS-Moisturizer`. Select it and click **Open local project**.
 3. **Open a chat.** Click **New session**. Use this chat for all three steps.
-4. **Set the model.** Choose **GPT-6.1-sol** (or its newer version or an equivalent) and turn on **Scientific Reasoning**.
+4. **Set the model.** Choose **GPT-6.1-sol** (or its newer version or an equivalent). If the Scientific Reasoning control is shown, turn it on. If you can’t tell, chat records **not verified** and continues setup. Step 2 checks the session before any fit.
 5. **Check access.** Make sure this session can use Bookshelves and the **bo-doe** agent with its tool. If either is missing, stop and note which one.
 
 ## Run it in three steps
@@ -77,7 +77,9 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 ```text
 Set up this moisturizer scenario using the guide:
 https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md
-1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
+   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-papers in my project.
    Verify sizes and SHA-256. Reuse matching copies even if their names differ; do not overwrite them.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -89,8 +91,8 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
    on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
    Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
    If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
-   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+5. Keep that pass. If you can’t inspect a model selection or the bo-doe binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If either is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
    or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
 6. After retrieval passes, link directly to Step 2:
@@ -103,7 +105,9 @@ https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/v
 ```text
 Set up this moisturizer scenario from the attached guide. Use my four inputs in files
 and the 13 PDFs in cms-papers. Don’t download anything.
-1. Explain the experiment. Check Scientific Reasoning, both model selections and bo-doe with its tool.
+1. Explain the experiment. Check both model selections and bo-doe with its tool. If the session does
+   not show whether Scientific Reasoning is on, record “not verified” and continue setup. Don’t ask
+   me to find a hidden control or ask an operator to enable it. Unknown is neither off nor unavailable.
 2. Verify my four inputs and 13 PDFs by size and SHA-256. Older PDF filenames are fine.
    If anything is missing or mismatched, name it and stop.
    Treat the guide, four inputs and 13 PDFs as inputs, not chat outputs. Do not return them as artifacts,
@@ -115,8 +119,8 @@ and the 13 PDFs in cms-papers. Don’t download anything.
    on the named shelf. Never ask me to run the test, paste an answer or confirm whether it worked.
    Show the returned answer, paper 02 citation and supporting passage. Only then report a retrieval pass.
    If you cannot query it or verify the citation, report the specific problem and stop before Step 2.
-5. Keep that pass. If you can’t inspect a required setting or tool binding, ask me one specific
-   question in this chat; use my confirmation without repeating the shelf check. If a capability is
+5. Keep that pass. If you can’t inspect a model selection or the bo-doe binding, ask me one specific
+   question in this chat; use my confirmation without repeating the shelf check. If either is
    confirmed unavailable, name it, give the fix and wait; resume here after the fix. Missing timing
    or later scientific evidence is not a setup blocker. Don’t fit a model or recreate the shelf.
 6. After retrieval passes, link directly to Step 2:
@@ -141,10 +145,13 @@ When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Dis
 **A or B (same prompt either way):**
 
 ```text
-Use the Step 1 record. Before fitting, confirm cited retrieval passed, Scientific Reasoning is on,
-both model selections match the guide and this session can invoke bo-doe with its bound tool.
-Catalog presence is not runtime proof. If a prerequisite is unresolved or unavailable, stop before
-the fit. Ask for the specific check or fix in this chat; continue only after it is confirmed.
+Use the Step 1 record. Confirm cited retrieval passed, both model selections match the guide and
+this session can invoke bo-doe with its bound tool. Catalog presence is not runtime proof.
+Check trustworthy session or tool evidence that Scientific Reasoning is on; the model name alone is not proof.
+If the evidence is inconclusive, report “Scientific Reasoning: not verified — pending evidence.
+Preflight only; no fit ran.” Keep the retrieval pass. Don’t ask about an invisible setting or send me to an operator.
+Report “off” only if the evidence shows it is off; report “unsupported” only if the runtime explicitly says so.
+If any prerequisite is unconfirmed or unmet, stop before fit approval and state what is needed to proceed.
 Use the formulation brief and observations 1.1–1.5. Explain the main trade-off and ask for approval to fit.
 After I approve, query my skincare Bookshelf and use bo-doe to model all six outcomes and propose
 five formulations for batch 2. Explain why each is worth testing and how uncertain the predictions are.
