@@ -19,7 +19,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery
 | Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your chat needs access to Bookshelves and [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its tool. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
 | Papers | The [13 reference PDFs](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) total about 25 MB. Confirm you may upload and index each edition for your intended use. |
-| Container runtime | Use the configured bo-doe tool in your project. A locally hosted tool needs a running Podman or Docker engine; that configuration has not been validated for this scenario. |
+| Local experiment | No container engine is needed for Step 1. Step 2 uses a running **Podman or Docker** engine to fit the models. You don’t need both or a preinstalled agent. If neither engine is installed, chat should offer local Podman setup before the fit. |
 | Computer / disk | No client OS, architecture or storage minimum has been validated for this package. The project needs space for the approved papers, their index and the output files. |
 
 ## How long it takes
@@ -112,11 +112,13 @@ Reply **“Run the experiment”** in the same chat. Discovery reuses what’s a
 ```text
 Use Scientific Reasoning for this experiment: plan one batch of five moisturizer formulations
 from the brief and five observations verified in Step 1.
-Discovery: check the project agent, its tool and the local image together. Reuse verified setup.
+Discovery: check the local engine, project agent and image together. Reuse verified setup.
 If anything is missing, list only the required install/build actions and ask once before doing them.
 When ready, explain the trade-off and ask once before fitting. After approval, query the shelf and use
 Scientific Reasoning only to assess the evidence and trade-offs, not to dispatch or run a fit.
-Back in Discovery, invoke bo-doe directly for one fit of all six outcomes. Report uncertainty.
+Have bo-doe run its installed bodoe container for one fit of all six outcomes. Report uncertainty.
+If you cannot delegate but bo-doe is selectable, give the exact agent-picker action and one reply to send.
+If no action is available, say what failed, not “click Proceed” or “enable access”.
 If tool access fails, preserve progress, check for ongoing work, and do not resubmit blindly.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
