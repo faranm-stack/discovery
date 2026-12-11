@@ -36,11 +36,9 @@ Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both.
 
 ### Step 1: Set up and confirm the environment
 
-**Send prompt A or B below. When the first permission request appears:**
+**Send prompt A or B below. If a tool permission request appears:**
 
-1. Click the **▾ arrow** next to **Allow Once**, not the blue button yet.
-2. Select the **session** option: **Allow in this Session** for the tool shown, or **Allow All Commands in this Session** for terminal commands. If it’s a checkbox, check it.
-3. Click the **blue Allow button** to confirm your selection. If selecting the option already closed the request, you’re done.
+If the blue button already says **Allow all for this session**, click it once. Otherwise use the **▾ arrow** next to **Allow Once**, choose the **session** option, and confirm if the card stays open. Use this only for tools you trust. It applies to that session and scope, not every future chat or the experiment itself.
 
 **A. The assistant downloads the files:**
 
@@ -82,11 +80,12 @@ In the same **Discovery** chat, reply **“Run the experiment”** or send the p
 ```text
 Use Scientific Reasoning for this experiment: plan one batch of five moisturizer formulations
 from the brief and five observations verified in Step 1.
-First check bo-doe in this project. Reuse it if ready. If it isn’t installed, ask before installing it.
-On Yes, run the guide’s local installer for bo-doe, verify that it can use bodoe, then continue here.
-Check the guide’s experiment prerequisites, explain the main trade-off, and ask before running the fit.
-After I approve, query my skincare Bookshelf, use Scientific Reasoning to evaluate the trade-offs,
-and have bo-doe fit all six outcomes. Explain each proposal and the uncertainty in its predictions.
+Discovery: check the project agent, its tool and the local image together. Reuse verified setup.
+If anything is missing, list only the required install/build actions and ask once before doing them.
+When ready, explain the trade-off and ask once before fitting. After approval, query the shelf and use
+Scientific Reasoning only to assess the evidence and trade-offs, not to dispatch or run a fit.
+Back in Discovery, invoke bo-doe directly for one fit of all six outcomes. Report uncertainty.
+If tool access fails, preserve progress, check for ongoing work, and do not resubmit blindly.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
 “Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
@@ -159,7 +158,9 @@ You need the Discovery app, project and model access, file transfer and a browse
 - Reuse this run’s cited retrieval pass and its verified five-row CSV; do not reindex. If Discovery cannot read the CSV, request that file as an attachment, not pasted rows. Check both model selections against section 2 using trusted session/shelf settings.
 - Check the authorized route to **Scientific Reasoning** and the session’s callable `bo-doe` agent and `bodoe` tool. The reasoning agent need not expose setup tools itself: Discovery coordinates the work. Look at the child agent’s tool mapping, not just the parent’s tool list. Neither a catalog entry, a selected name nor the user’s **Yes** proves the optimizer works. Scientific Reasoning must be active before fitting; retain evidence of its actual use on this task, not just its name in the picker.
 - **Check before installing.** Reuse a working `bo-doe` without refreshing it. In the local project, inspect the agent companion (`.github/agents/bo-doe.agent.md`) and tool recipe (`discovery_catalog/bo-doe/tools/bodoe/`) as well as the available agent inventory. An unreadable inventory or **401 Unauthorized** means **not verified**, not missing. If the agent is present but its tool is not usable, diagnose that connection instead of installing another copy.
-- **If the local agent is absent:** ask **“Install bo-doe in this project?”** On **Yes**, use the [add-example-agents installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md) yourself. Select **Local Copilot**, this project, and **bo-doe only**. Do not just display the link or switch to cloud deployment. After installation, check the project registration and the agent’s `bodoe` tool mapping without a test fit, then continue Step 2. On decline, installer failure or inability to verify the result, stop with the specific reason; preserve the shelf and do not claim readiness. Ask separately before any required image build or model fit.
+- **Ask only for missing setup.** Check the target project for the agent and check the local container engine for the expected image and its compatibility with the pinned recipe. A fresh project can lack the agent while the same machine already has the image. Never rebuild a verified matching image. If installation, a local build, or both are necessary, name each proposed action (including dependency downloads for a build) in one setup question. Perform only the explicitly approved actions. For installation use the [add-example-agents installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), **Local Copilot → bo-doe only**, in this project. Recheck registration, tool mapping and image/import readiness without fitting. If the scope changes, ask before doing more. No cloud deployment. Setup consent is never fit approval.
+- **One owner per stage.** Discovery owns the session and the fit approval. After approval, give Scientific Reasoning a bounded evidence task: use the cited literature and five observations to explain the trade-offs and limits, return that assessment, then stop. Do not ask the investigation to install tools, delegate to bo-doe, or start a container. Discovery retains the assessment as evidence and invokes the registered local bo-doe agent with its bodoe tool for the one approved batch. Do not substitute a hand-written fit. If either route cannot be verified or Scientific Reasoning cannot return a usable assessment, stop before dispatching the fit.
+- **If access is revoked:** on the first definitive revoked-access or terminal failure, stop steering or polling for progress. Use available read-only status once to reconcile the investigation, fit job, container and outputs; if their state is unknown, do not claim no fit ran or retry it. End only this run’s still-active investigation if necessary and safe. Report the last completed stage and one next action. Reopen this same conversation at most once if the app specifically requests it; resume only unfinished work after verifying prior approval, scope and job state. If access fails again, preserve the sanitized error for the app operator and stop. Do not rebuild, repeat a completed assessment, start a duplicate fit, or present missing files as results.
 - If a required capability cannot be verified or used, say **“Step 2 paused; no fit ran,”** name what is missing or unverified, and give one concrete next action. Resume Step 2 after that issue is resolved. Otherwise explain the trade-off and obtain separate fit approval. The Step 2 prompt requests Scientific Reasoning for this experiment, not open-ended investigation or advance permission for computation. No later batches, alternative solver or cloud provisioning.
 
 ## 5. Setup — one reproducible reference path

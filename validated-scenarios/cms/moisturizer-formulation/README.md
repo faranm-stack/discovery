@@ -61,11 +61,9 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
-**Send prompt A or B below. When the first permission request appears:**
+**Send prompt A or B below. If a tool permission request appears:**
 
-1. Click the **▾ arrow** next to **Allow Once**
-2. Select the **session** option: **Allow in this Session** for the tool shown, or **Allow All Commands in this Session** for terminal commands. If it’s a checkbox, check it.
-3. Click the **blue Allow button** to confirm your selection. If selecting the option already closed the request, you’re done.
+If the blue button already says **Allow all for this session**, click it once. Otherwise use the **▾ arrow** next to **Allow Once**, choose the **session** option, and confirm if the card stays open. Use this only for tools you trust. It applies to that session and scope, not every future chat or the experiment itself.
 
 **A. The assistant downloads the files:**
 
@@ -107,18 +105,19 @@ When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the
 
 ### Step 2: Run the experiment
 
-Reply **“Run the experiment”** in the same **Discovery** chat, or paste the prompt below. Discovery checks whether **bo-doe** is ready in this project. If it’s missing, chat asks **“Install bo-doe in this project?”** Reply **Yes** and Discovery installs it locally. You don’t need to find the installer yourself. You’ll approve the model fit separately.
+Reply **“Run the experiment”** in the same chat. Discovery reuses what’s already installed. If local setup is needed, it lists the missing pieces for you to approve together. Once ready, it asks **“Fit the models and propose five formulations?”** You don’t need to select another agent or manage the jobs yourself.
 
 **A or B (same prompt either way):**
 
 ```text
 Use Scientific Reasoning for this experiment: plan one batch of five moisturizer formulations
 from the brief and five observations verified in Step 1.
-First check bo-doe in this project. Reuse it if ready. If it isn’t installed, ask before installing it.
-On Yes, run the guide’s local installer for bo-doe, verify that it can use bodoe, then continue here.
-Check the guide’s experiment prerequisites, explain the main trade-off, and ask before running the fit.
-After I approve, query my skincare Bookshelf, use Scientific Reasoning to evaluate the trade-offs,
-and have bo-doe fit all six outcomes. Explain each proposal and the uncertainty in its predictions.
+Discovery: check the project agent, its tool and the local image together. Reuse verified setup.
+If anything is missing, list only the required install/build actions and ask once before doing them.
+When ready, explain the trade-off and ask once before fitting. After approval, query the shelf and use
+Scientific Reasoning only to assess the evidence and trade-offs, not to dispatch or run a fit.
+Back in Discovery, invoke bo-doe directly for one fit of all six outcomes. Report uncertainty.
+If tool access fails, preserve progress, check for ongoing work, and do not resubmit blindly.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
 “Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
