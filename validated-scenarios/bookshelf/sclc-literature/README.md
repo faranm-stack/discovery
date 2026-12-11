@@ -201,9 +201,3 @@ They are downloaded from PubMed Central, not stored in this repository.
 | --- | ---: | --- | --- | --- |
 | `manifest.json` | 12,774 | `1acc677072de955f44393454cd3f66c856697e4d122b7c8208cd8842f3874711` | Each paper's title, journal, year, DOI, licence, download link and checksum | [Download](files/manifest.json) |
 | `selection_sclc.json` | 1,541 | `c0229224c86755318948290d142729b14e78323d8b101b894e50a5c93c2b9246` | The 15 paper IDs and their roles (6 reviews or guidelines, 9 primary studies) | [Download](files/selection_sclc.json) |
-
-## Status and next steps
-
-- **Tested:** two complete runs on Windows 11 x64 on 2026-11-18. Both passed every check in Step 3.
-- The 15 papers, download links and checksums were checked on 2026-11-17.
-- The papers are recorded as CC BY 4.0. Keep attribution when you share the answer.
