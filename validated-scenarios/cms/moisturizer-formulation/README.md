@@ -143,7 +143,7 @@ When indexing shows **`Successful`** for all **13 papers**, reply **Yes** in Dis
 
 ### Step 2: Run the experiment
 
-1. Copy **only the Step 2 prompt below** and paste it into the **same Discovery chat**. 
+1. Copy ** the Step 2 prompt below** and paste it into the **same Discovery chat**. 
 
 **A or B (same prompt either way):**
 
