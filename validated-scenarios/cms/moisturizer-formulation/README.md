@@ -3,8 +3,8 @@
 ## Checklist
 
 1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send prompt **A** (or **B** if you have the files). Create the shelf when chat asks. Reply **Yes** when all **13 papers** show **Successful**. Chat then checks one citation.
-2. **[Run the experiment](#step-2-run-the-experiment).** Keep **Discovery** selected and reply **“Run the experiment”**. **Scientific Reasoning** assesses the evidence first. Then approve one **bo-doe** batch of five.
-3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
+2. **[Run the experiment](#step-2-run-the-experiment).** Discovery shows the inputs, Scientific Reasoning assesses them, then bo-doe fits one approved batch of five. **Already see five observations, six targets and the paper 02 citation? Go straight to [the Scientific Reasoning prompt](#2b-scientific-reasoning-assess-the-trade-offs).**
+3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, send the verification prompt to **Discovery**. Chat checks all 15 criteria, gives a verdict and stops.
 
 ## What this Validated Scenario does
 
@@ -44,7 +44,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. **Scienti
 
 ## Run it in three steps
 
-Choose **one** way to get the files: Step 1 **A or B**. For Steps 2 and 3, reply to the next prompt in chat. You don’t have to come back to this page.
+Choose Step 1 **A or B**, not both. After that, chat should name the next agent and give you one message to copy. The same messages are boxed below. Send **only the box for where you are**, in the same chat.
 
 ### Option A: the assistant downloads the files (recommended)
 
@@ -61,11 +61,13 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 
 ### Step 1: Set up and confirm the environment
 
+Use **Discovery** for Step 1. In the local chat, no agent tag beside the model means you’re using Discovery. If a specialist tag is there, click its **×** to return to Discovery.
+
 **Send prompt A or B below. If a tool permission request appears:**
 
 If the blue button already says **Allow all for this session**, click it once. Otherwise use the **▾ arrow** next to **Allow Once**, choose the **session** option, and confirm if the card stays open. Use this only for tools you trust. It applies to that session and scope, not every future chat or the experiment itself.
 
-**A. The assistant downloads the files:**
+**A. Discovery — copy and send if the assistant should download the files:**
 
 ```text
 Help me create a new moisturizer Bookshelf in this project using this guide:
@@ -74,15 +76,13 @@ Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-pa
 Verify sizes and SHA-256; reuse matching files without overwriting them. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step,
-then show these two lines in chat:
-Agent for this reply: **Discovery**. Select **Scientific Reasoning** only after Discovery shows the plan.
-Reply: “Run the experiment”
-Then wait.
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step.
+Show “Next agent: Discovery” and “Copy and send:” followed by the guide’s exact 2A prompt in its own
+text block. At later handoffs show only the next applicable prompt the same way. Wait for my reply.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
-**B. You downloaded the files yourself** (guide attached; [Option B instructions](#option-b-download-the-files-yourself)):
+**B. Discovery — copy and send if you downloaded the files** (guide attached; [Option B instructions](#option-b-download-the-files-yourself)):
 
 ```text
 Help me create a new moisturizer Bookshelf in this project using the attached guide.
@@ -90,11 +90,9 @@ Use the four inputs in files and the 13 PDFs in cms-papers. Don’t download any
 Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step,
-then show these two lines in chat:
-Agent for this reply: **Discovery**. Select **Scientific Reasoning** only after Discovery shows the plan.
-Reply: “Run the experiment”
-Then wait.
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step.
+Show “Next agent: Discovery” and “Copy and send:” followed by the guide’s exact 2A prompt in its own
+text block. At later handoffs show only the next applicable prompt the same way. Wait for my reply.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
 
@@ -105,43 +103,64 @@ Otherwise say what failed and how to resume. Leave the experiment tools and mode
 
 #### Your turn: create the Bookshelf
 
-When all **13 papers** show **`Successful`**, reply **Yes**. Discovery checks the citation and links to **Step 2**. Keep **Discovery** selected for **“Run the experiment”**. **Yes** confirms indexing; it does not start the experiment.
+When all **13 papers** show **`Successful`**, stay with **Discovery**. **Copy and send:**
+
+```text
+Yes
+```
+
+This confirms indexing only. Discovery checks the paper 02 citation and gives you prompt 2A.
 
 ### Step 2: Run the experiment
 
-1. With **Discovery** selected, reply **“Run the experiment”**. Discovery puts the five observations and targets in the chat. It does not install or change any tools yet.
-2. When that reply finishes, open **Select an agent → Scientific Reasoning** and send **“Assess the trade-offs”**. It checks the papers and returns an assessment for the optimizer. No fit runs here.
-3. Chat names the next agent. If setup is needed, select **Discovery** and reply **“Prepare the fit”**; it asks before installing anything. When ready, select **bo-doe** and reply **“Fit one batch”** to approve five proposals. It uses the assessment and links the three results. You don’t have to copy anything between agents.
+#### 2A. Discovery: show the inputs
 
-**A or B (same prompt either way):**
+After the shelf check, stay with **Discovery**. **Copy and send:**
 
 ```text
-Discovery: show the five verified observations, six targets, factor bounds and shelf name in this chat.
-Do not install or refresh tools. End your turn with: Select Scientific Reasoning and reply “Assess the trade-offs”.
-Scientific Reasoning: run a bounded assessment using the named reasoning feature and query the shelf.
-Return the run reference, cited evidence, trade-off, uncertainty and what bo-doe should test. Do not dispatch a fit.
-Wait for the completed assessment. If access is denied, stop; an ordinary chat answer is not a substitute.
-Give me one next action. If bo-doe is verified ready, say: Select bo-doe and reply “Fit one batch”
-to approve fitting six outcomes and proposing five formulations. Otherwise: Select Discovery and reply “Prepare the fit”.
-Discovery: only after the assessment, check bo-doe and ask once before any missing local setup.
-When ready, give the same bo-doe instruction. Keep the assessment in this chat; don’t ask me to copy it.
-bo-doe: use this trial’s explicit fit approval, cited assessment and rows 1.1–1.5. Fit all six outcomes with your
-catalog tool. Use fitted predictions and uncertainty against all six targets to select five distinct proposals.
-Do not ask twice for the same approval or submit again if a fit is running, completed or of unknown status.
-Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
-When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
-“Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
+Run the experiment. Show the five observations, six targets, factor bounds, shelf name and paper 02 citation.
+Do not install anything or run a fit. Give me the Scientific Reasoning prompt next.
 ```
 
-**Done when:** Chat links the batch, recommendation and interactive report. Under **Next: Step 3 — Verify results**, reply **Verify results**.
+**Expected:** A table of observations and targets, plus the paper 02 citation. If you already see these, **do not repeat 2A**. They are the briefing, not the recommendations.
+
+#### 2B. Scientific Reasoning: assess the trade-offs
+
+When the briefing finishes (the square **Stop** button disappears), click **+ → Agent → Scientific Reasoning** below **Ask anything**. Its name appears beside the model. Leave the **GPT** menu alone. **Copy and send:**
+
+```text
+Assess the trade-offs. Query this Bookshelf and use the five observations and six targets above.
+Give bo-doe cited guidance on what to test and where the evidence is uncertain. Do not run a fit.
+```
+
+**Expected:** A Scientific Reasoning run reference and a completed assessment with citations, uncertainties and guidance for bo-doe. If reasoning is denied, stop here; the briefing is not a substitute.
+
+**Only if chat asks for setup — Discovery.** Skip this box if chat sends you straight to bo-doe. Otherwise click **×** on the **Scientific Reasoning** tag to return to **Discovery**. **Copy and send:**
+
+```text
+Prepare the fit. Check what bo-doe needs for this project and reuse what is ready.
+Ask before any install, start or build. Do not run a fit.
+```
+
+#### 2C. bo-doe: fit one batch
+
+Only after the assessment is complete and chat says bo-doe is ready, click **+ → Agent → bo-doe**. **Copy and send only if you approve this batch:**
+
+```text
+Fit one batch. I approve one batch of five proposals for this run. Use the completed assessment
+and observations 1.1–1.5 to fit all six outcomes with your catalog tool. Use predictions and
+uncertainty against all six targets to choose five distinct formulations. Link batch-2.json,
+recommendation.md and the self-contained interactive report.html. Stop after this batch.
+Do not resubmit if a fit is running, completed or its status is unknown.
+```
+
+**Expected:** Links to three files: the batch, the recommendation and the interactive report. Only then go to Step 3.
 
 <a name="step-3-verify-your-results-against-the-validated-reference"></a>
 
 ### Step 3: Check your results against the acceptance criteria
 
-Reply **Verify results** in the same chat, or paste the full prompt below. This checks the existing run; it doesn’t start another one.
-
-**A or B (same prompt either way):**
+**Agent: Discovery.** Once all three files are linked, click **×** on the **bo-doe** tag to return to Discovery in the same chat. **Copy and send:**
 
 ```text
 Verify this run against all 15 criteria in section 6. Open and link the three outputs, check the five
