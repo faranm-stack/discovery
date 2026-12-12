@@ -105,21 +105,24 @@ When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the
 
 ### Step 2: Run the experiment
 
-Reply **“Run the experiment”** in the same chat. Discovery reuses what’s already installed. If local setup is needed, it lists the missing pieces for you to approve together. Once ready, it asks **“Fit the models and propose five formulations?”** You don’t need to select another agent or manage the jobs yourself.
+1. Reply **“Run the experiment”** in the same chat. Discovery checks the local setup, asks about anything it needs to install, and shows the plan for one batch of five.
+2. **When that turn finishes**, open **Select an agent** (the menu showing **Discovery**) and choose **Scientific Reasoning**. If it’s already selected, leave it selected. If you approve the plan, send **“Approve one batch. Assess the trade-offs.”** Selecting the agent alone does not start it or approve a fit.
+3. After the assessment, follow chat’s instruction to send **“Fit the approved batch”** to the agent it names in this conversation. That uses the approval you just gave; it is not a second fit.
 
 **A or B (same prompt either way):**
 
 ```text
-Use Scientific Reasoning for this experiment: plan one batch of five moisturizer formulations
-from the brief and five observations verified in Step 1.
-Discovery: check the local engine, project agent and image together. Reuse verified setup.
-If anything is missing, list only the required install/build actions and ask once before doing them.
-When ready, explain the trade-off and ask once before fitting. After approval, query the shelf and use
-Scientific Reasoning only to assess the evidence and trade-offs, not to dispatch or run a fit.
-Have bo-doe run its installed bodoe container for one fit of all six outcomes. Report uncertainty.
-If you cannot delegate but bo-doe is selectable, give the exact agent-picker action and one reply to send.
-If no action is available, say what failed, not “click Proceed” or “enable access”.
-If tool access fails, preserve progress, check for ongoing work, and do not resubmit blindly.
+I will select Scientific Reasoning for this experiment. Prepare one batch of five from the brief and
+five observations verified in Step 1. Discovery: check the engine, bo-doe and its image. Reuse what
+works; ask once for only the setup actions still needed.
+Use the Step 1 record to show the plan and main trade-off in this chat.
+Do not start Scientific Reasoning from Discovery. End your turn by asking me to select Scientific
+Reasoning in the agent picker and reply “Approve one batch. Assess the trade-offs.” if I agree.
+Wait for my reply. After approval, the selected reasoning agent queries my shelf for formulation
+evidence and assesses the trade-offs; it does not dispatch a fit.
+On success, return the assessment and name the agent to select for “Fit the approved batch”.
+Only bo-doe fits the six outcomes. Report predictions and uncertainty for each of the five proposals.
+Keep this run’s approval. If reasoning access is denied, stop before fitting; don’t retry in a loop.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
 “Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
