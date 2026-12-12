@@ -3,20 +3,20 @@
 ## Checklist
 
 1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send prompt **A** (or **B** if you have the files). Create the shelf when chat asks. Reply **Yes** when all **13 papers** show **Successful**. Chat then checks one citation.
-2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, keep **Discovery** selected and reply **“Run the experiment”**. Review the plan before you switch agents or approve the batch.
+2. **[Run the experiment](#step-2-run-the-experiment).** Keep **Discovery** selected and reply **“Run the experiment”**. **Scientific Reasoning** assesses the evidence first. Then approve one **bo-doe** batch of five.
 3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
 
 ## What this Validated Scenario does
 
 Which five formulations should a lab test next for a light, pumpable daily lotion? Of the five examples supplied, one meets the hydration, water-loss, viscosity, tack and stability targets, but costs **USD 5.60/kg** against a **USD 4.60/kg** limit.
 
-You build a **Bookshelf**, a searchable library of 13 skincare papers. Discovery queries it and uses **bo-doe** (Bayesian optimization and design of experiments) to plan the next five tests. The five starting observations are synthetic. The report explains why each new formulation is worth testing and where its predictions are uncertain; those predictions are not measurements.
+You build a **Bookshelf**, a searchable library of 13 skincare papers. **Scientific Reasoning** uses the papers to explain the trade-offs in five synthetic observations. **bo-doe** (Bayesian optimization and design of experiments) uses that assessment and the observations to recommend the next five lab tests. Its predictions are not measurements.
 
 ## What you need
 
 | Requirement | Details |
 |---|---|
-| Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your chat needs access to Bookshelves and [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its tool. |
+| Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your project needs Bookshelves and **Scientific Reasoning**. Step 2 also uses [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its catalog tool. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
 | Papers | The [13 reference PDFs](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) total about 25 MB. Confirm you may upload and index each edition for your intended use. |
 | Local experiment | No container engine is needed for Step 1. Step 2 uses a running **Podman or Docker** engine to fit the models. You don’t need both or a preinstalled agent. If neither engine is installed, chat should offer local Podman setup before the fit. |
@@ -109,24 +109,25 @@ When all **13 papers** show **`Successful`**, reply **Yes**. Discovery checks th
 
 ### Step 2: Run the experiment
 
-1. With **Discovery** selected, reply **“Run the experiment”** in the same chat. Discovery checks the local setup, asks about anything it needs to install, and shows the plan for one batch of five.
-2. **When that turn finishes**, open **Select an agent** (the menu showing **Discovery**) and choose **Scientific Reasoning**. If it’s already selected, leave it selected. If you approve the plan, send **“Approve one batch. Assess the trade-offs.”** Selecting the agent alone does not start it or approve a fit.
-3. After the assessment, follow chat’s instruction to send **“Fit the approved batch”** to the agent it names in this conversation. That uses the approval you just gave; it is not a second fit.
+1. With **Discovery** selected, reply **“Run the experiment”**. Discovery puts the five observations and targets in the chat. It does not install or change any tools yet.
+2. When that reply finishes, open **Select an agent → Scientific Reasoning** and send **“Assess the trade-offs”**. It checks the papers and returns an assessment for the optimizer. No fit runs here.
+3. Chat names the next agent. If setup is needed, select **Discovery** and reply **“Prepare the fit”**; it asks before installing anything. When ready, select **bo-doe** and reply **“Fit one batch”** to approve five proposals. It uses the assessment and links the three results. You don’t have to copy anything between agents.
 
 **A or B (same prompt either way):**
 
 ```text
-I will select Scientific Reasoning for this experiment. Prepare one batch of five from the brief and
-five observations verified in Step 1. Discovery: check the engine, bo-doe and its image. Reuse what
-works; ask once for only the setup actions still needed.
-Use the Step 1 record to show the plan and main trade-off in this chat.
-Do not start Scientific Reasoning from Discovery. End your turn by asking me to select Scientific
-Reasoning in the agent picker and reply “Approve one batch. Assess the trade-offs.” if I agree.
-Wait for my reply. After approval, the selected reasoning agent queries my shelf for formulation
-evidence and assesses the trade-offs; it does not dispatch a fit.
-On success, return the assessment and name the agent to select for “Fit the approved batch”.
-Only bo-doe fits the six outcomes. Report predictions and uncertainty for each of the five proposals.
-Keep this run’s approval. If reasoning access is denied, stop before fitting; don’t retry in a loop.
+Discovery: show the five verified observations, six targets, factor bounds and shelf name in this chat.
+Do not install or refresh tools. End your turn with: Select Scientific Reasoning and reply “Assess the trade-offs”.
+Scientific Reasoning: run a bounded assessment using the named reasoning feature and query the shelf.
+Return the run reference, cited evidence, trade-off, uncertainty and what bo-doe should test. Do not dispatch a fit.
+Wait for the completed assessment. If access is denied, stop; an ordinary chat answer is not a substitute.
+Give me one next action. If bo-doe is verified ready, say: Select bo-doe and reply “Fit one batch”
+to approve fitting six outcomes and proposing five formulations. Otherwise: Select Discovery and reply “Prepare the fit”.
+Discovery: only after the assessment, check bo-doe and ask once before any missing local setup.
+When ready, give the same bo-doe instruction. Keep the assessment in this chat; don’t ask me to copy it.
+bo-doe: use this trial’s explicit fit approval, cited assessment and rows 1.1–1.5. Fit all six outcomes with your
+catalog tool. Use fitted predictions and uncertainty against all six targets to select five distinct proposals.
+Do not ask twice for the same approval or submit again if a fit is running, completed or of unknown status.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
 “Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.

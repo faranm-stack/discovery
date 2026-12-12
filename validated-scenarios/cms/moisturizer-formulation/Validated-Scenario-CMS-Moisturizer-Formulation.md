@@ -3,7 +3,7 @@
 Use five sample formulations and 13 skincare papers to plan the next five experiments for a daily face lotion. Start with the [README checklist](README.md#checklist) or use the [prompts below](#copy-paste-prompts-same-as-the-readme).
 
 1. **Set up the Bookshelf:** Create a new shelf when chat asks. After you reply **Yes**, chat checks a citation and gives you the prompt for Step 2.
-2. **Run the experiment:** This is the step that uses Scientific Reasoning and bo-doe. Approve one fit for a batch of five. Chat links three outputs and gives you the prompt for Step 3.
+2. **Run the experiment:** Scientific Reasoning assesses the evidence first. Then bo-doe uses that assessment and the five observations to fit the models and recommend one approved batch of five. Chat links three outputs.
 3. **Verify results:** Chat checks the outputs against all 15 criteria, gives a verdict and stops.
 
 ### Required files
@@ -23,11 +23,11 @@ The [13 reference papers](#reference-papers) are separate inputs. Their public P
 
 ## Copy-paste prompts (same as the README)
 
-Send **three prompts** in the same chat. For Step 1 choose **A or B**, not both. After each successful step, **Discovery** gives you the next prompt. There is no fourth prompt.
+Use the **three steps** in the same chat. Paste **A or B** for Step 1, not both. After that, chat names the agent and the short reply for each handoff; you don’t have to paste another long prompt.
 
 **How to hand off in this chat:**
 
-1. After a supported shelf answer, say **Your Bookshelf is ready. Next: [Step 2 — Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment).** Directly below the link, display the two handoff lines from prompt A or B: name **Discovery** as the agent for this reply, say when to select **Scientific Reasoning**, then finish with **Reply: “Run the experiment”** and wait. Accept the reply with or without quotation marks. It starts Step 2 preparation, not the fit; the indexing **Yes** does neither.
+1. After a supported shelf answer, say **Your Bookshelf is ready. Next: [Step 2 — Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment).** Show both handoff lines from prompt A or B. **“Run the experiment”** starts preparation of the reasoning brief, not agent installation or fitting. An indexing **Yes** starts neither.
 2. When the approved batch and both reports are ready, link the three files, then show **Next: [Step 3 — Verify results](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-3-check-your-results-against-the-acceptance-criteria).** Finish with **Reply: Verify results** and wait. That reply invokes the full Step 3 prompt below. The scientist need not open GitHub or retype either prompt.
 3. After checking, show **Verification complete** and the evidence-backed verdict, then stop. If a stage fails or evidence is missing, identify what happened; never announce a successful run or invent files to trigger the next prompt.
 
@@ -77,24 +77,25 @@ Otherwise say what failed and how to resume. Leave the experiment tools and mode
 
 ### Step 2: Run the experiment
 
-1. With **Discovery** selected, reply **“Run the experiment”** in the same chat. Discovery prepares the inputs and shows the one-batch plan.
-2. When that turn finishes, open **Select an agent**, choose **Scientific Reasoning**, and, if you agree to the plan, reply **“Approve one batch. Assess the trade-offs.”** The agent picker changes who receives your next message; it is not the model menu or an approval button.
-3. After a successful assessment, select the agent named in chat and reply **“Fit the approved batch”**. Keep the same conversation for this run.
+1. With **Discovery** selected, reply **“Run the experiment”**. Discovery puts the five observations and targets in the chat. It does not install or change any tools yet.
+2. When that reply finishes, open **Select an agent → Scientific Reasoning** and send **“Assess the trade-offs”**. It checks the papers and returns an assessment for the optimizer. No fit runs here.
+3. Chat names the next agent. If setup is needed, select **Discovery** and reply **“Prepare the fit”**; it asks before installing anything. When ready, select **bo-doe** and reply **“Fit one batch”** to approve five proposals. It uses the assessment and links the three results. You don’t have to copy anything between agents.
 
 **A or B (same prompt either way):**
 
 ```text
-I will select Scientific Reasoning for this experiment. Prepare one batch of five from the brief and
-five observations verified in Step 1. Discovery: check the engine, bo-doe and its image. Reuse what
-works; ask once for only the setup actions still needed.
-Use the Step 1 record to show the plan and main trade-off in this chat.
-Do not start Scientific Reasoning from Discovery. End your turn by asking me to select Scientific
-Reasoning in the agent picker and reply “Approve one batch. Assess the trade-offs.” if I agree.
-Wait for my reply. After approval, the selected reasoning agent queries my shelf for formulation
-evidence and assesses the trade-offs; it does not dispatch a fit.
-On success, return the assessment and name the agent to select for “Fit the approved batch”.
-Only bo-doe fits the six outcomes. Report predictions and uncertainty for each of the five proposals.
-Keep this run’s approval. If reasoning access is denied, stop before fitting; don’t retry in a loop.
+Discovery: show the five verified observations, six targets, factor bounds and shelf name in this chat.
+Do not install or refresh tools. End your turn with: Select Scientific Reasoning and reply “Assess the trade-offs”.
+Scientific Reasoning: run a bounded assessment using the named reasoning feature and query the shelf.
+Return the run reference, cited evidence, trade-off, uncertainty and what bo-doe should test. Do not dispatch a fit.
+Wait for the completed assessment. If access is denied, stop; an ordinary chat answer is not a substitute.
+Give me one next action. If bo-doe is verified ready, say: Select bo-doe and reply “Fit one batch”
+to approve fitting six outcomes and proposing five formulations. Otherwise: Select Discovery and reply “Prepare the fit”.
+Discovery: only after the assessment, check bo-doe and ask once before any missing local setup.
+When ready, give the same bo-doe instruction. Keep the assessment in this chat; don’t ask me to copy it.
+bo-doe: use this trial’s explicit fit approval, cited assessment and rows 1.1–1.5. Fit all six outcomes with your
+catalog tool. Use fitted predictions and uncertainty against all six targets to select five distinct proposals.
+Do not ask twice for the same approval or submit again if a fit is running, completed or of unknown status.
 Link batch-2.json, recommendation.md and the self-contained interactive report.html. Stop after this batch.
 When all three files are ready, link “Next: Step 3 — Verify results” and invite me to reply
 “Verify results” to use that prompt in this chat. Then wait. If blocked, say why instead.
@@ -129,8 +130,8 @@ observed failure, NOT VERIFIED for missing evidence without a failure, or NOT RU
 | Component | Configuration and evidence |
 |---|---|
 | Reasoning and models | **Discovery** handles files and the shelf in Step 1. **Scientific Reasoning** is required for the Step 2 experiment, not for Step 1 or Step 3. Use **GPT-6.1-sol** for chat and Bookshelf answers, or record the newer or equivalent model actually selected. |
-| Agents and tool | The reasoning session queries the skincare Bookshelf. [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) (1.0.0) fits the models using its bound `bodoe` tool. If available, [bookshelf-researcher](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bookshelf-researcher) can handle the literature step. Retain the shelf query and answer with the run. |
-| Sequence | Set up and check the shelf → send Step 2 and approve the experiment → use Scientific Reasoning and bo-doe for one batch → send Step 3, check the three files and stop at the verdict. No particular number of child tasks is a pass criterion. |
+| Agents and tool | Scientific Reasoning queries the skincare Bookshelf; retain its query, answer and assessment. The selected [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) agent (1.0.0) consumes that assessment and fits the models with its catalog `bodoe` tool. No nested optimizer call is needed. |
+| Sequence | Set up and check the shelf → Scientific Reasoning returns evidence and trade-offs → prepare bo-doe only if needed → approve and fit one batch → verify the three files and stop. No particular number of child tasks is a pass criterion. |
 | Fixed training input | Eight ingredient percentages by mass plus pH; six response columns. TEWL means transepidermal water loss. The TEWL values are **positive percent reductions**, not absolute readings. IDs 1.1–1.5 are synthetic observations from the owner; do not represent them as new human-subject measurements. |
 | Access / infrastructure | Use an existing authorized project, shelf capability, matching models and a functioning bo-doe tool binding. A catalog manifest is not a deployed agent. No cloud provisioning, resource resizing, alternate solver or hidden fallback is part of the three prompts. |
 
@@ -162,19 +163,15 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 **Step 1 — Bookshelf only.** Assemble the four [required files](#required-files) and the [13 listed papers](#reference-papers). If a file or permission to index it is missing, stop before upload and name the affected input. An empty shelf list is expected in a fresh project: show the form instructions and verify retrieval after indexing.
 
-**Step 2 — experiment only.** Start each fresh trial in a new project and chat; do not carry over an earlier trial’s shelf pass, assessment or fit approval. Within this trial, use the same chat for the agent changes below. Discovery handles these checks after **“Run the experiment”**, not between the indexing **Yes** and the Step 2 invitation:
+**Step 2 — two agents, one batch.** Their outputs are sequential, not nested: Scientific Reasoning supplies the assessment; bo-doe supplies the fit. Do not change project agents, tool grants or registrations before or during the assessment. Discovery’s desktop runtime can reject a reasoning start when its agent/tool inventory has changed since the chat opened.
 
-- **Fresh desktop:** Check for one running engine, Podman or Docker. If neither is installed, the local installer supports offering Podman on Windows. Explain any software installation, machine initialization/start and dependency downloads before requesting permission. If the engine is installed but stopped, offer to start it rather than reinstalling. Recheck engine connectivity. Writing the agent files does not perform a fit.
-- **Fit route:** Before handing off, identify one supported route for this project: the installed, selectable **bo-doe** agent using its authorized shell and catalog container, or verified delegation to that agent from **Discovery**. Record which agent the scientist should select *after* the reasoning assessment. A parent-chat tool literally named `bodoe` is not required for the selected-agent route. If neither route exists, report the specific blocker; do not ask for approval to run a fit you cannot dispatch.
+1. **Discovery prepares the brief.** On **“Run the experiment”**, show this trial’s shelf name, Step 1 citation, five observation rows, six targets and factor bounds. The specialist should not have to open local files. If Discovery cannot read the CSV, ask for that file, not pasted rows. Note an already verified optimizer if known; don’t delay reasoning to check or install one. End the turn with **“Select Scientific Reasoning and reply ‘Assess the trade-offs’.”** This requests an assessment only.
+2. **Scientific Reasoning assesses.** Use the named feature and query the shelf. Return the run reference, supporting passages, what the observations do and do not establish, and what the optimizer should test. Keep the completed assessment in this conversation. Selecting an agent, an ordinary Bookshelf answer, or a pending or denied reasoning call is not that result. Do not install anything or delegate a fit.
+3. **Give one next action.** If the current trial already has a verified, selectable **bo-doe** with its catalog tool ready, state the scope (six outcomes, one batch of five) and say **“Select bo-doe and reply ‘Fit one batch’ if you approve.”** Otherwise say **“Select Discovery and reply ‘Prepare the fit’.”** The scientist does not check the inventory or copy the assessment. Do not repeat completed reasoning after setup.
+4. **Discovery handles missing setup only after the assessment.** Check the project’s selectable agent and local companion, its catalog tool recipe and compatible image, and one running Podman or Docker engine. A file alone does not establish a working route; an unreadable inventory or **401 Unauthorized** is not proof the agent is absent. Reuse what works. Group just the missing local actions (engine install/start, agent install, dependency downloads or image build) in one approval request. For an absent agent use the [pinned installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), **Local Copilot → bo-doe only**. Recheck without fitting. Once ready, give the same **bo-doe → “Fit one batch”** instruction. No cloud deployment. Ask before doing more than was approved.
+5. **bo-doe fits once.** Use the completed assessment and IDs 1.1–1.5. Require explicit fit approval for this trial and scope, not an agent selection, indexing **Yes** or setup consent. Reuse an unchanged approval; do not dispatch a second job. Use the selected agent’s authorized tool/container to fit each outcome and score feasible candidates with predictions and uncertainty, including both viscosity limits. In the pinned optimizer, a bare `ask()` with five rows and nine factors returns initial-design points; that alone does not satisfy the fit check. Retain the actual tool result and link the three outputs specified in section 6 before offering Step 3.
 
-- Reuse this run’s cited retrieval pass and its verified five-row CSV; do not reindex. If Discovery cannot read the CSV, request that file as an attachment, not pasted rows. Check both model selections against section 2 using trusted session/shelf settings.
-- Discovery checks the `bo-doe` agent and `bodoe` tool mapping, including the selected-agent route. It does **not** need a callable reasoning-start tool in the setup chat to offer the manual selection. Do not probe by starting Scientific Reasoning from Discovery. Selecting Scientific Reasoning is sufficient to address the next message to it, not evidence that its tools are authorized or that an assessment succeeded. Before sending the fit, retain evidence of actual Scientific Reasoning on this task and the assessment it returned.
-- **Check before installing.** Reuse a working `bo-doe` without refreshing it. In the local project, inspect the agent companion (`.github/agents/bo-doe.agent.md`) and tool recipe (`discovery_catalog/bo-doe/tools/bodoe/`) as well as the available agent inventory. An unreadable inventory or **401 Unauthorized** means **not verified**, not missing. If the agent is present but its tool is not usable, diagnose that connection instead of installing another copy.
-- **Ask only for missing setup.** Check the target project for the agent and check the local container engine for the expected image and its compatibility with the pinned recipe. A fresh project can lack the agent while the same machine already has the image. Never rebuild a verified matching image. If installation, a local build, or both are necessary, name each proposed action (including dependency downloads for a build) in one setup question. Perform only the explicitly approved actions. For installation use the [add-example-agents installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), **Local Copilot → bo-doe only**, in this project. Recheck registration, tool mapping and image/import readiness without fitting. If the scope changes, ask before doing more. No cloud deployment. Setup consent is never fit approval.
-- **Prepare the reasoning turn:** Use this run’s Step 1 citation and input files to put the five observations, six targets, limits and intended fit route in this chat for the next agent. Explain the trade-off and scope: one six-outcome fit for five batch-two proposals. End the turn with the instruction to select **Scientific Reasoning** and send **“Approve one batch. Assess the trade-offs.”** Use a normal reply, not a blocking approval card: the picker is available between turns. Do not start a parallel reasoning request from Discovery or require a second approval for the same fit.
-- **Assess, then fit:** Explicit selection routes the next message; it does not grant tool access or prove that reasoning ran. On the scoped approval reply, the selected Scientific Reasoning agent uses the supplied evidence to assess the trade-offs, uncertainty and limits; it does not install software, dispatch `bo-doe` or run a fit. Retain its actual assessment and run evidence. Only on success, end that turn with one instruction: select **bo-doe** (or **Discovery** for the verified delegation route), then reply **“Fit the approved batch”**. The receiving agent verifies this trial’s approval, assessment and job state, then runs the named `bo-doe` tool once. Never infer approval from a selection, substitute a different solver or infer a completed run from a selection event.
-- **If access is denied:** Selection is not a remedy for a denied permission. On the first definitive denial or terminal failure, stop; use available authorized read-only status once to reconcile the investigation, fit job and outputs. If the state is unknown, do not claim no fit ran or resubmit it. Preserve this trial’s completed work and sanitized error. If the app specifically asks to reopen the chat, reopen that same conversation at most once; if the denial repeats, stop and report it to app support. Do not ask for a new project, reinstall, another approval for the unchanged scope, or repeated restarts as a way to restore access.
-- If a prerequisite stops the run before fit dispatch, say **“Step 2 paused; no fit ran,”** name what is missing or unverified, and give one concrete next action. If dispatch status is unknown, say so instead. The Step 2 prompt initiates preparation, not advance permission for computation. Use only this run’s explicit fit approval; no later batches, alternative solver or cloud provisioning.
+**If blocked:** Stop at a definitive denial; selection does not grant access. Preserve the assessment if it completed. Check authorized read-only status before resuming; if dispatch is unknown, do not resubmit. If no fit was dispatched, say **“Step 2 paused; no fit ran”** and name the blocker. Only if the app explicitly asks to reopen after an inventory change, reopen the **same saved conversation** from **Sessions** once. Do not reindex, reinstall, or repeat completed work. If it is still denied, stop and retain the diagnostic rather than restarting again.
 
 ## 5. Setup — one reproducible reference path
 
