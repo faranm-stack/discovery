@@ -3,7 +3,7 @@
 ## Checklist
 
 1. **[Set up the Bookshelf](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send prompt **A** (or **B** if you have the files). Create the shelf when chat asks. Reply **Yes** when all **13 papers** show **Successful**. Chat then checks one citation.
-2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, reply **“Run the experiment”**. Review the plan and approve one batch of five formulations.
+2. **[Run the experiment](#step-2-run-the-experiment).** When chat shows the cited answer, keep **Discovery** selected and reply **“Run the experiment”**. Review the plan before you switch agents or approve the batch.
 3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** When chat links the three result files, reply **Verify results**. Chat checks all 15 criteria, gives a final verdict and stops.
 
 ## What this Validated Scenario does
@@ -74,8 +74,10 @@ Ask once before downloading the four inputs and 13 PDFs. Save new PDFs in cms-pa
 Verify sizes and SHA-256; reuse matching files without overwriting them. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and show this exact line, including the quotation marks: Reply: “Run the experiment”
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step,
+then show these two lines in chat:
+Agent for this reply: **Discovery**. Select **Scientific Reasoning** only after Discovery shows the plan.
+Reply: “Run the experiment”
 Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
@@ -88,8 +90,10 @@ Use the four inputs in files and the 13 PDFs in cms-papers. Don’t download any
 Verify sizes and SHA-256, regardless of PDF filename. Report counts, not file cards.
 Show the guide’s formatted “Your turn: create the Bookshelf” instructions in chat and wait for my Yes.
 Then query the shelf yourself. Show the paper 02 citation and supporting passage from its answer.
-If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step
-and show this exact line, including the quotation marks: Reply: “Run the experiment”
+If they match, say “Your Bookshelf is ready. Next: Step 2 — Run the experiment.” Link that step,
+then show these two lines in chat:
+Agent for this reply: **Discovery**. Select **Scientific Reasoning** only after Discovery shows the plan.
+Reply: “Run the experiment”
 Then wait.
 Otherwise say what failed and how to resume. Leave the experiment tools and model fit for Step 2.
 ```
@@ -101,11 +105,11 @@ Otherwise say what failed and how to resume. Leave the experiment tools and mode
 
 #### Your turn: create the Bookshelf
 
-When all **13 papers** show **`Successful`**, reply **Yes**. Discovery tests the Bookshelf itself. After the cited answer you’ll see **Next: Step 2 — Run the experiment**. **Yes** confirms indexing; it does not start the experiment.
+When all **13 papers** show **`Successful`**, reply **Yes**. Discovery checks the citation and links to **Step 2**. Keep **Discovery** selected for **“Run the experiment”**. **Yes** confirms indexing; it does not start the experiment.
 
 ### Step 2: Run the experiment
 
-1. Reply **“Run the experiment”** in the same chat. Discovery checks the local setup, asks about anything it needs to install, and shows the plan for one batch of five.
+1. With **Discovery** selected, reply **“Run the experiment”** in the same chat. Discovery checks the local setup, asks about anything it needs to install, and shows the plan for one batch of five.
 2. **When that turn finishes**, open **Select an agent** (the menu showing **Discovery**) and choose **Scientific Reasoning**. If it’s already selected, leave it selected. If you approve the plan, send **“Approve one batch. Assess the trade-offs.”** Selecting the agent alone does not start it or approve a fit.
 3. After the assessment, follow chat’s instruction to send **“Fit the approved batch”** to the agent it names in this conversation. That uses the approval you just gave; it is not a second fit.
 
