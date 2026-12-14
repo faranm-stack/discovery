@@ -16,7 +16,7 @@ You build a **Bookshelf**, a searchable library of 13 skincare papers. **Scienti
 
 | Requirement | Details |
 |---|---|
-| Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your project needs Bookshelves and **Scientific Reasoning**. Step 2 also uses [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) with its catalog tool. |
+| Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). Your project needs Bookshelves and **Scientific Reasoning**. Step 2 also uses [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) and its local container; chat sets them up for you. |
 | Models | Use **GPT-6.1-sol** for both chat and Bookshelf answers. If it isn’t listed, choose its newer version or an equivalent model and record what you used. |
 | Papers | The [13 reference PDFs](Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) total about 25 MB. Confirm you may upload and index each edition for your intended use. |
 | Local experiment | No container engine is needed for Step 1. Step 2 uses a running **Podman or Docker** engine to fit the models. You don’t need both or a preinstalled agent. If neither engine is installed, chat should offer local Podman setup before the fit. |
@@ -135,24 +135,30 @@ Give bo-doe cited guidance on what to test and where the evidence is uncertain. 
 
 **Expected:** A Scientific Reasoning run reference and a completed assessment with citations, uncertainties and guidance for bo-doe. If reasoning is denied, stop here; the briefing is not a substitute.
 
-**Only if chat asks for setup — Discovery.** Skip this box if chat sends you straight to bo-doe. Otherwise click **×** on the **Scientific Reasoning** tag to return to **Discovery**. **Copy and send:**
+**Set up bo-doe — Discovery.** Click **×** on the **Scientific Reasoning** tag to return to **Discovery**. **Copy and send:**
 
 ```text
-Prepare the fit. Check what bo-doe needs for this project and reuse what is ready.
-Ask before any install, start or build. Do not run a fit.
+Prepare the fit. Install bo-doe for this project with the guide's Local Copilot installer and reuse
+anything already working. If Podman or Docker is missing, offer to install Podman. Ask me Yes/No once
+before any install, start or build. Keep the saved assessment. Stop when ready; do not run a fit.
 ```
+
+Click **Yes** if you agree. When Discovery says bo-doe is ready, **close this chat tab and reopen the same conversation from Sessions** so bo-doe appears in the agent list. A `401 Unauthorized` from a catalog check does not block this local setup.
 
 #### 2C. bo-doe: fit one batch
 
-Only after the assessment is complete and chat says bo-doe is ready, click **+ → Agent → bo-doe**. **Copy and send only if you approve this batch:**
+In the reopened chat, click **+ → Agent → bo-doe**. **Copy and send only if you approve this batch:**
 
 ```text
-Fit one batch. I approve one batch of five proposals for this run. Use the completed assessment
-and observations 1.1–1.5 to fit all six outcomes with your catalog tool. Use predictions and
-uncertainty against all six targets to choose five distinct formulations. Link batch-2.json,
-recommendation.md and the self-contained interactive report.html. Stop after this batch.
-Do not resubmit if a fit is running, completed or its status is unknown.
+Fit one batch. I approve one batch of five proposals for this run. Use the completed Scientific
+Reasoning assessment and observations 1.1–1.5. Fit all six outcomes in your local bodoe container
+(Podman or Docker), not a catalog endpoint. Use predictions and uncertainty against all six targets
+to choose five distinct formulations. Link batch-2.json, recommendation.md and the self-contained
+interactive report.html. Stop after this batch. Do not resubmit if a fit is running, completed or
+its status is unknown.
 ```
+
+Let it finish; don't stop or interrupt the turn. It takes a few minutes.
 
 **Expected:** Links to three files: the batch, the recommendation and the interactive report. Only then go to Step 3.
 
@@ -189,4 +195,4 @@ observed failure, NOT VERIFIED for missing evidence without a failure, or NOT RU
 ## Status and next steps
 
 - **Inputs checked:** All 13 papers have recorded editions and checksums. The PDFs are linked, not redistributed.
-- **End-to-end test pending:** No complete 15/15 run or indexing time has been recorded for this 13-paper set.
+- **One end-to-end run (December 14, local Discovery app with Podman):** Bookshelf, Scientific Reasoning assessment, one local bo-doe fit of six models and all three outputs; verification reported 15/15. Indexing took about 53 s from the ingest record. Independent rerun by the scenario owner pending.

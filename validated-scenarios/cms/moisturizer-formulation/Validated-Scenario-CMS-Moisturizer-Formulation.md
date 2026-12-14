@@ -30,7 +30,7 @@ Choose Step 1 **A or B**, not both. Use the same chat for all three steps. Send 
 At each handoff, end the reply with **Next agent:** and the actual name, the click if a switch is needed, then **Copy and send:** and a plain-text block containing **only the exact next prompt below**. Keep the labels outside the block. The scientist should not have to extract a command from a paragraph, paste the tables or open GitHub. Wait for their message. Displaying an approval prompt does not authorize a fit.
 
 1. After the supported paper 02 answer, show **Your Bookshelf is ready. Next: [Step 2 — Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-2-run-the-experiment)** and only the **2A** prompt. After that briefing, show only **2B**. Neither message authorizes setup or a fit.
-2. After a **completed** Scientific Reasoning assessment, show **2C** if bo-doe is verified ready. Otherwise show only the **optional setup** prompt for Discovery. When setup is verified ready, show **2C**. If reasoning or setup is blocked, say why and do not offer a fit.
+2. After a **completed** Scientific Reasoning assessment, show **2C** if bo-doe is verified ready. Otherwise show only the **Set up bo-doe** prompt for Discovery. When setup is verified ready, show **2C**. If reasoning or setup is blocked, say why and do not offer a fit.
 3. Only when bo-doe returns all three real outputs, link them and **Next: [Step 3 — Verify results](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/cms/moisturizer-formulation/README.md#step-3-check-your-results-against-the-acceptance-criteria)**. Give the Step 3 prompt for **Discovery**. After checking, show **Verification complete** and the evidence-backed verdict, then stop.
 
 If the user sends a previously offered short reply (such as **Run the experiment**, **Assess the trade-offs** or **Verify results**), apply the corresponding prompt at that checkpoint; don’t ask them to send it again.
@@ -107,24 +107,30 @@ Give bo-doe cited guidance on what to test and where the evidence is uncertain. 
 
 **Expected:** A Scientific Reasoning run reference and a completed assessment with citations, uncertainties and guidance for bo-doe. If reasoning is denied, stop here; the briefing is not a substitute.
 
-**Only if chat asks for setup — Discovery.** Skip this box if chat sends you straight to bo-doe. Otherwise click **×** on the **Scientific Reasoning** tag to return to **Discovery**. **Copy and send:**
+**Set up bo-doe — Discovery.** Click **×** on the **Scientific Reasoning** tag to return to **Discovery**. **Copy and send:**
 
 ```text
-Prepare the fit. Check what bo-doe needs for this project and reuse what is ready.
-Ask before any install, start or build. Do not run a fit.
+Prepare the fit. Install bo-doe for this project with the guide's Local Copilot installer and reuse
+anything already working. If Podman or Docker is missing, offer to install Podman. Ask me Yes/No once
+before any install, start or build. Keep the saved assessment. Stop when ready; do not run a fit.
 ```
+
+Click **Yes** if you agree. When Discovery says bo-doe is ready, **close this chat tab and reopen the same conversation from Sessions** so bo-doe appears in the agent list. A `401 Unauthorized` from a catalog check does not block this local setup.
 
 #### 2C. bo-doe: fit one batch
 
-Only after the assessment is complete and chat says bo-doe is ready, click **+ → Agent → bo-doe**. **Copy and send only if you approve this batch:**
+In the reopened chat, click **+ → Agent → bo-doe**. **Copy and send only if you approve this batch:**
 
 ```text
-Fit one batch. I approve one batch of five proposals for this run. Use the completed assessment
-and observations 1.1–1.5 to fit all six outcomes with your catalog tool. Use predictions and
-uncertainty against all six targets to choose five distinct formulations. Link batch-2.json,
-recommendation.md and the self-contained interactive report.html. Stop after this batch.
-Do not resubmit if a fit is running, completed or its status is unknown.
+Fit one batch. I approve one batch of five proposals for this run. Use the completed Scientific
+Reasoning assessment and observations 1.1–1.5. Fit all six outcomes in your local bodoe container
+(Podman or Docker), not a catalog endpoint. Use predictions and uncertainty against all six targets
+to choose five distinct formulations. Link batch-2.json, recommendation.md and the self-contained
+interactive report.html. Stop after this batch. Do not resubmit if a fit is running, completed or
+its status is unknown.
 ```
+
+Let it finish; don't stop or interrupt the turn. It takes a few minutes.
 
 **Expected:** Links to three files: the batch, the recommendation and the interactive report. Only then go to Step 3.
 
@@ -155,7 +161,7 @@ observed failure, NOT VERIFIED for missing evidence without a failure, or NOT RU
 | Component | Configuration and evidence |
 |---|---|
 | Reasoning and models | **Discovery** handles files and the shelf in Step 1. **Scientific Reasoning** is required for the Step 2 experiment, not for Step 1 or Step 3. Use **GPT-6.1-sol** for chat and Bookshelf answers, or record the newer or equivalent model actually selected. |
-| Agents and tool | Scientific Reasoning queries the skincare Bookshelf; retain its query, answer and assessment. The selected [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) agent (1.0.0) consumes that assessment and fits the models with its catalog `bodoe` tool. No nested optimizer call is needed. |
+| Agents and tool | Scientific Reasoning queries the skincare Bookshelf; retain its query, answer and assessment. The selected [bo-doe](https://github.com/microsoft/discovery/tree/1ca7240225adf87328cebe47db1dd271503408f4/agents/bo-doe) agent (1.0.0) consumes that assessment and fits the models in its local `bodoe` container (Podman or Docker). No nested optimizer call or catalog endpoint is needed. |
 | Sequence | Set up and check the shelf → Scientific Reasoning returns evidence and trade-offs → prepare bo-doe only if needed → approve and fit one batch → verify the three files and stop. No particular number of child tasks is a pass criterion. |
 | Fixed training input | Eight ingredient percentages by mass plus pH; six response columns. TEWL means transepidermal water loss. The TEWL values are **positive percent reductions**, not absolute readings. IDs 1.1–1.5 are synthetic observations from the owner; do not represent them as new human-subject measurements. |
 | Access / infrastructure | Use an existing authorized project, shelf capability, matching models and a functioning bo-doe tool binding. A catalog manifest is not a deployed agent. No cloud provisioning, resource resizing, alternate solver or hidden fallback is part of this scenario. |
@@ -192,9 +198,9 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 1. **Discovery prepares the brief.** On **2A**, show this trial’s shelf name, Step 1 citation, five observation rows, six targets and factor bounds. The specialist should not have to open local files. If Discovery cannot read the CSV, ask for that file, not pasted rows. Note an already verified optimizer if known; don’t delay reasoning to check or install one. End the turn with **+ → Agent → Scientific Reasoning** and the complete copyable **2B** prompt, not just its first sentence. This requests an assessment only.
 2. **Scientific Reasoning assesses.** Use the named feature and query the shelf. Return the run reference, supporting passages, what the observations do and do not establish, and what the optimizer should test. Keep the completed assessment in this conversation. Selecting an agent, an ordinary Bookshelf answer, or a pending or denied reasoning call is not that result. Do not install anything or delegate a fit.
-3. **Give one next action.** If this trial already has a verified, selectable **bo-doe** with its catalog tool ready, give the click and **2C** prompt for one batch of five. Otherwise give the click and **optional setup** prompt for Discovery. The scientist does not check the inventory or copy the assessment. Do not repeat completed reasoning after setup.
-4. **Discovery handles missing setup only after the assessment.** Check the project’s selectable agent and local companion, its catalog tool recipe and compatible image, and one running Podman or Docker engine. A file alone does not establish a working route; an unreadable inventory or **401 Unauthorized** is not proof the agent is absent. Reuse what works. Group just the missing local actions (engine install/start, agent install, dependency downloads or image build) in one approval request. For an absent agent use the [pinned installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), **Local Copilot → bo-doe only**. Recheck without fitting. Once ready, give the click and **2C** prompt. No cloud deployment. Ask before doing more than was approved.
-5. **bo-doe fits once.** Use the completed assessment and IDs 1.1–1.5. Require explicit fit approval for this trial and scope, not an agent selection, indexing **Yes** or setup consent. Reuse an unchanged approval; do not dispatch a second job. Use the selected agent’s authorized tool/container to fit each outcome and score feasible candidates with predictions and uncertainty, including both viscosity limits. In the pinned optimizer, a bare `ask()` with five rows and nine factors returns initial-design points; that alone does not satisfy the fit check. Retain the actual tool result and link the three outputs specified in section 6 before offering Step 3.
+3. **Give one next action.** If this trial already has a verified, selectable **bo-doe** with its local container ready, give the click and **2C** prompt for one batch of five. Otherwise give the click and **Set up bo-doe** prompt for Discovery. The scientist does not check the inventory or copy the assessment. Do not repeat completed reasoning after setup.
+4. **Discovery handles missing setup only after the assessment.** Check the project’s selectable agent and local companion, its tool recipe and compatible image, and one running Podman or Docker engine. A file alone does not establish a working route; an unreadable inventory or **401 Unauthorized** is not proof the agent is absent. Reuse what works. Group just the missing local actions (engine install/start, agent install, dependency downloads or image build) in one approval request. For an absent agent use the [pinned installer](https://github.com/microsoft/discovery/blob/1ca7240225adf87328cebe47db1dd271503408f4/skills/add-example-agents/SKILL.md), **Local Copilot → bo-doe only**. Recheck without fitting. A `401 Unauthorized` from a shell catalog check is not a blocker for this local route. Once ready, tell the user to close the chat tab and reopen the same conversation from **Sessions**, then give the click and **2C** prompt. No cloud deployment. Ask before doing more than was approved.
+5. **bo-doe fits once.** Use the completed assessment and IDs 1.1–1.5. Require explicit fit approval for this trial and scope, not an agent selection, indexing **Yes** or setup consent. Reuse an unchanged approval; do not dispatch a second job. Use the selected agent’s local container (not a catalog endpoint) to fit each outcome and score feasible candidates with predictions and uncertainty, including both viscosity limits. In the pinned optimizer, a bare `ask()` with five rows and nine factors returns initial-design points; that alone does not satisfy the fit check. Retain the actual tool result and link the three outputs specified in section 6 before offering Step 3.
 
 **If blocked:** Stop at a definitive denial; selection does not grant access. Preserve the assessment if it completed. Check authorized read-only status before resuming; if dispatch is unknown, do not resubmit. If no fit was dispatched, say **“Step 2 paused; no fit ran”** and name the blocker. Only if the app explicitly asks to reopen after an inventory change, reopen the **same saved conversation** from **Sessions** once. Do not reindex, reinstall, or repeat completed work. If it is still denied, stop and retain the diagnostic rather than restarting again.
 
