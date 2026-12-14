@@ -110,7 +110,7 @@ Nothing to do yet. Go straight to
 Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/Validated-Scenario-Bookshelf-SCLC-Literature.md
 Read the guide and explain the experiment. Ask before downloading the 15 papers into sclc-papers in this project. Verify every size and SHA-256 before building the shelf.
 If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
-If I need to use the form, print the guide’s full numbered checklist and exact field values in one ordinary, visible chat reply. Don’t use a link, collapsed step or question tool. End by asking me to type the result in this chat. Stop without calling any tools while indexing; resume the readiness check only after I confirm Successful for all 15.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
 Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
 If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
 ```
@@ -120,7 +120,7 @@ If blocked, say Blocked, list the checks that passed, name the specific missing 
 ```text
 Read the attached guide and explain the experiment. Use the 15 papers already in sclc-papers in this project; don’t download anything. Verify every size and SHA-256 before building the shelf.
 If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
-If I need to use the form, print the guide’s full numbered checklist and exact field values in one ordinary, visible chat reply. Don’t use a link, collapsed step or question tool. End by asking me to type the result in this chat. Stop without calling any tools while indexing; resume the readiness check only after I confirm Successful for all 15.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
 Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
 If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
 ```
@@ -134,7 +134,13 @@ If blocked, say Blocked, list the checks that passed, name the specific missing 
 
 #### Your turn: create the Bookshelf
 
-If Discovery asks you to create the Bookshelf, follow the numbered instructions in the chat reply. When all **15 papers** show **Successful**, confirm it in that same chat. If Discovery created the shelf with your permission, don’t create another.
+If Discovery asks you to create the Bookshelf, it shows **Your turn: create the Bookshelf** as a normal chat message with numbered steps and exact field values. Follow them in **AI capabilities**. When all **15 papers** show **`Successful`**, stay with **Discovery**. **Copy and send:**
+
+```text
+Yes
+```
+
+If Discovery created the shelf with your permission, don’t create another.
 
 **Done when:** all 15 papers pass their checksum, the Bookshelf shows
 **Successful** (in green), and the test question comes back with a citation.
@@ -150,8 +156,7 @@ research question has not been asked."* It then shows:
 
 - the short test question and its answer, with the cited paper under
   **Sources** (you can open the PDF there);
-- a table of all 15 papers (R1 to R6, P1 to P9) with their file names, sizes and
-  checksums, each marked **True**. It may open beside the chat.
+- a one-line count: all 15 papers passed size and SHA-256, 18,433,195 bytes.
 
 It may also say it can't confirm the answer model itself. That's expected.
 After **Ready**, use the Step 2 link in the reply and paste the prompt into the same chat. If **Blocked**, follow the stated next action instead.

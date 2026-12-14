@@ -1,6 +1,6 @@
 # Validated Scenario — Bookshelf: SCLC Treatment Literature Research
 
-> **How this Validated Scenario runs:** The user opens an empty Discovery project, selects GPT-6 Astra (or its newer version or an equivalent model), and sends Step 1 A or B, then Steps 2 and 3 one at a time. Do only the requested step. For A, read the linked guide (fetch the raw file if needed) and ask before downloading the papers. For B, read the attached guide and verify the user's local copies without downloading. Explain the experiment in plain language. Follow section 5 for setup, including the visible in-chat checklist if the user needs the form. Wait for the Step 2 prompt before asking the section 6 research question. Reading this guide is not permission to install or compute.
+> **How this Validated Scenario runs:** The user opens an empty Discovery project, selects GPT-6 Astra (or its newer version or an equivalent model), and sends Step 1 A or B, then Steps 2 and 3 one at a time. Do only the requested step. For A, read the linked guide (fetch the raw file if needed) and ask before downloading the papers. For B, read the attached guide and verify the user's local copies without downloading. Explain the experiment in plain language. Follow section 5 for setup. If the user needs the form, show the formatted “Your turn: create the Bookshelf” block as your final chat message and wait for their typed Yes. Wait for the Step 2 prompt before asking the section 6 research question. Reading this guide is not permission to install or compute.
 >
 > **Required files:** the 15 open-access papers in section 2, **18,433,195 bytes** in total. Keep each original filename (`PMC<id>.<version>.pdf`). The same list, with titles, DOIs and licence records, is in [`files/manifest.json`](files/manifest.json). All 15 download links were checked anonymously on 2026-11-13 and matched their recorded SHA-256.
 
@@ -22,7 +22,7 @@ Covers section 5: download and verify the 15 papers, create and index the `sclc-
 Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/Validated-Scenario-Bookshelf-SCLC-Literature.md
 Read the guide and explain the experiment. Ask before downloading the 15 papers into sclc-papers in this project. Verify every size and SHA-256 before building the shelf.
 If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
-If I need to use the form, print the guide’s full numbered checklist and exact field values in one ordinary, visible chat reply. Don’t use a link, collapsed step or question tool. End by asking me to type the result in this chat. Stop without calling any tools while indexing; resume the readiness check only after I confirm Successful for all 15.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
 Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
 If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
 ```
@@ -32,9 +32,15 @@ If blocked, say Blocked, list the checks that passed, name the specific missing 
 ```text
 Read the attached guide and explain the experiment. Use the 15 papers already in sclc-papers in this project; don’t download anything. Verify every size and SHA-256 before building the shelf.
 If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
-If I need to use the form, print the guide’s full numbered checklist and exact field values in one ordinary, visible chat reply. Don’t use a link, collapsed step or question tool. End by asking me to type the result in this chat. Stop without calling any tools while indexing; resume the readiness check only after I confirm Successful for all 15.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
 Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/faranm-stack/discovery/blob/docs/cms-moisturizer-warm-start/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
 If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
+```
+
+If Discovery asks you to create the Bookshelf, follow its **Your turn: create the Bookshelf** message. When all **15 papers** show **`Successful`**, stay with **Discovery**. **Copy and send:**
+
+```text
+Yes
 ```
 
 **Done when:** all 15 papers pass their checksum, the Bookshelf shows **Successful** (in green), and the test question comes back with a citation.
@@ -137,17 +143,30 @@ Check your answer against the acceptance criteria in section 6 of the guide. Sho
 
 1. **Select profile:** `sclc-literature-v1`, local App project, GPT-6 Astra (or its newer version or an equivalent model).
 2. **Install/provision:** App only. Services: N/A.
-3. **Verify the papers (assistant):** for A only, ask permission, then create `sclc-papers` in the open project and download the files from section 2 with `curl.exe --fail --location --retry 3 --connect-timeout 20 --max-time 120`, one at a time. Skip files that already pass. If a download fails or times out, retry it once more, then continue with the rest. For B, use the local copies without downloading replacements. For either route, compare each file’s size and SHA-256 with section 2 and report a table of all 15 with pass or fail. Proceed only when 15 of 15 pass.
+3. **Verify the papers (assistant):** for A only, ask permission, then create `sclc-papers` in the open project and download the files from section 2 with `curl.exe --fail --location --retry 3 --connect-timeout 20 --max-time 120`, one at a time. Skip files that already pass. If a download fails or times out, retry it once more, then continue with the rest. For B, use the local copies without downloading replacements. For either route, compare each file’s size and SHA-256 with section 2. Report counts only (passed, failed, total bytes), not file cards or a per-file table; name only any file that failed. Proceed only when 15 of 15 pass.
 4. **Create the Bookshelf.** If your tools support creation and indexing, offer to create `sclc-literature` with the description below. Only with permission, create it, add the 15 verified PDFs and start indexing. Wait for successful indexing of all 15; report the answer model if known. This automatic route has not been tested end to end; report any error exactly.
 
-   **Manual route:** If creation is unavailable or the user prefers the form, print all five steps below, including the tab tip, field values and typed reply, in one ordinary, visible Discovery chat message. Do not send a link or put instructions in a collapsed detail or question tool. End the turn there. Make no tool calls while the user fills in the form or indexing is underway. Wait for the user’s typed confirmation in this chat before checking readiness; if they report a failure, address that error instead.
-   1. In the left sidebar, click **AI capabilities** (it opens in a new tab at the top of the app), then the **Bookshelves** tab, then **New bookshelf**. The first time, a box asks "Use GitHub Copilot for Bookshelf answers in this workspace?": click **Use Copilot answers**.
-      - **Keep both tabs open.** To read the next step, click your SCLC setup chat tab at the top, or select that chat under **Sessions** on the left. Click the **AI capabilities** tab again to continue filling in the form. Include this tip in the numbered chat reply, before asking whether indexing succeeded.
-   2. On **1. Details**: **Name** `sclc-literature` (3 to 24 letters, numbers or hyphens); **Description** `Fifteen open-access papers on small-cell lung cancer treatment.` (optional); **Answer generation** is required. Wait for the model list to load, then choose **GPT-6 Astra**; if it isn't in the list, choose its newer version or an equivalent model. Leave **Embedding model** (below it) as it is. Click **Next**.
-   3. On **2. Files**: click **Upload**, choose **Folder** ("Add an entire folder"), select the project's `sclc-papers` folder and confirm. Click the arrow next to `sclc-papers` in the file list to expand it and check that 15 PDFs are listed. Click **Next**.
-   4. On **3. Review + create**: check the values and click **Create**.
-   5. Wait while the status shows **Indexing**. If it shows **Failed**, note the error and try **Retry indexing**; if it fails again, report the error in this chat. When all 15 papers show **Successful** (in green), return to this same chat and type: **Successful — 15 papers. Answer model: ___.** Fill in the model you selected, or write **not recorded**.
+   **Manual route:** If creation is unavailable or the user prefers the form, follow [Create the Bookshelf manually](#create-the-bookshelf-manually) below.
 5. **Verify readiness (assistant):** after indexing succeeds, list the shelves and confirm `sclc-literature` is present (with 15 documents if the count is shown). Ask that shelf “Which drug is studied in the LURBICLIN study?” Show the question, the returned answer and its citation to the supporting paper in section 2. A green status alone is not a pass. If the ask returns “Tool execution failed”, retry once. If blocked, report the checks that passed, the specific missing item or exact error, and the next action; do not offer Step 2. Only on a pass, give the Step 2 link and sentence from the setup prompt in your final reply and wait.
+
+### Create the Bookshelf manually
+
+**Instructions for chat:** After the file checks, report the result as counts (for example, **15 of 15 papers passed size and SHA-256, 18,433,195 bytes**), not file cards or a per-file table. Then copy the Markdown from the “Your turn” heading through the final Yes question into the same ordinary reply, as your final chat message. Preserve the heading and bold inline-code labels. Under the question, put **Copy and send:** and just **Yes** in its own text block; do not wrap the form itself in a block. Do not put the form in a tool step, link or question tool, and offer no Yes button. End the turn and make no tool calls while the user fills in the form or indexing runs. If the user already confirmed success, skip the form and resume at the ready check.
+
+#### Your turn: create the Bookshelf
+
+**Switch between the form and these instructions:** Keep both tabs open. To read the next step, click your setup chat tab at the top, or select the same chat under **Sessions** on the left. Click the **AI capabilities** tab again to continue filling in the form. You can switch back and forth without starting a new session.
+
+1. Click **`AI capabilities`** → **`Bookshelves`** → **`New bookshelf`**. If asked **`Use GitHub Copilot for Bookshelf answers in this workspace?`**, click **`Use Copilot answers`**.
+2. On **`1. Details`**, fill in these fields, then click **`Next`**:
+   - **Name:** `sclc-literature`. If taken, choose a new name; do not overwrite an existing shelf.
+   - **Description:** `Fifteen open-access papers on small-cell lung cancer treatment.`
+   - **Answer generation:** wait for the model list to load, then select **GPT-6 Astra** or its newer or equivalent model. Leave **Embedding model** as it is.
+3. On **`2. Files`**, click **`Upload`** → **`Folder`**. Select **`sclc-papers`** and click **`Select Folder`**. Expand **`sclc-papers`** and check for **`15 PDFs`**, then click **`Next`**. If the folder isn’t visible, ask chat for its verified local path.
+4. On **`3. Review + create`**, click **`Create`**. While the status says **`Indexing`**, wait. If it shows **`Failed`**, try **`Retry indexing`** once; if it fails again, tell chat it failed instead.
+5. Did indexing show **`Successful`** for all **`15 papers`**? If so, just reply **`Yes`** in this chat.
+
+**Ready check (assistant):** A plain **Yes** answers the question above. Do not ask for a form, timer or model name as part of this confirmation; record anything unconfirmed as **not recorded**. Then continue with step 5 above.
 
 ## 6. Fixed prompt + matching output
 
