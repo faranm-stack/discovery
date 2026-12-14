@@ -223,7 +223,7 @@ You need the Discovery app, project and model access, file transfer and a browse
 2. On **`1. Details`**, fill in these fields, then click **`Next`**:
 	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
-   - **Answer generation:** select **GPT-6.1-sol** or its newer or equivalent model. Leave **Embedding model** at the project default.
+   - **Answer generation:** select **`GPT-6.1-sol`** or its newer or equivalent model. Leave **`Embedding model`** at the project default.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`
 3. On **`Files`**, click **`Upload`** → **`Folder`**. Select **`cms-papers`** and click **`Select Folder`**. Check for **`13 PDFs`**, then click **`Next`**. Only upload papers you may index. If the folder isn’t visible, ask chat for its verified local path.
 4. On **`Review + create`**, click **`Create`**. While the status says **`Indexing`**, wait. If it shows **`Failed`**, tell chat it failed instead.

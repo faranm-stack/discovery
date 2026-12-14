@@ -161,7 +161,7 @@ Check your answer against the acceptance criteria in section 6 of the guide. Sho
 2. On **`1. Details`**, fill in these fields, then click **`Next`**:
    - **Name:** `sclc-literature`. If taken, choose a new name; do not overwrite an existing shelf.
    - **Description:** `Fifteen open-access papers on small-cell lung cancer treatment.`
-   - **Answer generation:** wait for the model list to load, then select **GPT-6 Astra** or its newer or equivalent model. Leave **Embedding model** as it is.
+   - **Answer generation:** wait for the model list to load, then select **`GPT-6 Astra`** or its newer or equivalent model. Leave **`Embedding model`** as it is.
 3. On **`2. Files`**, click **`Upload`** → **`Folder`**. Select **`sclc-papers`** and click **`Select Folder`**. Expand **`sclc-papers`** and check for **`15 PDFs`**, then click **`Next`**. If the folder isn’t visible, ask chat for its verified local path.
 4. On **`3. Review + create`**, click **`Create`**. While the status says **`Indexing`**, wait. If it shows **`Failed`**, try **`Retry indexing`** once; if it fails again, tell chat it failed instead.
 5. Did indexing show **`Successful`** for all **`15 papers`**? If so, just reply **`Yes`** in this chat.
