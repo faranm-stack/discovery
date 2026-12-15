@@ -53,6 +53,7 @@ Covers the section 6 fixed prompt. Expected time is in section 7.
 
 ```text
 Ask the research question in section 6 of the guide, using only the sclc-literature Bookshelf. Show me the full answer with a citation for every claim, the second-line comparison table and the list of questions the papers can't answer. Tell me how long it took.
+End your reply with "Next: Step 3 — copy and send:" and the guide's exact Step 3 prompt in its own text block. Then wait.
 ```
 
 **Done when:** you have a full written answer with citations.
