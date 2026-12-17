@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Example only. Layout follows the hello-world bring-your-own Responses sample in microsoft-foundry/foundry-samples.
+requiredVersions:
+  azd: '>=1.37.0'
+name: pubchem-hosted
+services:
+  pubchem-hosted:
+    host: azure.ai.agent
+    project: src/pubchem-hosted
+    language: python
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+    kind: hosted
+    name: pubchem-hosted
+    displayName: PubChem (hosted agent example)
+    description: Looks up compounds in PubChem with a function tool that runs inside the agent's sandbox.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      PYTHONNOUSERSITE: "1"
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+infra:
+  provider: microsoft.foundry
