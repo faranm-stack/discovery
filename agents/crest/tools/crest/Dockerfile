@@ -4,7 +4,7 @@
 # https://crest-lab.github.io/crest-docs/
 # https://doi.org/10.1063/5.0197592
 # ============================================================================
-FROM condaforge/mambaforge:latest
+FROM condaforge/miniforge3:26.9.4-2
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -37,7 +37,7 @@ RUN mamba install -y -c conda-forge \
 # The GitHub CI binary (gfortran-12 on Ubuntu) does not have this bug.
 # The conda xtb binary works fine — only the crest binary is replaced.
 # ---------------------------------------------------------------
-RUN wget -q https://github.com/crest-lab/crest/releases/download/latest/crest-gnu-12-ubuntu-latest.tar.xz \
+RUN wget -q https://github.com/crest-lab/crest/releases/download/v3.0.2/crest-gnu-12-ubuntu-latest.tar.xz \
         -O /tmp/crest.tar.xz && \
     mkdir -p /tmp/crest_extract && \
     tar -xJf /tmp/crest.tar.xz -C /tmp/crest_extract && \

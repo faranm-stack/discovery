@@ -88,7 +88,7 @@ RUN if id -u ubuntu >/dev/null 2>&1; then userdel --remove ubuntu; fi \
         --home-dir "/home/${APP_USER}" --create-home \
         --shell /bin/bash "${APP_USER}" \
  && mkdir -p /app /mnt/input /mnt/output \
- && chown -R "${APP_UID}:${APP_GID}" /app /mnt/input /output
+ && chown -R "${APP_UID}:${APP_GID}" /app /mnt/input /mnt/output
 
 WORKDIR /app
 USER ${APP_USER}:${APP_USER}

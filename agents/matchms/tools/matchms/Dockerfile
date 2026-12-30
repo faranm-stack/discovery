@@ -11,7 +11,7 @@ ENV PATH="/opt/conda/envs/tool/bin:$PATH"
 ENV CONDA_DEFAULT_ENV=tool
 ENV LD_LIBRARY_PATH="/opt/conda/envs/tool/lib:$LD_LIBRARY_PATH"
 
-RUN pip install --no-cache-dir matchms
+RUN pip install --no-cache-dir matchms==1.0.0
 
 COPY app/ /app/
 RUN chmod +x /app/entrypoint.py

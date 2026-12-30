@@ -29,9 +29,8 @@ def action_compare_spectra(input_dir, output_dir, params):
     if len(spectra) < 2:
         io_utils.log_error("need at least two spectra")
         return False
-    scores = calculate_scores(spectra, spectra, CosineGreedy(), is_symmetric=True)
-    arr = scores.scores.to_array()
-    sim = np.array([[float(arr[i][j][0]) for j in range(len(spectra))] for i in range(len(spectra))])
+    scores = calculate_scores(spectra, spectra, CosineGreedy())
+    sim = np.asarray(scores.to_array("score"), dtype=float)
     io_utils.write_json(output_dir, "similarity.json", {"n_spectra": len(spectra), "matrix": sim.tolist()})
     io_utils.write_final_results(output_dir, {"spectra": len(spectra)}, ["similarity.json"])
     return True
